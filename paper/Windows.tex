@@ -1,0 +1,1899 @@
+\paperpart{II}{Varying the energy}
+The interactions in \inpart{A} were constructed for one value of the energy. We now keep the interactions fixed. In the interval we write $E$ for the energy and in the square for the energy less $|P|^2/4$. We first consider the smooth interactions and then their analytic approximations.
+
+\section{Ergodicity at nearby energies}\label{loc:II.1}
+If the motion is ergodic on one energy surface, is it also ergodic on the neighboring surfaces? Even a small decrease in energy makes this impossible in the smooth examples of Part~A. The reason is that angular momentum is conserved while a particle in the geodesic problem stays in one of the circular caps. For the analytic approximations this conservation law is lost.
+
+The Jacobi metric at energy $E$ has the form
+\begin{equation}\label{metric}
+ g_E=(A+E)(dx^2+dy^2).
+\end{equation}
+At $E=0$ two disks of positive interior curvature have geodesic boundary
+and negatively curved surroundings. Their boundary circles play a central
+role in the Burns--Gerber argument~\cite{bg,cones}. In the smooth model,
+as $E$ decreases a local maximum of the circumference develops just
+inside each circle. For small $E>0$, trajectories can wind many times
+near the former circle before escaping. This winding produces elliptic
+periodic orbits on infinitely many energy intervals.
+
+The instability of ergodicity under perturbation of a focusing cap was
+studied by Donnay~\cite{D}. Elliptic islands and their dependence on a
+parameter also arise in generalized Sinai billiards~\cite{DS} and smooth
+approximations of scattering billiards~\cite{RT}. Here the perturbation
+is prescribed by~\eqref{metric}. For a fixed number of turns we can use continuity in the energy.
+To obtain infinitely many intervals as $E\to0$, we need estimates
+which hold as the number of turns tends to infinity.
+
+\lead{An elliptic orbit and a set of positive measure}
+One periodic orbit has measure zero. To disprove ergodicity by finding periodic orbits one still has to show that sufficiently many neighboring orbits remain trapped. In Section~\ref{loc:II.2} we prove trapping for the smooth examples at negative energies and study periodic orbits at the other energies. Sections~\ref{loc:II.3}--\ref{loc:II.8} give a further argument using invariant curves. These sections have not been formalized in full. \inpart{IIb} continues directly from Section~\ref{loc:II.2} and gives estimates which do not require the invariant curves.
+
+\subsection{The fixed interactions}\label{loc:II.1.1}
+
+Write $\T_L^2=\R^2/(L\Z)^2$. Our smooth $A>0$ on $\T_{2\pi}^2$ is invariant
+under both coordinate reflections, interchange and translation by $(\pi,\pi)$.
+
+The models on the specularly reflecting interval $[0,\pi]$ and on $\T_\pi^2$ are
+\begin{align*}
+ W(x)&=-\frac{1}{2(1+\cos^2x/3)},&
+ V(x,y)&=-A(x,y)-W(x)-W(y),\\
+ H_I&=\tfrac12(p_x^2+p_y^2)+W(x)+W(y)+V(x,y),&
+ E&=H_I,\\
+ U(z)&=-A(z_1+z_2,z_1-z_2),&
+ P&=p_1+p_2,\\
+ H_S&=\tfrac12(|p_1|^2+|p_2|^2)+U(q_1-q_2),&
+ E&=H_S-|P|^2/4 .
+\end{align*}
+All particles are labeled and have unit mass. Ergodicity refers to the
+normalized disintegration of Liouville volume by energy and, in the square,
+by $P$ as well. We consider fully accessible regular shells $E>-\min A$.
+
+Fix $t\in[-3/5,27/64]$ and a prescribed depth $M\in\R$. For every
+sufficiently small scale $\e>0$, \inpart{A} supplies a smooth model and
+analytic approximants, with $V(\pi,0)<-M$ and $U(\pi/2,\pi/2)<-M$ for the
+smooth model and eventually for the approximants. The same choice
+works in Parts~A and I and for the formal results here and in \inpart{IIb}.
+The wall-free model in \inpart{I} uses a separate
+interaction at the same scale. Its threshold is at energy one.
+Here the wall field $W$ remains in place. The interval pair
+force pushes distinct interior particles apart. In the square,
+$-z_i\partial_i U(z)>0$ on $[-\pi/2,\pi/2]^2$ for
+$0<|z_i|<\pi/2$. By~\plink{thm:main}{Theorem~1 of Part~A}, at $E=0$ the interval is ergodic
+and the square is ergodic outside a countable union of lines in $P$.
+These facts hold also for each sufficiently late analytic approximant
+$A_n$ of~\plink{loc:A.5}{Section~5 of Part~A}.
+
+The lifted centers are $\pi(1+m+l,m-l)$ for $m,l\in\Z$. Put
+$\rho=\e/2$ and $a=\rho^2$. At Euclidean distance $r$ from any center,
+\begin{equation}\label{cap}
+ A=A_0(r^2),\qquad A_0(y)=\exp\left(2C+\frac{4a}{y+a}\right)
+ \qquad (0\le r^2\le a(1+a/8)).
+\end{equation}
+The constant $C$ is fixed by the smooth extension. At $E=0$, the curvature
+is strictly negative outside the closed disks $r\le\rho$, and vanishes on
+their geodesic boundaries. The symmetric $A_n$ converge to $A$ in every
+fixed $C^k$ norm and $A_n-A$ is smoothly divisible by $(r^2-a)^4$
+near each circle. Indeed, the interpolation error in~\plink{loc:A.5.1}{Section~5.1 of Part~A}
+is $H\omega(Q_n-R_0)$, where $\omega$ locally has numerator $(r^2-a)^4$
+and a smooth strictly positive denominator.
+
+\subsection{Nonergodicity for a fixed potential}\label{loc:II.1.2}
+Of the four assertions below the first has a complete formal proof. In the other three the formal proof gives information on the return map. We specify the difference after the statement.
+
+\statement{main}{\someproof}{Theorem 1 - Nonergodicity at other energies (partly proved)}
+\begin{theorem}\label{main}
+For every such fixed smooth $A$ the following statements hold for both
+models, in the square for every total momentum $P$.
+\begin{enumerate}
+\item Every $-\min A<E<0$ is nonergodic.
+\item There exist $c_*>0$, $0<u_1<u_2$ and a decreasing sequence
+$E_j\sim c_* j^{-4}$ such that for every sufficiently large integer $j$
+the entire interval
+\begin{equation}\label{windows}
+ I_j=[E_j-u_2 E_j^{9/2},\, E_j-u_1 E_j^{9/2}]
+\end{equation}
+is nonergodic. These intervals are positive and pairwise disjoint.
+\item For every sufficiently late fixed $A_n$, every
+$-\min A_n<E<0$ is nonergodic and part~2 holds with windows allowed to
+depend on $n$. Given any finite selection of the smooth model's windows,
+every sufficiently late $A_n$ is nonergodic throughout that selection.
+\item For $A$ and for each sufficiently late $A_n$, all sufficiently
+large positive energies are nonergodic.
+\end{enumerate}
+\end{theorem}
+\phantomsection\label{energycases}\formalnote{\textbf{Part 1.} Theorem~\ref{smoothtrap} proves this part for every smooth
+member of the family. We can prescribe the depth as in the result at
+zero energy.}
+\formalnote{\textbf{Part 2.} For a selected sequence the formal proof gives both offsets,
+the center and spacing scales, disjointness and coexistence of elliptic and
+hyperbolic reduced returns. The step from these returns to nonergodicity
+on the intervals remains to be formalized.}
+\formalnote{\textbf{Part 3.} For each sufficiently late analytic approximant the
+formal proof gives elliptic returns and a fourth-order confinement
+bound at every accessible negative shift. It also gives positive
+intervals at a fixed sufficiently late index and persistence of the
+returns on any finite selection of the specified smooth strips. In both ranges the argument for trapping
+at all times and hence for nonergodicity is given only on paper.}
+\formalnote{\textbf{Part 4.} The formal proof gives an elliptic channel for each
+family. For each sufficiently late analytic model it also excludes
+power-law correlation decay in both physical systems at all sufficiently
+large energies outside a countable set. The formal proof does not establish nonergodicity at all large energies.}
+
+Part~1 already excludes an interval of ergodicity immediately below zero
+for the smooth model. The analogous conclusions for the other ranges
+depend on the invariant curves in Sections~\ref{loc:II.3}--\ref{loc:II.8}. Neither argument
+identifies maximal intervals. The centers $D_j$ in \plink{r:centers}{Theorem~3 of Part~IIb}
+are selected by shooting at the levels $\pi/2+j\pi$. The centers $E_j$
+in Sections~\ref{loc:II.5}--\ref{loc:II.7} below come from a full angular
+phase $2\pi j$. The two sequences have the same decay exponent. We do
+not assume that their terms agree.
+
+\statement{other}{\noproof}{Corollary 2 - Other flat tori (not proved)}
+\begin{corollary}[Other flat tori]\label{other}
+Let $A>0$ be smooth on any flat two-torus. Suppose that a nonempty
+finite family of disjoint embedded closed flat disks has the radial
+profile~\eqref{cap} through a collar of each boundary, allowing the
+parameters to vary with the disk. Assume $g_0$ has nonpositive curvature
+outside the disks. Then parts~1 and~2 hold for the geodesic flow of
+$g_E$. Consider any smooth sequence $A_n\to A$ in $C^\infty$ matching
+$A$ through order three on the boundary of one fixed disk. Write
+$A_b=A_0(a)$ for the value on that boundary. Part~4 holds for $A$
+and each sufficiently late $A_n$. Part~3 holds with the
+negative energies restricted to
+\[
+           -\min A_n<E<0,\qquad |E|<\eta A_b
+\]
+for a universal $\eta>0$. This includes the whole fully accessible negative
+range for sufficiently large $n$ if $\min A/A_b<\eta$. No symmetry
+outside the disks is needed.
+\end{corollary}
+\scope{The extension to arbitrary flat tori is outside the formal proof. In particular the curvature comparison below does not imply the conclusion of this corollary.}
+
+The corollary concerns loss of ergodicity away from zero. It makes
+no assumption or assertion of ergodicity at zero. Its proof
+is collected at the end of Section~\ref{loc:II.8}.
+
+\section{Curvature, physical trapping and reduced returns}\label{loc:II.2}
+
+\subsection{How many energies can have geodesically bounded caps?}\label{loc:II.2.1}
+
+\statement{budget}{\someproof}{Proposition 3 - Uniqueness of the energy (partly proved)}
+\begin{proposition}\label{budget}
+Let $A$ be smooth on a flat two-torus. There is at most one energy
+$E>-\min A$ at which the whole set $\{K_{g_E}\ge0\}$ is a finite
+disjoint union of smooth closed disks with geodesic boundaries.
+\end{proposition}
+\scope{Proposition~\ref{chart} gives the formal version, including the assumptions on the periods, the polar charts and the winding of the boundary tangent.}
+
+\begin{proof}[Proof on a flat torus]
+For $E_1<E_2$ in this range put $L_i=\log(A+E_i)$ and
+$\theta=(A+E_1)/(A+E_2)$. The curvature densities in flat area satisfy
+\[
+ k_i=K_{g_{E_i}}(A+E_i)=-\tfrac12\lap L_i,\qquad
+ k_2=\theta k_1-\tfrac12\theta(1-\theta)|\grad L_1|^2,
+\]
+by differentiation of $\grad L_2=\theta\grad L_1$. Thus
+$\{k_2\ge0\}\subset\{k_1\ge0\}$. If the description holds at $E_1$,
+each component has curvature integral $2\pi$ by Gauss--Bonnet. Any
+nonnegative-curvature disk at $E_2$ lies in one such component and hence
+has integral at most $2\pi\max\theta<2\pi$. Its boundary cannot be
+geodesic. The nonnegative set is nonempty since total curvature is zero.
+\end{proof}
+
+\lead{The chart assumptions}
+For a smooth function $A$ on $\R^2$, put
+$F_E=\tfrac12\log(A+E)$ when $A+E>0$ everywhere. Within this subsection
+$F_E$ denotes a logarithmic conformal factor. Define
+$k_E=-\lap F_E$ and $\mathcal R_E=\{k_E\ge0\}$.
+A disk chart for $D$ is a smooth map $Z=(X,Y)$ on the plane taking
+$[0,1]\times[0,2\pi]$ onto $D$. It is injective with positive Jacobian on
+the open rectangle, has $Z(0,t)$ constant and $Z(r,0)=Z(r,2\pi)$.
+On the edge $r=1$ suppose
+\[
+ Z_t=v(\cos\theta,\sin\theta),\quad v>0,\qquad
+ \theta'=v\big((F_E)_y\cos\theta-(F_E)_x\sin\theta\big),
+ \qquad \theta(2\pi)-\theta(0)=2\pi ,
+\]
+where the gradient is evaluated at $Z(1,t)$. The differential equation is
+the geodesic equation with Euclidean speed $v$. The center, seam and
+boundary identities are required for all real values of their free
+parameters. Write $\mathcal D(E)$ when every connected component of
+$\mathcal R_E$ has such a chart.
+
+\statement{chart}{}{Proposition S1 - Curvature on the periodic plane (proved)}
+\begin{checked}[Curvature on the periodic plane]\label{chart}
+If $E_1<E_2$, $A+E_1>0$ and $\mathcal D(E_1)$ holds, then
+$\mathcal R_{E_2}$ contains no disk with a chart as above at $E_2$.
+If $A$ has positive horizontal and vertical periods then
+$\mathcal D(E)$ holds at most once among the accessible energies.
+For the smooth examples and all sufficiently late analytic members
+the unique such shift is zero.
+\end{checked}
+\begin{proof}
+We evaluate the disk integral by computing the flux through its boundary. With $F=F_E$
+and derivatives evaluated at $Z$, set
+\[
+ B_r=F_y X_t-F_x Y_t,\qquad B_t=F_x Y_r-F_y X_r.
+\]
+The mixed derivatives cancel in
+$\partial_r B_r+\partial_t B_t=(-\lap F)\det DZ$. The boundary of the
+parameter rectangle has image of planar area zero, so change of
+variables on its interior gives the integral of $k_E$ on the whole disk.
+The seam terms cancel after differentiation of the seam identity,
+$B_r(0,t)=0$ and $B_r(1,t)=\theta'(t)$. Integration on the rectangle
+therefore gives $\int_D k_E=2\pi$.
+
+The comparison used above is valid pointwise in the plane. In the
+notation $q=(A+E_1)/(A+E_2)$, differentiation gives
+\[
+ k_{E_2}=q k_{E_1}-
+ \frac{(E_2-E_1)|\grad A|^2}{2(A+E_1)(A+E_2)^2}.
+\]
+Since $0<q<1$, any proposed higher disk $D$ lies in the lower
+nonnegative set. Its connectedness puts it inside one component $C$.
+Both are compact as chart images. With $q_0=\max_D q<1$ one has
+$\int_D k_{E_2}\le q_0\int_C k_{E_1}<2\pi$, a contradiction.
+On a period rectangle the two pairs of flux integrals cancel, so
+$\int k_E=0$ there. Some point has $k_E\ge0$, ruling out a vacuous
+second instance of $\mathcal D$.
+
+For the examples at zero, \inpart{A} gives the exact nonnegative locus,
+a union of closed disks separated by disjoint collars. A connected
+component meeting a disk cannot leave it without meeting the adjoining
+negative annulus. At a center $b_0$ use
+$Z=b_0+\rho r(\cos t,\sin t)$. At the boundary the gradient of
+$F_0$ is $-(Z-b_0)/\rho^2$, also for the approximants by the matching
+derivatives. Thus $v=\rho$, $\theta=t+\pi/2$ satisfy the required
+equation and winding. This gives $\mathcal D(0)$ and hence uniqueness.
+\end{proof}
+This obstruction concerns the curvature hypothesis alone. Ergodicity
+away from zero requires a dynamical argument.
+
+\subsection{Energy shift and the two physical quotients}\label{loc:II.2.2}
+
+Write $F=\tfrac12\log A$ and $F^{[E]}=\tfrac12\log(A+E)$.
+Here $A$ can also denote a fixed analytic member. We write
+$V_F,U_F$ for the interactions defined from $F$ by Section~\ref{loc:II.1}.
+
+\statement{shifts}{}{Proposition S2 - Shifted levels and measures (proved)}
+\begin{checked}[Shift of levels and measures]\label{shifts}
+Full access with nonzero speed holds exactly for $E>-\min A$.
+For each such $E$ the two shells are regular in momentum variables.
+Their sets and unnormalized microcanonical measures agree with those
+at shift zero for $F^{[E]}$, with $P$ unchanged. The shifted description
+gives the original forces, reflecting motion and square trajectories
+at the prescribed energies.
+\end{checked}
+\begin{proof}
+The minimum is positive and attained on a compact period cell.
+The logarithm defining $F^{[E]}$ is smooth for all configurations in
+the indicated range and retains the symmetries. Substitution gives
+\[
+ A_{F^{[E]}}=A+E,\qquad V_{F^{[E]}}=V_F-E,\qquad U_{F^{[E]}}=U_F-E .
+\]
+Here $A_G=\exp(2G)$. Subtracting a constant changes neither the
+space derivatives nor the inward convention at the walls. Thus the
+interval level $E$ becomes level zero. The square level $|P|^2/4+E$
+becomes $|P|^2/4$.
+
+In the interval, choose component momenta of magnitude $\sqrt{A+E}$
+with inward signs at the walls. The differential of the energy in
+momentum variables sends $v$ to $p\cdot v$, which is onto since
+$|p|^2=2(A+E)>0$. In the square let $p=(p_1-p_2)/2$. The kinetic
+energy is $|P|^2/4+|p|^2$ and $|p|^2=E-U_F(q_1-q_2)>0$. Choose any
+direction to realize the prescribed shell. In $(P,p)$ the differential
+of momentum and energy sends $(v,w)$ to
+$(v,P\cdot v/2+2p\cdot w)$. First choose $v$, then choose the component
+of $w$ parallel to $p$. This proves the claimed regularity also for
+each fixed total momentum.
+
+To compare the measures, take $H=c|p|^2-B(q)$ with $c>0$,
+$e_\theta=(\cos\theta,\sin\theta)$ and configuration measure $\nu$.
+The unnormalized measure at level $E$ is the image of
+\[
+ \frac{1}{2c}\one_{\{-B(q)<E\}}\dd\nu(q)\dd\theta
+ \quad\text{by}\quad
+ (q,\theta)\longmapsto
+ \big(q,\sqrt{(B(q)+E)/c}\,e_\theta\big).
+\]
+Indeed $\dd H=2c r\dd r$ at fixed $q$ and the planar momentum element
+is $r\dd r\dd\theta$. Both the indicator and the map are unchanged by
+replacing $(B,E)$ with $(B+E,0)$. For the interval use interior
+Lebesgue measure, $c=1/2$ and $B=A$. For the square the linear change
+$(p_1,p_2)\mapsto(P,p)$ has absolute determinant one. Use the product
+Haar base law, $c=1$, $B=-U_F(q_1-q_2)$, and assemble $P/2\pm p$ after
+subtracting the center energy. This gives the two disintegrations of
+\inpart{A} for the fixed interactions, including equality of the measures
+at each indicated shift before normalization.
+
+The construction of \plink{loc:A.4}{Part~A, Section~4} applies to the symmetric
+$F^{[E]}$ for the flow, quotient and invariance assertions.
+Rewriting its equations by the identities above gives the specified
+physical motions. The energy change introduces no time rescaling between
+these two mechanical descriptions.
+\end{proof}
+
+\statement{small}{}{Proposition S3 - Small invariant sets (proved)}
+\begin{checked}[Small invariant sets]\label{small}
+Suppose the unit geodesic flow of $g_E$ on $\T_{2\pi}^2$ has pointwise
+invariant Borel sets of arbitrarily small positive geodesic volume.
+For the symmetric interactions at an accessible $E$, both physical
+flows are then nonergodic, for every $P$ in the square.
+\end{checked}
+\begin{proof}
+On a torus use the mechanical Hamiltonian $H_c=c|\xi|^2-A(X)$ with
+$c>0$. On $H_c=E$, put $\eta=\sqrt c\,\xi$. The unit-speed geodesic
+Hamiltonian for~\eqref{metric} is
+\[
+ G_E=\frac{|\eta|^2}{2(A+E)},\qquad G_E=\tfrac12\ \text{on the shell}.
+\]
+In $(X,\eta)$ the mechanical vector field on this shell is
+$2\sqrt c\,(A+E)$ times the geodesic vector field, by Hamilton's equations.
+The multiplier is positive and bounded above and below. Disintegration of
+$\dd X\dd\xi$ in polar momentum coordinates gives
+$(2c)^{-1}\dd X\dd\theta$ at energy $E$, with $\theta$ the momentum angle.
+Geodesic volume is proportional to $(A+E)\dd X\dd\theta$.
+Thus arbitrarily small positive-volume invariant sets for one flow
+give such sets for the other.
+
+For the interval take $c=1/2$ on $\T_{2\pi}^2$ and fold each coordinate by
+$x\mapsto\arccos(\cos x)$, reversing its momentum on reflected branches.
+This is the quotient by the two coordinate reflections, with the inward
+representative taken at a wall. It gives the stated specular flow and
+pushes normalized volume to the interval law.
+
+For the square first pull back to $\T_{4\pi}^2$. Use $c=2$ and adjoin
+$s\in\T_\pi^2$ with $\dot s=P/2$. Put
+\[
+ D=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+ q_{1,2}=s\pm DX/4\pmod\pi,\qquad p_{1,2}=P/2\pm D\xi .
+\]
+Then the momentum one-form pulls back to $P\cdot\dd s+\xi\cdot\dd X$
+and $H_S=|P|^2/4+H_2$. The position homomorphism has eight sheets.
+Indeed its kernel is generated by
+$(\pi(1,1),\pi e_1/2)$ and $(\pi(1,-1),\pi e_2/2)$ in $(X,s)$,
+where $e_i$ are the coordinate vectors. Each has order four and their
+squares agree. These translations commute with the product flow.
+The map pushes normalized Haar to normalized Haar, and $D$ acts on
+angles by $\theta\mapsto\pi/4-\theta$. The resulting measure is precisely
+the square law, also obtained by disintegrating in $P$ and the polar
+coordinates of $(p_1-p_2)/2$.
+
+To implement the quotient step, work first on the side-$2\pi$
+position and angle space with flat volume $m$. Let $B$ be one of
+the geodesic sets. In the interval take the union of the four inverse
+images of $B$ under the reflection group, including the identity.
+In the square both half-period displacements agree modulo $2\pi$.
+Take $B$ together with its inverse image by that half-period
+translation. Each union is invariant since the symmetries commute
+with the flow. Pointwise invariance passes through the time change.
+
+In either case $m$ of the union is bounded by the value at $B$ of
+the sum of the corresponding pushforwards of $m$. This finite measure
+is absolutely continuous with respect to geodesic volume. We can
+therefore choose $B$ small enough to make that bound strictly less than
+the total flat volume, retaining positive flat volume. In the square
+pull the union back to the side-$4\pi$ cover and take its product with
+the whole center torus. This preserves positivity on both sides.
+
+Membership now agrees under every generator and hence under the
+generated equivalence relation. The preimage of the image in the
+quotient is exactly the saturated set. Thus the image is measurable
+for the quotient measure and is invariant. Under the physical
+measure isomorphisms of Part~A it has probability strictly between
+zero and one. Proposition~\ref{shifts} transfers the assertion to the
+unshifted interactions.
+\end{proof}
+
+\subsection{Trapping for the smooth model}\label{loc:II.2.3}
+
+\statement{smoothtrap}{}{Theorem S4 - The smooth negative range (proved)}
+\begin{checkedthm}[The smooth negative range]\label{smoothtrap}
+For every smooth member of the construction and every $-\min A<E<0$,
+there are jointly measurable, probability-preserving physical flows
+with an invariant set of probability strictly between zero and one in
+the reflecting interval and in the square at each $P$. They satisfy
+the equations for the original interactions. Almost every reflecting
+trajectory has only finitely many wall contacts in any compact time
+interval, all single and transverse.
+\end{checkedthm}
+\begin{proof}
+Define on the radial region~\eqref{cap}
+\begin{equation}\label{profile}
+ F_E(y)=y(A_0(y)+E),\qquad
+ F'_E(y)=E+\frac{A_0(y)}{(y+a)^2}(y-a)^2 .
+\end{equation}
+In polar coordinates $(r,\alpha)$ let $p_r,\beta$ be the geodesic
+momenta. The angular momentum $\beta$ is conserved in this region and
+\begin{equation}\label{shell}
+ r^2p_r^2+\beta^2=F_E(r^2).
+\end{equation}
+Put $A_b=A_0(a)$ and $s=r^2/a$. In these coordinates the profile is
+$F_E(as)$ with derivative $aE<0$ at $s=1$. Thus there is an $s_0$
+strictly between zero and one with $F_E(as_0)>F_E(a)>0$.
+
+\lead{The open set}
+For each lifted center $b_0=(b_x,b_y)$ define
+\[
+ J_{b_0}^2(X,\theta)
+ =(A(X)+E)\big((x-b_x)\sin\theta-(y-b_y)\cos\theta\big)^2 .
+\]
+This is $\beta^2$ on the geodesic shell. Use the union over all centers
+of the states satisfying
+\[
+      |X-b_0|^2<a,\qquad J_{b_0}^2>F_E(a).
+\]
+Both inequalities are strict. At $X=b_0+(\sqrt{as_0},0)$ and
+$\theta=\pi/2$ the squared momentum attains $F_E(as_0)$,
+so the set is nonempty. On the boundary $r^2=a$ the square
+of the cross product with the unit direction is at most $a$, whence
+$J_{b_0}^2\le F_E(a)$.
+
+\lead{All times}
+For either mechanical clock put $k=\sqrt c$ and let $\xi$ be the
+canonical momentum. Then $J_{b_0}^2$ equals the square of
+$k((x-b_x)\xi_y-(y-b_y)\xi_x)$. Its derivative is zero in the disk.
+Indeed $\dot X=2c\xi$ contributes zero to the cross product, while
+$\dot\xi=\grad A$ is radial. For an initial state in the open set,
+fix a witnessing center and consider the times at which $r^2\le a$
+and the squared momentum still equals its initial value. This set
+of times is closed by continuity. The boundary inequality makes
+$r^2<a$ at all such times. Local conservation in the interior thus
+makes the set open as well. It contains zero, hence equals $\R$.
+Applying this argument from any time and using the flow inverse gives
+pointwise invariance in both directions.
+
+\lead{The two physical events}
+Both reflections permute the lattice of centers and reverse the sign
+of the corresponding cross product. Squaring removes that sign.
+The shifts $\pi(1,\pm1)$ reindex the same lattice. Thus the open set
+already respects every identification on the two covers. It has
+positive flat volume there, and its complement contains a nonempty
+open set over the exterior near the origin. In the square take all
+center positions. The last step of Proposition~\ref{small} applies
+directly to these events.
+Here no sequence of shrinking sets is needed.
+
+Finally we use the flows of Part~A for $F^{[E]}$ and the shell identities of
+Proposition~\ref{shifts}. In the interval the unfolded grazing and
+simultaneous-contact states lie in countably many lines. Their
+flow sweeps have zero three-dimensional volume. Outside this exceptional
+set an accumulation of contacts on a compact time interval would force
+a zero normal speed by differentiation of the unfolded position. The
+square lift has center speed $P/2$ at every time. This completes the
+physical conclusion.
+\end{proof}
+
+\lead{The radial argument for Corollary~\ref{other}}
+For the geodesic statement alone, one embedded disk suffices. Select
+a closed interval of positive length strictly between $F_E(a)$ and
+$F_E(as_0)$ and restrict $\beta^2$ to this interval inside the disk.
+The boundary argument gives invariance, and strict inequalities at
+the chosen radius give positive volume. Shrinking the interval to a
+point makes its volume tend to zero by integration in the angle,
+since at any fixed $r>0$ the angular momentum is a nonconstant
+sinusoid. Here we have used the hypotheses of Corollary~\ref{other}.
+
+\subsection{An elliptic orbit throughout the negative range}\label{loc:II.2.4}
+
+We now use estimates that survive analytic approximation. Allow
+$A$ to denote either the smooth factor or one of its sufficiently late
+analytic approximants. Write $F=\tfrac12\log A$, $G=F^{[E]}$,
+$o=(\pi,0)$ and $A_b=A_0(a)$ for the common boundary value.
+In units of length $\rho$ and geodesic time $\ell=\rho\sqrt{A_b}$ put
+\[
+ Z=(X-o)/\rho,\quad S=|Z|^2,\quad H=A/A_b,\quad
+ \delta=E/A_b,\quad v=(H+\delta)^{-1/2},\quad
+ \omega=\frac{H}{H+\delta}.
+\]
+All gradients in $Z$ below refer to composition with $X=o+\rho Z$.
+A dot in this subsection denotes differentiation in the new time
+$\tau$, so geodesic time equals $\ell\tau$.
+
+\statement{negativeEll}{}{Theorem S5 - Negative elliptic return (proved)}
+\begin{checkedthm}[Negative elliptic return]\label{negativeEll}
+For all sufficiently small scales and every sufficiently late fixed
+approximant, as well as for the smooth member, let $-\min A<E<0$
+and $b=\sqrt{-E/A_b}$. There is an orbit returning to its lifted
+position with heading increased by $2\pi$. Its period in scaled units
+and its transverse derivative $L$ satisfy
+\[
+ \frac\pi{10}\le T\le256,\qquad \det L=1,\qquad
+ 1<\operatorname{tr}L<2,\qquad
+ \frac{bT^2}{800}\le 2-\operatorname{tr}L\le4000bT^2 .
+\]
+The two mechanical clocks give the same reduced derivative. The interval
+path is periodic. In the square the relative path is periodic and each
+lifted particle advances by $sP/2$ over a relative period $s$.
+\end{checkedthm}
+\begin{proof}
+\lead{Bounds uniform in the shift}
+For small enough $\e$ we have $A_b>2\cdot10^{24}$.
+Indeed the value at $o$ is $\exp(2) A_b$ by~\eqref{cap}, and the smooth
+cap height tends to infinity. At $(\pi/2,\pi/2)$ the smooth factor equals
+one, and by convergence the approximants eventually have value at most
+two. Thus accessibility gives $E>-2$ and $0<b\le10^{-12}$. The smallness
+is uniform throughout the required negative interval.
+
+On $3/4\le S\le1$ let $d=1+Z\cdot\nabla_Z F$.
+We shall use the following bounds.
+\begin{align*}
+ \tfrac12\le H\le2,\qquad
+ \frac{(S-1)^2}{10}&\le d\le2(S-1)^2,\\
+ \left\|\nabla_Z F+\frac{4Z}{(1+S)^2}\right\|_\infty
+ &\le\frac1{100},\qquad
+ \left|\Delta_ZF-\frac{8(S-1)}{(1+S)^3}\right|
+ \le\frac{|S-1|}{100}.
+\end{align*}
+For the radial member substitute~\eqref{cap}, which gives
+$d=(1-S)^2/(1+S)^2$. For the analytic members the error and its
+derivatives vanish to the specified orders at the circle.
+In the fixed collar the bounds for the log factor in \inpart{A} make the
+first-derivative error at most $|S-1|^2/100$ in each original
+coordinate, and the Laplacian error at most $|S-1|/100$.
+Scaling multiplies these errors by $\rho$ and $\rho^2$, respectively,
+both at most one. Taking the dot product gives the displayed bounds
+for $d$. The log factor differs by at most $1/100$ from
+$C+2/(1+S)$, which gives the bounds for $H$ by exponentiation.
+
+\lead{Equations of the shot}
+Write $e_\theta=(\cos\theta,\sin\theta)$ and put
+$m=Z\cdot e_\theta/v$, $\sigma=Z_1\sin\theta-Z_2\cos\theta$.
+For either sign of $\delta$ with $|\delta|\le b^2$ and $b\le1/100$,
+the collar bounds give $1/2\le v,\omega\le2$. The geodesic equations
+in the scaled variables are
+\begin{align*}
+ \dot Z&=v e_\theta, &
+ \dot\theta&=v\omega\,\nabla_Z F\cdot e_\theta^\perp,\\
+ \dot S&=2v^2m, &
+ \dot m&=1+Z\cdot\nabla_Z G=\frac{Hd+\delta}{H+\delta}.
+\end{align*}
+Indeed $\nabla_ZG=\omega\nabla_ZF$. Differentiating $m$, the term from
+$v^{-1}$ supplies the component of $\nabla_ZG$ parallel to $e_\theta$
+and the angle derivative supplies its perpendicular component.
+In particular $|\dot m|\le4((1-S)^2+b^2)$. For $\delta=-b^2$ the
+numerator is negative when $|1-S|\le b/4$ and positive when
+$1-S\ge8b$.
+
+\lead{A half turn}
+Start at $Z=(\sqrt{1-u},0)$, $\theta=\pi/2$,
+$u\in[b/8,10b]$. Then $m(0)=0$ and $\sigma(0)>0$.
+While $b/16\le1-S\le11b$, the equations give
+\[
+ |\dot m|\le500b^2,\quad |m(\tau)|\le500b^2\tau,\quad
+ |S(\tau)-S(0)|\le4000b^2\tau^2 .
+\]
+For $0\le\tau\le128$ the last bound is strictly below $b/16$.
+At a first exit from this band the same inequality would still hold,
+an impossibility. Also $|m|\le1/4$. The identity
+$\sigma^2+(vm)^2=S$ keeps $|\sigma|>1/2$, and the positive initial
+sign persists. The gradient bound now gives
+$1/8\le\nabla_ZF\cdot e_\theta^\perp\le5$ since its radial
+approximation contributes $4\sigma/(1+S)^2$. Hence
+$1/32\le\dot\theta\le20$.
+
+Each shot reaches $3\pi/2$ exactly once in $[0,128]$.
+The graph of these hits is compact by joint continuity on the
+compact parameter rectangle. The projections of the subsets where
+$m\le0$ and $m\ge0$ are closed and cover the parameter interval.
+For $u=b/8$ the entire shot has $|1-S|<b/4$, while at $u=10b$ it
+has $1-S>8b$. The signs of $\dot m$ place the two endpoints in the
+respective projections. Connectedness and uniqueness of the hit give
+a shot with $m=0$ at the hit. At that heading $m=-Z_2/v$, so this
+point lies on the horizontal axis.
+
+Reflection with time reversal acts on the lift as
+$(x,y,\theta)\mapsto(x,-y,3\pi-\theta)$. The evenness of $G$ in
+$y$ makes this a reversing symmetry and the hit is fixed by it.
+Uniqueness therefore gives the second half of a closed orbit in the
+same band, with final heading $5\pi/2$. Doubling the hitting time
+and using $\dot\theta\le20$ gives the bounds for $T$.
+
+\lead{Curvature and the return derivative}
+Write $k=\ell^2 K_{g_E}$ along this orbit. Differentiating the shifted
+log factor yields
+\[
+ (H+\delta)k=\omega(-\Delta_Z F)
+          +2\omega(\omega-1)|\nabla_Z F|^2 .
+\]
+On the band, $b/32\le-\Delta_Z F\le100b$,
+$|\nabla_Z F|^2\le50$, $0\le\omega-1\le4b^2$ and
+$1/4\le H+\delta\le3$. Substitution gives
+$b/200\le k\le1000b$.
+Also $4000bT^2<1$.
+
+Let $C,U$ solve $y''+ky=0$ with respective data $(1,0)$ and $(0,1)$.
+As long as $|C-1|\le1/2$, integration gives
+$|C'|\le2000bT$ and $|C-1|\le2000bT^2<1/2$.
+The same first-exit proof, using $|U|\le2T$ while
+$|U'-1|\le1/2$, gives $|U'-1|\le2000bT^2$.
+Consequently $C\ge1/2$ and $U\ge0$, so $C''\le-b/400$
+and $U''\le0$. In particular
+\[
+ 1-2000bT^2\le C(T)\le1-bT^2/800,\qquad
+ 1-2000bT^2\le U'(T)\le1 .
+\]
+The Wronskian is one. Adding the two diagonal estimates gives the asserted trace bounds.
+
+To identify this matrix with the transverse differential we use the Jacobi frame.
+In unscaled geodesic time the normal displacement and its derivative
+for a variation $(\xi,\eta)$ of position and angle are
+\[
+ J=e^G e_\theta^\perp\cdot\xi,\qquad
+ R=\eta+G_x\xi_y-G_y\xi_x .
+\]
+The variational equations of Part~A give $J'=R$, $R'=-K_{g_E}J$.
+At each end of the lifted return this frame is the same. Time scaling
+replaces $(J,R)$ by $(J,\ell R)$, a fixed conjugacy.
+The trace and determinant computed above are therefore those of
+the derivative of the return map.
+
+\lead{The clocks}
+If $\Phi$ is geodesic time and $\Psi$ a mechanical flow, then
+$\Psi_s p=\Phi_{\alpha(p,s)}p$, where
+$\partial_s\alpha=2\sqrt c\,(A+E)(\Psi_s p)$. Its positive lower
+bound gives a mechanical time for the prescribed geodesic period.
+To differentiate in $p$, apply a fixed linear functional taking the
+value one on the geodesic vector at the terminal point to both sides.
+The implicit time derivative in this scalar equation is one there.
+The elapsed time is continuous by its integral formula, so the local
+implicit solution gives its variation. The chain rule adds only a
+multiple of the terminal flow vector to the geodesic variation.
+Both $J$ and $R$ annihilate that vector. Folding gives a periodic
+interval path, and adding the square center motion gives precisely
+the stated drift.
+\end{proof}
+
+The eigenvalues of $L$ are a complex conjugate pair of modulus one.
+For trace $r\in(1,2)$ the roots of $z^2-rz+1$ avoid roots of unity of
+orders through six. Indeed the primitive orders $1,2,3,4,6$ require traces
+$2,-2,-1,0,1$, respectively, while order five requires $r^2+r-1=0$.
+For analytic members we can write the return as an
+analytic area-preserving germ in suitable coordinates. In \inpart{IIb}
+the six exclusions give polynomial confinement of order four and a
+correlation obstruction on the reduced torus. Neither estimate
+provides a fixed positive-area set trapped for all time.
+
+\Needspace{6.5\baselineskip}
+\subsection{A positive-energy passage through the old circle}\label{loc:II.2.5}
+
+\statement{scattering}{}{Proposition S6 - Scattering angles (proved)}
+\begin{checked}[Range of scattering angles]\label{scattering}
+For the same models let $0<E\le A_b/10^4$ and $b=\sqrt{E/A_b}$.
+Every $x\in(0,1/(512\sqrt b)]$ occurs in a passage with headings
+$\pi/2-x$ and $\pi/2+x$ at $S=1$. The intermediate path has $S<1$
+and its turn has $S=1-u$, $0<u\le b/4$. The half duration $T$ in
+the scaled time of Theorem~\ref{negativeEll} satisfies
+\[
+ \frac{x}{20}\le T\le32x,\qquad
+ \frac{b^2T^2}{12}\le u\le64b^2T^2 .
+\]
+A passage at $u=b/4$ has
+$1/(16\sqrt b)\le T\le2/\sqrt b$ and
+$1/(512\sqrt b)\le x\le40/\sqrt b$.
+\end{checked}
+\begin{proof}
+Start the same tangent shots, now with $0\le u\le b/4$ and
+$\delta=b^2$. While $3/4\le S\le1$, $\dot m\ge b^2/3$, giving
+$m\ge b^2\tau/3$ and $S\ge1-u+b^2\tau^2/12$. This prevents exit
+through the inner edge. Up to the first hit of $S=1$ it also gives
+$1-S\le b$, whence $|\dot m|\le8b^2$. Thus
+$|m|\le8b^2\tau$ and $S\le1-u+64b^2\tau^2$.
+The lower bound forces a hit by $2/\sqrt b$, and strict radial increase
+gives uniqueness among hits with the whole preceding segment inside.
+At $u=0$ the time is zero.
+
+The graph of this time is compact. It is defined in a compact rectangle
+by $S(T)=1$ and the closed conditions $S(rT)\le1$ for every
+$r\in[0,1]$. Projection onto the $u$-interval is a continuous
+bijection from a compact space to a Hausdorff space, so its inverse
+is continuous. The heading gain is therefore continuous in $u$.
+The bound $|m|\le16b^{3/2}<1/4$ up to the hit gives the same positive
+spin and angle estimates as before, hence $T/32\le x\le20T$.
+At the hit the radial inequalities give the asserted bounds on $u$.
+Taking $u=b/4$ gives the stated interval for $T$ and $x$, so the
+intermediate value theorem supplies every prescribed gain.
+Reflection in $y=0$ with time reversal sends $\theta$ to $\pi-\theta$
+and supplies the incoming half. The endpoint radial momenta are
+opposite, with outgoing value in $[b^2T/3,8b^2T]$. Their squared
+angular momenta agree by symmetry even in a nonradial analytic member.
+\end{proof}
+
+\subsection{An elliptic channel at high energy}\label{loc:II.2.6}
+
+\statement{channel}{}{Proposition S7 - The straight closed geodesic (proved)}
+\begin{checked}[The straight channel]\label{channel}
+For each of the smooth and sufficiently late analytic interactions
+there is $C_0>0$ such that $E>4C_0(2\pi)^2$ gives a lifted return
+with displacement $(2\pi,-2\pi)$ and fixed heading $-\pi/4$.
+In the mechanical clock $c=1$ its time $T$ satisfies
+$0<T\le2\pi/\sqrt E$. In either physical clock the reduced derivative
+$L$ has determinant one, $1<\operatorname{tr} L<2$ and
+$2-\operatorname{tr}L\le4C_0T^2$.
+\end{checked}
+\begin{proof}
+Use coordinates $z=(x+y)/2$, $w=(x-y)/2$ on the lifted plane.
+For $c=1$ their accelerations are $-U_z$ and $-U_w$.
+At $z=\pi/2$, periodicity and reflection give
+$U_z=U_{zw}=0$. The one-sided derivative of $U_z$ there is
+nonnegative since $U_z(z,w)<0$ for $0<z<\pi/2$, using periodicity
+in $w$. Thus $h(w)=U_{zz}(\pi/2,w)\ge0$.
+The diagonal identity $V(z,z)=0$ gives $U(z,0)=2W(z)$ and
+$h(0)=2/3$. Continuity and periodicity give a positive upper bound
+$C_0$ for $h$.
+
+Start on the line $z=\pi/2$, $w=0$ with the stated heading. Uniqueness
+keeps the orbit on this line, and energy gives
+$\dot w=\sqrt{2(E-U(\pi/2,w))}\ge\sqrt E$. The first crossing
+of $w=2\pi$ gives the asserted time and displacement.
+For an infinitesimal variation $a=\delta z$ the mixed derivative
+vanishes on the line, so
+\[
+          \ddot a+h(w(t))a=0 .
+\]
+These are the actual transverse coordinates. Along the line the
+variation of $\dot z=\exp(G)(\cos\theta+\sin\theta)$ equals
+$\dot w\,\delta\theta$. A displacement $(a,a)$ in $(x,y)$ and
+an angle variation $d/\dot w(0)$ initialize the data $(a,d)$.
+The same frame works at the terminal point by periodicity.
+
+Since $4C_0T^2<1$, integration of the scalar equation gives
+\[
+ \sup|a|\le |a(0)|+T|\dot a(0)|+C_0T^2\sup|a|
+           \le |a(0)|+T|\dot a(0)|+\tfrac14\sup|a|,
+\]
+where the supremum is over $[0,T]$. Thus
+$\sup|a|\le2(|a(0)|+T|\dot a(0)|)$. For data $(1,0)$ the value
+of $a$ stays at least $1-2C_0T^2>0$. Its derivative decreases
+strictly at the start and remains nonpositive, giving $a(T)<1$.
+For data $(0,1)$ the derivative stays at least $1-2C_0T^2>0$,
+so the solution is nonnegative and its derivative is at most one.
+Adding the two diagonal bounds gives the stated trace estimate.
+The determinant is one by the Wronskian identity.
+
+Changing from $c=1$ to $c=k^2$ multiplies the vector field by $k$.
+The maps at times $T$ and $T/k$ therefore agree, including their
+derivatives. The displacement vanishes after interval folding. The
+lifted square relative displacement is $(0,2\pi)$, with periodic
+relative momentum. Reconstructing the particles adds their center
+motion. This is a reduced return for every total momentum.
+\end{proof}
+
+\subsection{The exterior shooting interval for Part~IIb}\label{loc:II.2.7}
+
+The positive passages of Proposition~\ref{scattering} have a specified
+angle change inside the disk. To close a geodesic, the exterior path
+must also meet a symmetry section. For this purpose launch the rays
+\[
+       p(q)=(\pi/2+q,\pi/2+q,-\pi/4)
+\]
+normal to the diagonal. Measure $S$ from $o=(\pi,0)$ as in
+Theorem~\ref{negativeEll}.
+
+\statement{bracket}{}{Proposition S8 - Initial conditions on a diagonal (proved)}
+\begin{checked}[A fixed interval of initial conditions]\label{bracket}
+There are a compact interval $[q_-,q_+]$ of positive length, a time
+$r_0>0$ and positive constants $B,C_1$ with the following property.
+For the smooth model and all sufficiently late analytic approximants
+at every sufficiently small positive $E$, the rays at time $r_0$
+point inward in the collar $1<S<1+\min(1/100,a/16)$ with
+$|\theta|<C_1$. Each has a transverse first radial turn after $r_0$.
+Its heading $\phi(E,q)$ is continuous in the two variables and at
+the endpoints has absolute value below $B$. For $b=\sqrt{E/A_b}$,
+the two endpoint turning radii satisfy
+\[
+ S_{\min}(q_-)<1-b/4,\qquad S_{\min}(q_+)>1 .
+\]
+The maximum $\mathcal P(E)=\max_{[q_-,q_+]}|\phi(E,q)|$
+is continuous for positive $E$ in this range and satisfies
+$\mathcal P(E)+C_1\ge1/(512\sqrt b)$.
+\end{checked}
+\begin{proof}
+\lead{The starting ray and the rim}
+Use the smooth unshifted geodesic flow, with its original time.
+In the radial collar write
+\[
+ L=\sqrt A\,(y\cos\theta-(x-\pi)\sin\theta),\qquad
+ N=\sqrt A\,((x-\pi)\cos\theta+y\sin\theta).
+\]
+Here $L$ is clockwise angular momentum, $N=\ell m$ and
+$L^2+N^2=F_0(aS)$ in the notation of~\eqref{profile}.
+Use $s_*=1+\min(1/2,a/16)/64$ and let $W_*^2=F_0(as_*)$,
+$W_*>0$. Strict growth of $F_0$ gives $W_*>\ell$.
+The ray $p(0)$ travels on the straight line of
+Proposition~\ref{channel} towards $o$ and hits $S=s_*$ at a finite
+time $t_0$ with $L=0$, $N<0$. Until then the path is outside all
+closed disks, by the explicit line and the center lattice.
+
+\lead{Continuation}
+Set $g=(\ell+W_*)/2$, $n_*=\sqrt{W_*^2-g^2}$,
+$h_*=(1-s_*)^2/(1+s_*)^2$, $D=1+g/n_*$ and $K_*=2D/h_*$.
+Consider pairs $(q,t)$ with $0\le q\le\pi$ that hit $S=s_*$
+at $0\le t\le t_0+K_*L$ with $0\le L\le g$, $N\le0$ and
+nonpositive curvature along the whole preceding ray.
+These closed conditions define a compact set since
+$t\le t_0+K_*g$. Every such hit has $N\le-n_*<0$. In fact the
+curvature is strictly negative on each preceding segment including
+its endpoints. An interior contact with a boundary circle would be
+tangent, by the minimum of the distance to the corresponding center.
+Uniqueness would force the entire ray onto the circle, contradicting
+the initial point on the diagonal. Strict negativity persists locally
+by compactness of the time interval.
+
+Vary $q$ at fixed time. The initially normal variation has no
+longitudinal part and has $J(0)>0$, $R(0)=0$ by exchange symmetry
+on the diagonal. The Jacobi equation on the exterior keeps $J>0$,
+$R\ge0$. At the rim direct differentiation gives
+\[
+ \partial_q L=h_*J-NR\ge h_*J,\qquad
+ \left.\frac{\mathrm d}{\mathrm dx}S(x,t+u(x-q))\right|_{x=q}
+       =\frac{2(Nu+LJ)}{aA} .
+\]
+Here $S(x,t')$ denotes the radius variable reached by label $x$ at
+time $t'$. The first identity also holds for the moving hit since
+$L$ is locally constant along each ray in this collar.
+
+For $u=-DJ$ and $u=DJ$ the latter derivatives have opposite strict
+signs. Hence for $x>q$ sufficiently close there is a unique nearby
+crossing between those two time bounds, since $S$ decreases in time
+there. The crossing graph is connected by continuity. The increase
+in $K_*L$ is strictly greater than $DJ(x-q)$ for $x$ sufficiently
+close, so this extension respects the time bound, even if it was
+initially an equality. As long as $L<g$ continuation to the right
+is possible. The endpoint $q=\pi$ cannot occur since that ray is the
+translate of $p(0)$ by $(\pi,\pi)$ and its line misses this rim.
+Maximize $q$ on the compact connected component of $(0,t_0)$.
+The extension argument forces $L=g$ there. Connectedness gives an
+intermediate shot with $L=\ell$. This proves the assertions on existence and
+on the derivative at the hit.
+
+\lead{A common time}
+Fix the time $r_0$ of that last shot with $L=\ell$.
+At this fixed time the derivative $\partial_q L$ is positive.
+A small closed interval about the label thus has positive endpoint
+momenta straddling $\ell$ and lies in the open incoming collar with
+bounded heading and strictly negative curvature up to $r_0$.
+Its two endpoints turn in finite time. Indeed while inbound,
+$\dot m-\dot S=d-2v^2m$ in scaled time is nonnegative and could vanish
+only at $m=0$, $S=1$. At either endpoint the conserved value of $L^2$
+excludes that state. Compactness of the closed inbound region at the
+given $L$ yields a positive lower bound. Indefinite inward motion would
+make $m-S$ positive, a contradiction. At a turn $F_0(aS)=L^2$
+and $\dot m=d>0$, so the endpoint turns are transverse and on
+opposite sides of $S=1$. This gives the bracket required at zero.
+
+\lead{Passage to shifted metrics}
+The finite entrance segment varies continuously with the vector field
+and initial condition. The inward inequalities are strict on a compact
+set, so persist for all sufficiently late approximants and small shifts.
+The bound $d\ge0$ on the entire enlarged disk follows from the radial
+profile and the analytic error bounds in \inpart{A}. For $E>0$ the expression
+$(Hd+\delta)/(H+\delta)$ has a positive minimum on that disk for each
+fixed shift. Inbound motion cannot leave the disk before $m=0$, hence
+every shot reaches that value in finite time and crosses transversally.
+For either endpoint at zero the strictly negative values up to a time
+just before the turn and a positive value just after it persist under
+perturbation. These inequalities trap the first turning time between
+arbitrarily close bounds. The endpoint radii therefore remain on the
+stated sides of $1-b/4$ and $1$, with uniformly bounded headings.
+The same reasoning at any positive shift gives joint continuity.
+Maximization on a fixed compact interval gives continuity of
+$\mathcal P$ without requiring a continuous maximizing label.
+
+For an intermediate turn with $S=1-b/4$, let $T$ be the scaled time
+from the chosen entrance to that turn. On the way in, $S$ lies between
+$1-b/4$ and $1.01$. The estimates of Theorem~\ref{negativeEll} on the
+slightly enlarged collar give $\dot m\le v^2/100$. Thus
+$S/100-m^2$ is nonincreasing by differentiation, which bounds
+$|m|\le1/4$ using $m(T)=0$. The heading derivative has constant sign
+and magnitude at least $1/32$, by the spin identity and the two
+possible orientations. From the last crossing $S=1$ to the turn,
+$|\dot m|\le8b^2$. Integrating back from $m(T)=0$ bounds the change of
+$S$ by $64b^2T^2$, so $T\ge1/(16\sqrt b)$. Subtracting the bounded
+entrance heading proves the claimed lower bound.
+\end{proof}
+
+\lead{Closing the shot}
+At $|\phi|=\pi/2+j\pi$ the conditions $m=0$ and $\cos\phi=0$
+imply $y=0$. Reflection with time reversal at the turn and interchange
+with time reversal at launch have the respective lifted actions
+\[
+ (x,y,\theta)\mapsto(x,-y,2\phi-\theta),\qquad
+ (x,y,\theta)\mapsto(y,x,-\pi/2-\theta).
+\]
+Their composition advances the orbit by twice the launch-to-turn
+duration. Its fourth power fixes position and adds $8\phi+2\pi$ to
+the heading, namely $(4j+3)2\pi$ or $-(4j+1)2\pi$.
+
+\inpart{IIb} continues this construction through the winding counts,
+window widths, nonlinear returns and statistical estimates.
+
+\section{The twist coefficient below zero}\label{loc:II.3}
+
+In Sections~\ref{loc:II.3}--\ref{loc:II.8} we discuss what is needed to deduce trapping from ellipticity. Theorem~\ref{negativeEll} and Proposition~\ref{channel} leave two questions. Does the return have a nonzero twist coefficient, and can we apply an invariant curve theorem to it? The following treatment of these questions goes beyond the formal results of Section~\ref{loc:II.2}.
+
+The angular momentum argument uses exact radial symmetry. For analytic
+approximants we use a return map that is close to the identity and whose
+leading Hamiltonian is a cubic oscillator. A second such oscillator will
+appear in the proof for positive energies.
+
+\subsection{A twist criterion near the identity}\label{loc:II.3.1}
+
+We use Moser's invariant curve theorem in its local elliptic form
+\cite{JZ,Moser,MoserBook}. For a smooth area-preserving local diffeomorphism
+with an elliptic fixed point, let $\mu,\bar\mu$ be the multipliers. If
+$\mu^j\ne1$ for $1\le j\le4$ and the first Birkhoff twist coefficient is
+nonzero, there are invariant Jordan curves surrounding the point
+arbitrarily close to it. Here the twist is the linear coefficient in the
+rotation angle as a function of action in the cubic normal form. Its
+nonvanishing is independent of the normalization of action.
+
+\statement{osc}{\noproof}{Lemma 4 - Cubic twist criterion (not proved)}
+\begin{lemma}\label{osc}
+Let $T_h$ be smooth area-preserving local diffeomorphisms of a plane,
+for small $h>0$, with
+\[
+ T_h=\Id+h X_K+O(h^2),\qquad X_K=(K_p,-K_q),
+\]
+in $C^3$ near an equilibrium of $K$. Suppose that, after translation,
+an optional change of overall sign of $K$, and a linear symplectic
+change of variables, its terms of degrees two through four are
+\begin{equation}\label{oscform}
+ \omega I+gq^3,\qquad I=(q^2+p^2)/2,\quad \omega>0,\quad g\ne0 .
+\end{equation}
+For all small $h>0$ the map has a nearby elliptic fixed point satisfying
+the stated nonresonance and twist conditions.
+\end{lemma}
+\scope{The normal form and its use in the twist argument have not been formalized. The approximate integrals in \inpart{IIb} require no assertion of nonzero twist.}
+\begin{proof}
+The zero of $X_K$ is simple. The displacement $(T_h-\Id)/h$ tends to
+$X_K$ in $C^1$, so it has a nearby zero converging to the equilibrium,
+by stability of a simple zero. Translate that fixed point to zero.
+
+We first represent the third jet of the translated map by the time-$h$
+jet of an autonomous polynomial Hamiltonian $K_h$ of degrees two through
+four. To see the required local parametrization, write $(q',p')$ for the
+image of $(q,p)$ under a symplectic map fixing zero near the identity.
+Use $(q,p')$ as variables. The form $p\dd q+q'\dd p'$ is closed and hence
+has a primitive $qp'+S(q,p')$. The relations
+\[
+ p=p'+S_q,\qquad q'=q+S_{p'}
+\]
+determine the third jet bijectively and smoothly from the terms of
+degrees two through four in $S$. Conversely these terms can be arbitrary
+near zero by the implicit function theorem. In these coordinates the
+map from polynomials of degrees two through four to the third jets of
+their time-one Hamiltonian maps has derivative the identity at the
+zero polynomial, by Hamilton's equations. The inverse function theorem
+in this finite-dimensional space gives the representation, dividing the
+resulting polynomial by $h$. The first-order expansion of $T_h$ gives
+coefficientwise convergence of $K_h$ to the corresponding Taylor terms
+of $K$ at the limiting equilibrium. In particular this argument needs no
+embedding of the full map in an autonomous flow.
+
+After the same choice of sign, the quadratic part remains definite.
+The coefficient of $I^2$ in Hamiltonian normal form depends continuously
+on the polynomial coefficients here. Indeed the positive quadratic
+part can be reduced continuously to $\omega_h I$ by a linear symplectic
+change. At degrees three and four the homological equations eliminate
+the nonconstant angular Fourier modes by division by $i k\omega_h$ for
+nonzero mode $k$, up to the sign convention for angle. The only remaining
+term at these degrees is a multiple of $I^2$.
+
+For~\eqref{oscform} we compute that multiple from the enclosed area.
+For small positive energy $e$ put $t=e/\omega$, and use
+$q=\sqrt{2I}\cos\theta$. Solving the energy equation gives
+\[
+ I=t-c(\theta)t^{3/2}+\tfrac32 c(\theta)^2 t^2+O(t^{5/2}),
+ \qquad c(\theta)=2^{3/2}g\cos^3\theta/\omega .
+\]
+The action is the angular mean of $I$, equal to the area divided by
+$2\pi$. Since the mean of $\cos^6\theta$ is $5/16$, inversion gives
+the energy as a function of action $J$,
+\[
+ e=\omega J-\frac{15g^2}{4\omega}J^2+O(J^{5/2}).
+\]
+Canonical normalization preserves this area, so the coefficient just
+computed is the normal-form coefficient. It is nonzero and remains so for
+$K_h$, allowing for the possible sign. The linearized time-$h$ multipliers
+are $\exp(\pm i h\omega_h)$ with $\omega_h\to\omega>0$, so orders one
+through four are avoided. In normal coordinates the angle derivative in
+action is, up to sign, twice $h$ times the quadratic action coefficient.
+It is determined by the third jet of the map and is therefore nonzero
+for $T_h$.
+\end{proof}
+
+\lead{Using the invariant curves}
+For a smooth local return on a transverse section, each sufficiently
+small invariant Jordan curve bounds an invariant closed disk. Local
+invertibility on a neighborhood containing that disk and the fixed
+point in the interior give equality of its image with the disk.
+This passage from curves to disks is outside the formal proof.
+
+\formalnote{The next implication has been formalized. Under the local
+flow-box and return-time hypotheses, arbitrarily small compact invariant
+neighborhoods in the section imply nonergodicity of the physical flow.}
+To see the precise transfer, let $\sigma$ be a continuous local section,
+$R$ the return, and $\tau$ its positive return time, continuous at the
+marked point. Choose $0<\delta<T$ bounding $\tau$ from below and above
+on a neighborhood of that point. Take a compact neighborhood $D$
+inside this one with $R(D)=D$. Sweep $\sigma(D)$ through the common
+time interval $[0,T]$. Under a time increment $|s|\le\delta$, a
+representative going past $T$ may be replaced by its next return,
+subtracting $\tau$. For one going below zero, take a preimage under
+$R$ and add its return time. In either case the new time lies in $[0,T]$.
+This proves invariance at all times by finite subdivision. The compact
+sweep contains a neighborhood by the local flow box. A single orbit
+has volume zero by the smooth parametrization. Given an open set of
+arbitrarily small volume containing that orbit, compactness of $[0,T]$
+and continuity allow the initial neighborhood to be chosen so the
+whole sweep lies in the open set. Proposition~\ref{small} applies.
+The chosen return need not be the first hit.
+
+\subsection{A local calculation using only the circle jet}\label{loc:II.3.2}
+
+Set
+\[
+ \beta_*=\sqrt{F_0(a)},\qquad
+ \kappa=\frac{A_0(a)}{4a^2},\qquad c_3=\frac{(2\rho)^3\kappa}{3}.
+\]
+By~\eqref{profile}, $F_0(y)=\beta_*^2+\kappa(y-a)^3/3+O((y-a)^4)$.
+Thus each fixed sufficiently late $\widehat A=A_n$ has, uniformly in
+polar angle,
+\begin{equation}\label{cubic}
+ r^2\widehat A(r,\alpha)
+ =\beta_*^2+c_3(r-\rho)^3+(r-\rho)^4 L(r,\alpha)
+\end{equation}
+with a smooth $L$. Work on the positive angular branch of the geodesic
+shell of $(\widehat A+E)|dX|^2$. The angle $\alpha$ increases and serves
+as time. The corresponding Hamiltonian in the radial pair $(r,p_r)$ is
+\[
+ \mathcal H=-p_\alpha
+ =-\sqrt{r^2(\widehat A+E)-r^2p_r^2}.
+\]
+Indeed implicit differentiation of $G_E=1/2$ for $p_\alpha$ divides
+Hamilton's equations by $\dot\alpha=\partial_{p_\alpha}G_E>0$.
+
+Put $E=-h^4$, $r=\rho+h^2 Q$, $p_r=h^3 P_0$. On bounded sets in the
+new variables the canonical area scales by $h^5$ and
+\begin{align*}
+ \mathcal H&=-\sqrt{\beta_*^2-\rho^2 h^4}
+                 +h^6 K(Q,P_0)+O(h^8),\\
+ K(Q,P_0)&=\frac{\rho^2 P_0^2+2\rho Q-c_3Q^3}{2\beta_*}.
+\end{align*}
+The remainder has the stated bound in every fixed derivative order by
+the smooth factorization~\eqref{cubic}. The vector field in angle time
+is therefore $h X_K+O(h^3)$. Solutions starting in a fixed bounded
+neighborhood stay in a slightly larger one for one turn when $h$ is
+small. Integrating the equations and their variations gives the return
+$\Id+2\pi h X_K+O(h^2)$ in $C^3$. It preserves area.
+
+The equilibrium $Q=-\sqrt{2\rho/(3c_3)}$, $P_0=0$ has positive definite
+quadratic part, and translation leaves the nonzero pure cubic unchanged.
+A reciprocal scaling of the two variables brings the Hamiltonian to
+the form~\eqref{oscform} through degree four. Lemma~\ref{osc}, with
+step $2\pi h$, yields invariant curves by Moser's theorem. For each
+fixed approximant this already gives nonergodicity for all negative
+energies sufficiently near zero. We next make the threshold uniform.
+
+\subsection{Covering the full negative range}\label{loc:II.3.3}
+
+Let $A_b=A_0(a)$ be the value on the boundary and $b$ the disk center.
+In coordinates $Z=(X-b)/\rho$ the metric with factor $A_n+E$ becomes
+\[
+  a A_b\left(\mathcal A_n(Z)+\frac{E}{A_b}\right)|\mathrm d Z|^2,
+  \qquad \mathcal A_n(Z)=\frac{A_n(b+\rho Z)}{A_b}.
+\]
+The constant prefactor changes only the unit of geodesic time.
+On $|Z|\le1$ the corresponding normalized smooth factor is always
+\[
+                \mathcal A(Z)=\exp\left(\frac{4}{1+|Z|^2}-2\right).
+\]
+For each fixed original scale and all sufficiently large $n$,
+$\|\mathcal A_n-\mathcal A\|_{C^9(|Z|\le1)}\le1$ by convergence.
+The third-order matching persists in these coordinates.
+
+Repeat the calculation in Section~\ref{loc:II.3.2} with $E/A_b=-h^4$.
+Now the radius and $\beta_*$ in that calculation are both one,
+$c_3=2/3$, and the limiting oscillator is
+\[
+             K=(P_0^2+2Q-\tfrac23Q^3)/2
+\]
+with elliptic equilibrium $(-1,0)$. Work on $|Q+1|,|P_0|\le1/4$ and
+use the larger box with bound $1/2$ for the flow estimates. Throughout
+this box $1+h^2 Q$ lies in $[1/2,1)$ for small $h$. Thus the calculation
+uses only the interior of the disk, regardless of the exterior collar
+width. Taylor's integral remainder in~\eqref{cubic} now bounds the
+normalized remainder factor and its derivatives through order four
+by absolute constants on the annulus $1/2\le |Z|\le1$. The argument
+of the square root stays uniformly positive in the scaled box.
+Consequently the scaled vector field is $hX_K+O(h^3)$ uniformly in
+$C^3$. Solutions from the smaller box stay in the larger one for a
+turn, and the return is $\Id+2\pi hX_K+O(h^2)$ with a uniform $C^3$
+error bound by the variational equations.
+
+There is therefore an absolute $h_0>0$ for the conclusion of
+Lemma~\ref{osc}. Indeed any sequence of failures with $h\downarrow0$
+would have the same limiting displacement field in $C^3$ and hence
+the same nonzero limiting Hamiltonian twist in its proof. The sizes of
+the invariant curves need no uniform lower bound. Taking $\eta=h_0^4$
+proves the negative-energy assertion of Corollary~\ref{other}.
+
+For the examples of~\inpart{A} we have $\min A\le A(\pi/2,\pi/2)=1$.
+Moreover $A_b\sim2/a$ as $a\downarrow0$. In fact, for
+$s=r^2/a$ and $s_1=1+a/4$ the construction in~\plink{loc:A.3.2}{Section~3.2 of Part~A}
+gives
+\[
+ \ph(s_1)=-\tfrac12\log(a s_1)+\tfrac12\log2+a s_1/12,\qquad
+ |\ph_s|\le 1/(2s)\quad(1\le s\le s_1),\qquad \ph=\tfrac12\log A .
+\]
+Thus $\ph(1)=\tfrac12\log(2/a)+O(a)$. Take $a$ small enough that
+$\min A/A_b<\eta$. For this fixed $a$, $\min A_n\to\min A$, so the
+same strict bound holds for every sufficiently late $n$. This completes the argument for
+part~3 of Theorem~\ref{main} on the negative range.
+
+\section{An exterior excursion with nonzero twist}\label{loc:II.4}
+
+Here the flat torus is arbitrary. In Proposition~\ref{bracket} we used the symmetry about the diagonal to choose the starting points. The argument below uses a different section.
+
+We return to smooth $A$ and positive energies. Fix
+\[
+ \rho<R<\sqrt{a(1+a/8)},\qquad
+ w_E(r)=r\sqrt{A_0(r^2)+E}.
+\]
+Take $R$ close enough to $\rho$ to have disjoint embedded collars.
+Use two lattice translates of the same disk. On $r=R$ at either lift the
+section coordinates for incoming and outgoing geodesics are
+$(\alpha,\beta)$ given by the polar angle and $p_\alpha$. The canonical
+one-form there is $\beta\dd\alpha$, so flow between transverse hits
+preserves $\dd\alpha\wedge\dd\beta$. The argument in this section works
+on any flat two-torus with finitely many disjoint disks of the form
+\eqref{cap} and nonpositive curvature outside them at $E=0$.
+
+\statement{excursion}{\noproof}{Lemma 5 - Exterior excursion (not proved)}
+\begin{lemma}\label{excursion}
+There is a unit geodesic segment of $g_0$ leaving the first circle $r=R$
+with $\beta=\beta_*$ and arriving at the second on the incoming branch
+with the same angular momentum. It stays in the open exterior of the
+closed disks. The smooth local map to
+the selected hit, continued for nearby $E$, has the form
+\[
+ G^{\rm out}_E(\alpha,\beta)=(\alpha_1,\beta_1),\qquad
+ B:=\left.\partial_\alpha\beta_1\right|_{\rm reference}<0 .
+\]
+On a smooth graph $\alpha=\alpha_E(\beta)$ through the reference point
+we have $\beta_1=\beta$ and $\alpha_1=d_E(\beta)$ in suitable
+angle lifts.
+\end{lemma}
+\scope{The argument here has not been formalized. In Proposition~\ref{bracket} we started on a diagonal and differentiated with respect to the starting point. Here we prescribe two momenta.}
+
+\begin{proof}\mbox{}
+\lead{The doubled exterior}
+Remove the open disks from the torus and double along the
+boundary. In outward distance $v$ a collar has the form
+$\mathrm d v^2+w_0(r(v))^2\dd\alpha^2$. Since the warping function has derivative
+zero at the boundary, even reflection gives a $C^2$ metric. Its curvature
+is nonpositive, including on the seams.
+
+We recall the needed Hadamard geometry at this regularity. On the complete
+simply connected cover, the exponential map at each point is a $C^1$
+diffeomorphism. Indeed the geodesic flow is $C^1$ and perpendicular
+Jacobi fields with scalar data $(0,1)$ grow at least as fast as time
+by the continuous-coefficient Jacobi equation. The exponential is thus
+a local diffeomorphism with inverse differential of norm at most one.
+Local inverse lifts of paths of finite length extend by completeness
+of the tangent plane, giving the covering property by lifting radial
+paths in small coordinate balls. Simple connectivity gives the assertion.
+In particular geodesic lines separate the plane into convex sides,
+since two distinct lines meet at most once.
+
+For a point off a complete line the perpendicular foot exists uniquely.
+Distance along the line is proper, and half the squared distance to the
+point has Hessian at least the metric. In fact the radial eigenvalue is
+one and the transverse one is $sJ'(s)/J(s)\ge1$ for distance $s$, by
+convexity of the preceding Jacobi field. In particular distance to a
+point is convex off that point. In normal coordinates based on a line,
+the transverse variation has scalar data $(1,0)$ and stays at least one
+on either outward ray. The normal coordinates are therefore $C^1$ with
+$C^1$ inverse, and projection to the line does not increase distances.
+
+\lead{Bounded projection between the two seams}
+A lift of the open exterior is a convex chamber bounded by disjoint
+complete seam lines. Indeed no segment between points in the chamber can
+cross a seam and return through it. Since the chamber is convex, its
+projection to the torus lifts through the plane. Take seam lines
+$\ell_1,\ell_2$ in its boundary above the two chosen lattice translates. Such lines exist by lifting a path joining those
+circles in the planar exterior, with interior away from all disks.
+Each seam develops into just one circle. Use real lifted polar angles
+along the seams and their collars. Set
+\[
+ w=w_0(R),\qquad h_R=\left(\frac{a-R^2}{a+R^2}\right)^2 .
+\]
+The derivative of the warping function in outward distance at $R$
+is $h_R>0$ by~\eqref{profile}.
+
+The perpendicular projection of $\ell_2$ onto $\ell_1$ has bounded
+range. In fact join any two distinct points of $\ell_2$ to their feet
+on $\ell_1$. The feet are distinct, since otherwise the unique normal
+line through the common foot would coincide with $\ell_2$ and the
+seams would meet. The normal
+segments are disjoint by uniqueness of the foot and they bound, with
+the two seam segments, a simple geodesic quadrilateral in the closed
+chamber. By Gauss--Bonnet its integral of $-K$ is at most $2\pi$.
+It contains the strip of collar through $r=R$ over the intervening
+segment of $\ell_1$, since the normals are radial and $\ell_2$ misses
+this collar. With $W_c(v)=w_0(r(v))$ the curvature is
+$-W_c''/W_c$ and the area element is $W_c\dd v\dd\alpha$.
+Thus the strip contributes $h_R|\Delta\alpha|$, where $\Delta\alpha$
+is the angle difference of the feet. This proves boundedness. The
+second circle $r=R$ also has bounded projection onto $\ell_1$ by the
+distance bound for projection, since the width of the collar is fixed.
+
+\lead{Shooting from both ends}
+Fix a point of angle $\gamma$ on the second circle $r=R$ and let $d$
+be distance to this point. On the first circle let $V=-\grad d$ and
+$N$ be the outward radial unit vector. Start at the angle of the
+target's foot on $\ell_1$. There $V=N$ since the normal ray passes
+through the first collar before reaching the target. For
+$\beta=-d_\alpha$ and while $V$ points outward,
+\[
+ d_{\alpha\alpha}=
+ \nabla^2d(\partial_\alpha,\partial_\alpha)+w h_R\langle V,N\rangle
+ \ \ge\ w h_R\sqrt{1-(\beta/w)^2}.
+\]
+Hence $(\arcsin(\beta/w))_\alpha\le-h_R$. Decreasing $\alpha$ reaches
+$\beta_*\in(0,w)$ before tangency, within angle $\pi/(2h_R)$.
+The resulting $\alpha=f(\gamma)$ is bounded by the projection estimate
+and continuous by the strict crossing and continuous dependence of the
+foot. Conversely, for a given $\alpha$ shoot from the second circle,
+increasing its angle from the corresponding foot until the outgoing
+momentum is $-\beta_*$. This gives a continuous $\gamma=k(\alpha)$
+and incoming momentum $\beta_*$ after reversal. The bounded continuous
+map $f\circ k$ of $\R$ has a fixed point by the intermediate value
+theorem. The unique segment between the resulting points now has both
+required momenta and lies in the open chamber.
+
+\lead{Differentiating the exterior map}
+The final hit is transverse, so the selected continuation is smooth by
+the implicit function theorem. At $E=0$ vary the initial angle at fixed
+$\beta$. Within the initial collar this variation is the rotational
+Killing field. With normal obtained by positive quarter-turn of the
+velocity, its normal Jacobi scalar $J$ and derivative start at
+\[
+ J(0)=M_{\rm start}>0,\qquad J'(0)=h_R,\qquad
+ M=\langle r\partial_r,\dot q\rangle_{g_0}.
+\]
+Indeed $\partial_\alpha$ is the quarter-turn of $r\partial_r$ and
+its covariant derivative along the velocity is $h_R$ times that normal
+at $R$. Both $J,J'$ stay positive by nonpositive curvature. At the final
+time $T$, differentiation of angular momentum against the terminal
+rotational Killing field gives
+\[
+ \partial_\alpha\beta_1=M_{\rm end}J'(T)-h_R J(T)<0 ,
+\]
+since $M_{\rm end}<0$. This is the Killing-field Wronskian, obtained
+by differentiating $\langle\partial_\alpha,\dot q\rangle$ and using
+skew symmetry of the Killing derivative. The varying hit time adds
+nothing since angular momentum is constant in the terminal collar.
+
+Thus $\beta_1=\beta$ determines a unique nearby smooth graph by the
+implicit function theorem. Restricting the terminal angle to this
+graph gives $d_E$ after a choice of continuous lifts.
+\end{proof}
+
+\section{The rotation accumulated inside the section}\label{loc:II.5}
+
+For $E>0$, $F_E$ is strictly increasing by~\eqref{profile}. For incoming
+$\beta$ near $\beta_*$, let $y_0$ be the unique turn defined by
+$F_E(y_0)=\beta^2$. The full inner passage from $R$ to the turn and back
+preserves $\beta$ and adds to the angle
+\begin{equation}\label{angle}
+ \Theta_E(\beta)=\beta\int_{y_0}^{R^2}
+       \frac{\dd y}{y\sqrt{F_E(y)-F_E(y_0)}} .
+\end{equation}
+Indeed on the outgoing half, $\dd\alpha/\dd r=\beta/(r^2p_r)$.
+Equation~\eqref{shell} and $y=r^2$ give~\eqref{angle} after doubling.
+Identify the outgoing section at the translated center with the original
+section on the torus. By Lemma~\ref{excursion} the fixed point equation
+for the composite map becomes
+\begin{equation}\label{phase}
+ \Psi_E(\beta):=\Theta_E(\beta)+d_E(\beta)-\alpha_E(\beta)=2\pi j,\qquad j\in\Z .
+\end{equation}
+
+\statement{max}{\someproof}{Lemma 6 - Maximum of the phase (partly proved)}
+\begin{lemma}\label{max}
+For all sufficiently small $E>0$, $\Psi_E$ has a smooth branch of local
+maxima at $\beta_c(E)\to\beta_*$. With $m(E)=\Psi_E(\beta_c(E))$ and
+$b(E)=-\tfrac12\Psi_E''(\beta_c(E))$ there are constants $C_*,L_*>0$
+such that
+\begin{equation}\label{asym}
+ m(E)\sim C_*E^{-1/4},\qquad
+ m'(E)\sim-\tfrac14 C_*E^{-5/4},\qquad b(E)\sim L_*E^{-13/4}.
+\end{equation}
+On $|\beta-\beta_c(E)|\le c E^{3/2}$ for some fixed $c>0$,
+$\partial_\beta^k\Psi_E=O(E^{-1/4-3k/2})$ for each fixed $k\ge0$.
+\end{lemma}
+\scope{The formal proof gives the limiting equation and the nondegeneracy of its maximum. The differentiated estimates for this exterior phase require the further argument below.}
+
+\begin{proof}\mbox{}
+\lead{The scaling limit}
+Use $\lambda=\sqrt{E/\kappa}$ and set
+\[
+ y_0=a+\lambda z,\qquad
+ \beta_\lambda(z)=\sqrt{F_E(a+\lambda z)},\qquad
+ L_0(y)=\frac{A_0(y)}{\kappa(y+a)^2}.
+\]
+Thus $L_0(a)=1$ and~\eqref{profile} integrates to
+\[
+ F_E(a+\lambda x)=F_E(a)+\kappa\lambda^3 P_\lambda(x),\qquad
+ P_\lambda(x)=x+\int_0^x t^2 L_0(a+\lambda t)\dd t .
+\]
+On every compact $z$-interval, with convergence in each fixed $C^k$ norm,
+\begin{align}
+ S_\lambda(z):=\sqrt\lambda\,\Psi_E(\beta_\lambda(z))
+ &\longrightarrow S_0(z)=\frac{\beta_*}{a\sqrt\kappa}\,G(P(z)),
+ \qquad P(z)=z+z^3/3,\label{limit}\\
+ G(P(z))&=\int_0^\infty
+        \frac{\dd t}{\sqrt{t(1+z^2+zt+t^2/3)}} .\nonumber
+\end{align}
+We also have $\partial_\lambda S_\lambda(z)=O(\lambda^{-1/2})$
+there. We give details since it is the derivative in energy that fixes
+the eventual window widths.
+
+Substituting $y=a+\lambda(z+t)$ into~\eqref{angle} gives a prefactor
+$\beta_\lambda(z)/\sqrt\kappa$ for the scaled integral, an upper limit
+$T_\lambda=(R^2-a)/\lambda-z$, and integrand
+\[
+ \frac{1}{(a+\lambda(z+t))\sqrt{D_\lambda(z,t)}},\qquad
+ D_\lambda(z,t)=t+\int_0^t(z+v)^2 L_0(a+\lambda(z+v))\dd v .
+\]
+The arguments of $L_0$ stay in $[a/2,R^2]$. Thus $D_\lambda$ is
+comparable with $t(1+t^2)$, using positive definiteness of
+$z^2+zt+t^2/3$. Its fixed $z$ derivatives are bounded by a constant
+times $t(1+t^2)$ by differentiating the integrand. This gives the
+integrable majorant $C[t(1+t^2)]^{-1/2}$ for each fixed $z$ derivative
+of the full integrand. At $t\ge1$ the same bound holds with additional
+fixed $t$ derivatives, since differentiating $D_\lambda$ in $t$
+only evaluates the integrand or its derivatives at the endpoint.
+Consequently all boundary terms for $z$ derivatives tend to zero.
+Dominated convergence gives~\eqref{limit}, uniformly by compactness
+and the same bounds one derivative higher.
+
+Differentiating once in $\lambda$ introduces at most an extra factor
+$C(1+t)$ in the bound for the integrand. The integral of the derivative
+is $O(\lambda^{-1/2})$, and the moving endpoint contributes $O(T_\lambda^{-3/2}\lambda^{-2})$ of the same
+order. The prefactor is smooth down to $\lambda=0$ on compact sets.
+The smooth exterior contribution $\sqrt\lambda(d_E-\alpha_E)(\beta_\lambda)$
+vanishes in the limit and its $\lambda$ derivative satisfies the same
+estimate.
+
+\lead{Comparison of normalizations}
+In the notation of Part~IIb the limiting profile $f$ satisfies
+$f(2z)=G(P(z))/\sqrt2$. Indeed set $t=2s$ in
+$\int_0^\infty [2\sqrt{t+((2z+t)^3-(2z)^3)/12}]^{-1}\dd t$.
+This identifies the limiting integral. The finite-energy maps and
+the convention for a completed turn differ.
+
+\lead{Nondegeneracy of the limiting maximum}
+Let $W_0(v)=1/(1+x^2)$ where $P(x)=v$. Substitution gives
+\[
+ G(h)=\int_0^\infty W_0(h+t)t^{-1/2}\dd t,\qquad
+ (4+9v^2)W_0''+27vW_0'+8W_0=0 .
+\]
+The differential identity follows by using
+$\partial_v=(1+x^2)^{-1}\partial_x$. Integrate it at $v=h+t$
+against $t^{-1/2}$. The integrals of $t^{1/2}W_0''$, $t^{3/2}W_0''$
+and $t^{1/2}W_0'$ are respectively $-G'/2$, $3G/4$ and $-G/2$ by
+integration by parts, with derivatives evaluated at $h+t$.
+All boundary terms vanish since
+$W_0^{(i)}(v)=O(v^{-2/3-i})$ at $+\infty$. This gives
+\begin{equation}\label{ode}
+ (4+9h^2)G''+18hG'+\tfrac54G=0 .
+\end{equation}
+The integral in~\eqref{limit} is positive and is $O(|z|^{-1/2})$ at
+both ends by scaling $t=|z|s$ and the same positive definiteness.
+A maximum therefore exists, and~\eqref{ode} makes every critical point
+a strict quadratic maximum. There can be only one. Since $P'>0$,
+the same holds for $S_0$.
+
+\lead{Returning to the physical variables}
+Let $z_c(\lambda)$ be the critical point of $S_\lambda$ near the unique
+maximum of $S_0$. It exists, is locally unique and converges to that
+maximum by $C^2$ convergence. It is smooth for $\lambda>0$ by the
+implicit function theorem. Put $\beta_c=\beta_\lambda(z_c)$. Then
+$m=\lambda^{-1/2}S_\lambda(z_c)$ and
+\[
+ \frac{\mathrm d m}{\mathrm d\lambda}
+  =-\tfrac12\lambda^{-3/2}S_\lambda(z_c)
+      +\lambda^{-1/2}\partial_\lambda S_\lambda(z_c).
+\]
+The second term is $O(\lambda^{-1})$. Since $E=\kappa\lambda^2$,
+we obtain the first two asymptotics in~\eqref{asym}. Also
+\[
+ \partial_z\beta_\lambda
+    =\frac{\kappa\lambda^3 P_\lambda'(z)}{2\beta_\lambda(z)},\qquad
+ b=-\frac{\lambda^{-1/2} S_\lambda''(z_c)}
+                  {2(\partial_z\beta_\lambda(z_c))^2}.
+\]
+The ratio $\lambda^{-3}\partial_z\beta_\lambda$ tends smoothly in $z$
+to a strictly positive function on a fixed neighborhood. This proves
+the last asymptotic and gives a $\beta$-interval of radius at least
+$c E^{3/2}$ there. Each differentiation in $\beta$ introduces at most a
+factor $C\lambda^{-3}$, proving the remaining bounds.
+\end{proof}
+
+\section{A quadratic return and the positive windows}\label{loc:II.6}
+
+In \inpart{IIb} we obtain the powers $j^{-4}$, $j^{-5}$ and $j^{-18}$ for the centers, gaps and lengths from a different choice of return. The quadratic map below, its nonzero twist and the resulting claim of nonergodicity have not been formalized.
+
+Define $E_j$ for every sufficiently large integer $j$ by
+$m(E_j)=2\pi j$. Lemma~\ref{max} gives existence and uniqueness on a
+fixed right neighborhood of zero and
+\[
+ E_j\sim\left(\frac{C_*}{2\pi j}\right)^4,\qquad
+ E_j-E_{j+1}\asymp j^{-5}.
+\]
+The spacing follows by the mean value theorem using $m'$ and
+$E_{j+1}/E_j\to1$. For $u$ in any fixed compact positive interval take
+$E=E_j-uE_j^{9/2}$. The same theorem and~\eqref{asym} give uniformly
+\begin{equation}\label{lambda}
+ b(E)(m(E)-2\pi j)\longrightarrow
+       \Lambda=\tfrac14 L_* C_*\,u .
+\end{equation}
+The exponent $9/2$ balances the growth of $b$ with that of $|m'|$.
+
+\subsection{The limiting map}\label{loc:II.6.1}
+
+Change outgoing coordinates to $(\beta,y)$ and incoming ones to
+$(\beta_1,g)$ by
+\[
+ y=\alpha-\alpha_E(\beta),\qquad
+ g=\alpha_1-d_E(\beta_1) .
+\]
+The exterior map still has determinant one. On $y=0$ we have
+$\beta_1=\beta$ and $g=0$, so $g_y=1$ there. The inner passage leaves
+$\beta_1$ fixed and gives the new outgoing coordinate
+\[
+ y'=g+\Psi_E(\beta_1)-2\pi j
+\]
+on the branch under consideration. Set
+\[
+ X=b(E)(\beta-\beta_c),\qquad Y=b(E)y.
+\]
+We claim that the resulting return maps converge, uniformly for the
+specified $u$ and on bounded subsets in every fixed $C^k$ norm, to
+\begin{equation}\label{quad}
+ X'=X+B Y,\qquad Y'=Y+\Lambda-(X')^2 .
+\end{equation}
+Indeed smoothness of the exterior map gives
+$b(\beta_1-\beta_c)\to X+B Y$ and $b g\to Y$, since
+$\beta_c\to\beta_*$. At the critical point the function
+\[
+ x\longmapsto b\bigl(\Psi_E(\beta_c+x/b)-m(E)\bigr)
+\]
+has constant and linear terms zero and quadratic term $-x^2$.
+The derivatives of order $k\ge3$ are
+$O(b^{1-k}\lambda^{-1/2-3k})=O(\lambda^{7(k-2)/2})$ on bounded sets,
+by Lemma~\ref{max}. Its domain contains those sets for small $E$ since
+$b^{-1}=o(E^{3/2})$. This proves the claimed convergence by Taylor's
+theorem and~\eqref{lambda}, and ensures the selected angular branch
+stays in the original outgoing chart. The rescaled maps preserve ordinary
+area because the linear rescaling multiplies area by a constant.
+
+\subsection{Ellipticity and twist}\label{loc:II.6.2}
+
+For every sufficiently small fixed $\Lambda>0$ the point
+$(-\sqrt\Lambda,0)$ of~\eqref{quad} meets the hypotheses of Moser's
+theorem. To verify this, put
+\[
+ h=\sqrt{2\sqrt\Lambda},\qquad
+ X=-\sqrt\Lambda+h^2 Q,\qquad Y=h^3 P_0.
+\]
+The map becomes
+\[
+ Q'=Q+hB P_0,\qquad P_0'=P_0+h(Q'-(Q')^2).
+\]
+Its displacement divided by $h$ tends to the Hamiltonian field of
+$K=B P_0^2/2-Q^2/2+Q^3/3$. With $\omega=\sqrt{-B}>0$,
+$Q=\sqrt\omega\,q$ and $P_0=p/\sqrt\omega$, the polynomial $-K$ is
+$\omega I-\omega^{3/2}q^3/3$. Lemma~\ref{osc} applies, with the origin
+already fixed.
+
+Choose $0<u_1<u_2$ so that the closed interval of $\Lambda$ values
+in~\eqref{lambda} lies in this small positive range. The fixed points
+are simple zeros of the displacement. Ellipticity, exclusion of the
+first four resonances and nonzero twist persist under sufficiently small
+$C^3$ changes. For the twist this follows from cubic normalization of
+the map, whose nonresonant homological equations divide only by nonzero
+differences of powers of the multipliers through these orders.
+By compactness and the uniform convergence to~\eqref{quad}, all these
+properties hold for every $u\in[u_1,u_2]$ once $j$ is sufficiently large.
+Each resulting fixed point gives invariant curves, hence arbitrarily
+small positive-volume invariant sets by Section~\ref{loc:II.3}. The intervals
+in~\eqref{windows} have lengths asymptotic to a positive constant times
+$j^{-18}$, much smaller than the spacing just proved. Discarding finitely
+many indices gives the positive disjoint intervals of part~2.
+
+\subsection{Which windows survive analytic approximation?}\label{loc:II.6.3}
+
+At any energy in one of these closed intervals, keep the section
+coordinates $(\alpha,p_\alpha)$ and solve for outgoing radial momentum.
+By transversality and smooth dependence of the flow, our selected finite
+return persists under small changes of energy and $C^\infty$ perturbations
+of the factor. The section area is unchanged even with angular dependence.
+The map varies continuously in $C^3$, so the elliptic point and its twist
+persist in a product neighborhood of the energy and the factor.
+
+A finite subcover of any finite union of these intervals gives a
+single neighborhood of $A$ sufficient throughout the union. Since
+$A_n\to A$ in $C^\infty$ with the symmetries of Section~\ref{loc:II.2}, this gives the
+argument for the finite-selection assertion of Theorem~\ref{main}. The selected
+return times can grow without bound as $E$ tends to zero, so a separate
+argument is needed for infinitely many windows at a fixed $n$.
+
+\section{Infinitely many windows for a fixed analytic interaction}\label{loc:II.7}\label{averaging}
+
+\formalnote{For each sufficiently late fixed analytic member,
+\inpart{IIb} gives infinitely many intervals on each of which
+the two kinds of return coexist. The finite averaging, the $C^3$ estimates
+for this conjugacy and the proposed invariant curves in this section
+have not been formalized.}
+
+We now let the locations of the windows depend on the analytic interaction.
+The key is to remove angular dependence to a high finite order before
+estimating the long passage. Put $E=h^4>0$ in this section. We shall
+recover, in suitable section coordinates, a smooth exterior map followed
+by an angular shear with an error $o(h^{13})$ in $C^3$. The power $13$
+comes from $b(E)\asymp h^{-13}$.
+
+\subsection{Finite averaging in angle time}\label{loc:II.7.1}
+
+Work with $\widehat A=A_n$ and the angle-time Hamiltonian of Section~\ref{loc:II.3}.
+Give $x=r-\rho$, $p=p_r$, $E$ weights $2,3,4$ respectively. For any
+fixed large integer $N$, a periodic canonical change of $(x,p)$,
+depending smoothly on $\alpha,E$, puts the Hamiltonian in the form
+\begin{align}
+ H(x,p,\alpha,E)&=H_0(x,p,E)+R(x,p,\alpha,E),\qquad R=O_w(N),\label{avg}\\
+ H_0&=-\sqrt{\beta_*^2+\rho^2 E}
+  +\frac{\rho^2p^2-2\rho Ex-c_3x^3}{2\beta_*}+O_w(8).\nonumber
+\end{align}
+Here $O_w(m)$ means that Taylor terms of weight below $m$ vanish and
+we reuse $x,p$ for the new variables. In the box
+$|x|\le C s,\ |p|\le C s^{3/2},\ |E|\le C s^2$, such a function has
+derivatives of total order $k$ bounded by $C_k s^{m/2-2k}$, by Taylor's
+formula. Angular differentiation leaves the exponent of $s$ unchanged.
+
+Indeed~\eqref{cubic} gives the displayed initial terms. At each weight
+$d=8,\ldots,N-1$ use a generating function $x_{\rm old}p_{\rm new}+S_d$
+whose $\alpha$ derivative cancels the oscillatory part of weight $d$.
+Take the zero-mean periodic primitive. The added term in the transformed
+Hamiltonian is $\partial_\alpha S_d$ in mixed coordinates.
+Substitution into terms involving $x,p$, of lowest weight six, affects
+only weights at least $d+1$ since differentiation in $x$ lowers
+the weight by two and differentiation in $p$ by three. This proves~\eqref{avg} by induction, taking
+$H_0$ to be the angular mean of the final Hamiltonian. For the smooth
+radial model these changes are the identity and $R=0$. For fixed $N$
+the changes and Hamiltonians converge in every fixed derivative order
+to their radial counterparts as $n\to\infty$ on a common small collar.
+
+On $x=\mathrm{constant}$ use $(\alpha,\beta)$ with $\beta=-H$.
+These coordinates preserve section area because the original action
+form becomes $p\dd x-H\dd\alpha$ up to an exact differential.
+In the rest of the proof each estimate involving $N$ requires only a
+fixed finite number of derivatives. The constants may depend on $N$.
+The losses in exponents will be independent of $N$, so one first fixes
+$N$ sufficiently large and then chooses the collar and $n$.
+
+\subsection{Autonomous passage}\label{loc:II.7.2}
+
+Let $p_0(x,E)$ minimize $H_0$ locally in $p$ and set
+$V(x,E)=-H_0(x,p_0(x,E),E)$, $\beta^0(E)=V(0,E)$. The implicit
+function theorem and~\eqref{avg} give $p_0=O_w(5)$ and
+\[
+ V_x(x,E)=x^2 A_1(x)+E A_2(x,E),\qquad
+ A_1(0)=\frac{3c_3}{2\beta_*},\qquad A_2(0,0)=\frac{\rho}{\beta_*}.
+\]
+This follows by splitting off $V_x(x,0)$ and using smooth division.
+Both coefficients are positive on a small collar. Write
+$H_0=-V+u^2$ by setting $u=(p-p_0)$ times the positive smooth square
+root of the quadratic Taylor remainder factor. Denote the smooth inverse
+by $p=P_0(x,u,E)$. For $x=\delta>0$ fixed and small, the autonomous
+angle from there to the turn $x_0$ and back is
+\begin{equation}\label{generalint}
+ \Theta(\beta,E)=\int_{x_0}^{\delta}
+ \frac{W(x,V(x,E)-\beta,E)}{\sqrt{V(x,E)-\beta}}\dd x,\qquad
+ V(x_0,E)=\beta ,
+\end{equation}
+where $W(x,u^2,E)$ is the mean of $\partial_u P_0$ at $u$ and $-u$.
+Indeed $\mathrm d\alpha/\mathrm d x=1/H_{0,p}$ on either branch.
+The mean is smooth in $u^2\ge0$ by evenness and Taylor expansion,
+and positive near zero.
+
+Lemma~\ref{max} holds for~\eqref{generalint} plus any correction
+$C^4$ in $(\beta,E)$ near $(\beta_*,0)$ and smooth for $E>0$,
+with derivative estimates through order three. Set $a_1=A_1(0)$,
+$\lambda=\sqrt{E A_2(0,0)/a_1}$, $x_0=\lambda z$ and
+$\beta=V(\lambda z,E)$. After $x=\lambda(z+t)$, the difference
+$(V(x,E)-\beta)/(a_1\lambda^3)$ is
+\[
+ \int_0^t\left[
+ (z+v)^2\,\frac{A_1(\lambda(z+v))}{a_1}
+ +\frac{A_2(\lambda(z+v),E)}{A_2(0,0)}
+ \right]\dd v .
+\]
+This satisfies exactly the bounds on $D_\lambda$ in Section~\ref{loc:II.5}.
+The smooth multiplier $W$ and its fixed $z$ derivatives are bounded
+on the integration range, with one $\lambda$ derivative costing at
+most $C(1+t)$. Thus the scaled limit is
+$W(0,0,0)G(P(z))/\sqrt{a_1}$ with the same derivative estimates.
+Also $\lambda^{-3}\partial_z\beta$ tends to $a_1(1+z^2)$.
+The proof of~\eqref{asym} applies unchanged. In particular
+$|\beta_c-\beta^0(E)|=O(h^6)$.
+
+\subsection{The tails of the passage}\label{loc:II.7.3}
+
+Put $\sigma=h^{3/2}$. On $\sigma\le x\le\delta$ we remove the large
+autonomous rotations. Consider first the larger domain
+\begin{equation}\label{wed}
+ 0<x\le\delta,\qquad |E|\le c x^2,\qquad
+ |\beta-\beta^0(E)|\le c x^3
+\end{equation}
+for small fixed $c>0$. There $V-\beta\asymp x^3$ by integration of
+$V_x$. Each of $H_0$ and $H$ has two branches solving the equation
+of value $-\beta$ with $p$ of size $x^{3/2}$ and
+$\pm H_p\asymp x^{3/2}$ on the respective branches. This holds
+throughout the interpolation $H_0+\tau R$ for $0\le\tau\le1$,
+by~\eqref{avg} and the preceding square-root representation.
+
+With $x$ as time the Hamiltonian for $(\alpha,\beta)$ is $G_\pm=-p_\pm$
+on the respective branches, by the action form. Write $G_\pm^0$ for the
+autonomous version. Put
+\[
+ J_\pm(x,\beta,E)=\int_\delta^x\partial_\beta G_\pm^0(s,\beta,E)\dd s,
+ \qquad v=\alpha-J_\pm .
+\]
+The shifted equations are Hamiltonian in $(v,\beta)$ with Hamiltonian
+\[
+ D_\pm(x,v,\beta,E)=(G_\pm-G_\pm^0)(x,v+J_\pm,\beta,E).
+\]
+Indeed differentiating $v$ gives precisely the chain rule term
+$\partial_\beta J_\pm\,\partial_\alpha G_\pm$ in addition to
+$\partial_\beta(G_\pm-G_\pm^0)$.
+
+Multiply $D_\pm$ by a smooth cutoff of
+$(E/x^2,(\beta-\beta^0(E))/x^3)$ supported strictly inside the bounds
+in~\eqref{wed} and equal to one on the half-sized bounds. Extend by
+zero elsewhere and at $x=0$. For each fixed $k$ the resulting
+Hamiltonians obey, for sufficiently large $N$,
+\begin{equation}\label{tail}
+ \|D_\pm\|_{C^k}\le C_{k,N} x^{N/2-C_k}
+\end{equation}
+pointwise in $x$, including derivatives in $x,E$. Indeed successive
+implicit differentiations of the roots divide only by a derivative
+of size comparable with $x^{3/2}$, so all fixed derivatives cost
+at most fixed powers of $x^{-1}$. The integrals for $J_\pm$ have
+the same property because~\eqref{wed} holds for $s\ge x$ up to $\delta$.
+Differentiation of the roots in $\tau$ gives $-R/(H_0+\tau R)_p$.
+Integrating in $\tau$ thus supplies the factor $x^{N/2}$ up to fixed
+power losses. Composition with the shift and cutoff has only the same
+kind of losses. This proves~\eqref{tail}, with $C_k$ independent of $N$.
+
+Let $F_\pm(s)$ be the resulting maps from $0$ to $s\le\delta$ in
+$(v,\beta)$, with $E$ a parameter. They preserve area and are $C^4$
+including at $E=0$ by~\eqref{tail} and the variational equations.
+For fixed $E>0$ they are smooth since the cutoff vanishes near $x=0$.
+Moreover $F_\pm(\sigma)-\Id$ is $O(h^{3N/4-C})$ in $C^4$, and
+$F_\pm(\delta)$ tend to the identity in $C^4$ as $n\to\infty$ by
+uniform smallness near zero and convergence away from zero.
+For initial data $|\beta-\beta^0(E)|\le C_0h^6$ the cutoff stays
+one on $[\sigma,\delta]$. Indeed the drift to $x$ is bounded by
+$C x^{N/2-C'}$ by~\eqref{tail}, and $h^6=o(\sigma^3)$,
+$h^4=o(\sigma^2)$. Shrink $\delta$ if necessary.
+
+Use labels $(v,\beta)$ at $x=0$ for the shifted data at $\sigma$
+via $F_\pm(\sigma)$. These labels are defined by the extended equations,
+without any requirement that the physical orbit reach $x=0$.
+The effective exterior map in the labels is
+\[
+ \mathcal G_E=F_-(\delta)^{-1}\circ G^{\rm out}_{E,n}\circ F_+(\delta),
+\]
+where $G^{\rm out}_{E,n}$ is the selected exterior hit between the
+transformed sections $x=\delta$. At $\delta$ the shifts vanish.
+By transversality this map exists on a fixed neighborhood and
+$\mathcal G_E$ tends in $C^4$ to the radial exterior map of
+Lemma~\ref{excursion} with $R=\rho+\delta$. We need the physical
+interpretation only for input and output labels both in the preceding
+$O(h^6)$ range.
+
+\subsection{The central passage in momentum time}\label{loc:II.7.4}
+
+We compare the actual hit from $x=\sigma$ back to $x=\sigma$ with
+its autonomous version for $|\beta-\beta^0(E)|\le C_0h^6$, with $C_0$
+any fixed large constant. All angles may be lifted. We claim the
+difference in $(\alpha,\beta)$ is $O(h^{3N/4-C})$ in $C^3$, with a
+finite loss $C$ independent of $N$. A direct estimate in angle time
+would have to control a growing time interval.
+
+Choose $M$ so that the two endpoint roots at $x=\sigma$ are strictly
+inside $|p|<M\sigma^{3/2}$ with a fixed relative margin. On
+$|p|\le M\sigma^{3/2}$, $|x|\le M'\sigma$ with $M'$ sufficiently large,
+\[
+ -H_x=\frac{2\rho E+3c_3 x^2}{2\beta_*}+O(\sigma^3)\ge c' h^4 ,
+\]
+since $\sigma^3=h^{9/2}$. The same holds throughout the interpolation
+in $\tau$. For $|\beta-\beta^0(E)|\le 2C_0h^6$ the equation $H=-\beta$
+has a unique root $x$ in this box. The cubic at $x=\pm M'\sigma$
+dominates the $p^2$ term when $M'$ is large, and $h^6=o(\sigma^3)$.
+Thus we may use the increasing $p$ as time throughout. With $x$
+eliminated, the equations are
+\begin{equation}\label{pclock}
+ \frac{\mathrm d\alpha}{\mathrm dp}=\frac1{-H_x},\qquad
+ \frac{\mathrm d\beta}{\mathrm dp}=\frac{-H_\alpha}{-H_x}.
+\end{equation}
+The autonomous right side has form $(f(p,\beta),0)$. Its fixed
+derivatives grow at most polynomially in $h^{-1}$ by implicit
+differentiation. The difference of the right sides, through any needed
+fixed derivative order $k$, is $O(h^{3N/4-C_k})$. Indeed the same
+interpolation argument as for~\eqref{tail} now uses
+$R=O(\sigma^{N/2})$ and denominators bounded below by $c'h^4$.
+
+To see why the comparison loses only a fixed power of $h$, first
+subtract the autonomous shear by replacing $\alpha$ with
+$\alpha-\int_0^p f(s,\beta)\dd s$. This and its inverse have polynomial
+derivative bounds. The transformed vector field, including its first
+four derivatives, is then $O(h^{3N/4-C})$ by the chain rule.
+The time interval is bounded, so integration and the variational
+equations give the same estimate for deviation from the identity,
+including dependence on both time endpoints through order three.
+In particular $\beta$ stays in the enlarged range. Undoing the shear
+multiplies the bound by at most another fixed power of $h^{-1}$.
+
+The incoming endpoint $p_-(\sigma,\alpha,\beta,E)$ differs from its
+autonomous value by the same type of bound through order four, by the
+root estimates on~\eqref{wed}. For the outgoing endpoint solve
+\[
+ p-p_+(\sigma,\alpha(p),\beta(p),E)=0.
+\]
+The left side differs in $C^3$ by $O(h^{3N/4-C})$ from $p$ minus
+the autonomous outgoing root at the initial $\beta$. Indeed the
+autonomous root is angle independent, and the flow and root comparisons
+apply with polynomial derivative bounds. Hence the derivative in $p$
+tends uniformly to one. The root exists by the relative endpoint
+margin, and three implicit differentiations give the same type of
+estimate for the hit and its data. This proves the claim. All exponent
+losses here arise from finitely many differentiations of smooth bounded
+functions, divisions by quantities with fixed power lower bounds, or
+compositions of maps with polynomial derivative bounds.
+
+\subsection{Completion in the shifted coordinates}\label{loc:II.7.5}
+
+In the labels at zero the inner map is obtained by applying $F_-(\sigma)$,
+adding $J_-(\sigma)$ to the angle, performing the central hit, subtracting
+$J_+(\sigma)$, and applying $F_+(\sigma)^{-1}$. The autonomous angular
+contributions sum exactly to~\eqref{generalint}. All shifts have
+polynomial derivative bounds on the range considered, so the preceding
+estimates give the actual inner map as
+\[
+ (v,\beta)\longmapsto(v+\Theta(\beta,E),\beta)+O(h^{3N/4-C})
+ \quad\text{in }C^3 .
+\]
+Choose $N$ large enough that the final exponent exceeds $13$ as well
+as all preceding requirements.
+
+For sufficiently large fixed $n$, the map $\mathcal G_E$ has
+$\partial_v\beta_1<0$ near the reference point and $\beta_1=\beta$
+defines a graph $v=a_E(\beta)$, by the implicit function theorem and
+$C^4$ convergence. Write $v_1=d_E(\beta)$ on this graph. In Section~\ref{loc:II.6}
+use $y=v-a_E(\beta)$, $g=v_1-d_E(\beta_1)$ and
+$\Psi_E=\Theta+d_E-a_E$. Area preservation still gives $g_y=1$
+on the graph. The bounds of Section~\ref{loc:II.7.2} apply to this phase, and the
+scaled neighborhoods have both $\beta,\beta_1$ within $C_0h^6$ of
+$\beta^0(E)$ for a suitable $C_0$, since their scale is $b^{-1}=O(h^{13})$.
+Using the actual outgoing momentum in the subtraction
+of $a_E$ changes the error by at most $O(h^{3N/4-C})$ in $C^3$, by the
+$C^4$ bound. This error vanishes after rescaling, which costs at most
+a factor $O(h^{-13})$. Thus the limit is again~\eqref{quad} with
+$B=\partial_v\beta_1<0$ evaluated on the graph at $E=0,\beta=\beta_*$.
+For fixed $E>0$ the actual maps are smooth and preserve area.
+In particular $F_+(\delta)$ conjugates the return in these labels to
+the physical return on the outgoing section $x=\delta$. Section~\ref{loc:II.6.2}
+now gives the intervals for this single analytic interaction.
+This completes the argument for part~3 of Theorem~\ref{main}.
+
+\section{Sufficiently high energies}\label{loc:II.8}
+
+As $E\to+\infty$, the metric after a constant
+rescaling tends smoothly to a flat metric. We use Moser's invariant curve theorem
+on an annulus~\cite{Moser} to produce invariant sets suited to the finite
+quotients. No hypothesis on caps is needed in this section.
+
+\statement{high}{\noproof}{Proposition 7 - High energy on flat tori (not proved)}
+\begin{proposition}\label{high}
+Let $A$ be any smooth function on a flat two-torus. Given an integer
+$N\ge1$, the unit geodesic flow of $(A+E)|\mathrm dX|^2$ has at least
+$N$ pairwise disjoint compact invariant sets of positive volume for
+every sufficiently large $E$.
+\end{proposition}
+\scope{We have no formal proof of this assertion on a general flat torus. Proposition~\ref{channel} gives an elliptic orbit in the particular examples of Part~A.}
+
+\begin{proof}
+Divide the metric by $E$ and take period-one coordinates $(x,y)$ using
+a lattice basis. Let the inverse of the constant flat metric matrix
+in these coordinates be
+\[
+        \begin{pmatrix}a_0&b_0\\b_0&c_0\end{pmatrix},
+        \qquad d_0=a_0c_0-b_0^2>0 .
+\]
+In canonical momenta $(p_x,p)$ the unit-speed shell equation is
+\[
+        a_0 p_x^2+2b_0 p_xp+c_0p^2=1+A(x,y)/E .
+\]
+Take the branch $\dot x>0$. As in Section~\ref{loc:II.3.2}, using $x$ as time
+gives the Hamiltonian on the cylinder $(y,p)$,
+\[
+ K_E(x,y,p)=-p_x=
+ \frac{b_0p-\sqrt{a_0(1+A(x,y)/E)-d_0p^2}}{a_0}.
+\]
+Fix a closed interval of momenta of positive length strictly inside
+$|p|<\sqrt{a_0/d_0}$ and a slightly larger such interval. On the larger
+one $\dot x$ is uniformly positive for the rescaled metric and
+$\mathrm dp/\mathrm dx=O(E^{-1})$. Thus from the smaller interval
+the map from $x=0$ to $x=1$ is a first return and converges in every
+fixed $C^k$ norm to
+\[
+ (y,p)\longmapsto(y+\Omega(p),p),\qquad
+ \Omega(p)=\frac{b_0}{a_0}+\frac{d_0p}{a_0\sqrt{a_0-d_0p^2}},
+ \qquad \Omega'(p)=\frac{d_0}{(a_0-d_0p^2)^{3/2}}>0 .
+\]
+The return maps are exact symplectic since they are Hamiltonian
+time-one maps. In particular every smooth essential simple closed
+curve in the annulus meets its image. If the two were disjoint, the
+difference of their integrals of $p\dd y$ up to sign would be the
+positive area between them, contradicting exactness. Disjointness for
+a continuous graph would persist under smooth approximation.
+
+Choose $2N$ distinct Diophantine rotation numbers in the interior
+of the range of $\Omega$ on the smaller interval. For instance one
+can take quadratic irrationals, each satisfying
+$|\omega-k/l|\ge c_\omega/l^2$ for all integers $k,l$ with $l>0$.
+Moser's twist theorem gives invariant essential curves near the
+corresponding horizontal circles for all sufficiently large $E$.
+Indeed the substitution $p\mapsto\Omega(p)$ gives
+the standard unit twist in the limit, preserves the intersection
+property and retains convergence in every fixed smooth norm. Only finitely many
+rotation numbers are used, so take disjoint neighborhoods of the
+circles and a common threshold. In their order on the cylinder pair
+the first two curves, the next two, and so on. The closed annuli
+between paired curves have positive area and are invariant since the
+return map is an embedding preserving their boundary components.
+
+Sweep each annulus to its next return. These compact invariant sets
+have positive volume by transversality. They are disjoint because $x$
+increases strictly during every passage and the chosen hit is the
+first return. Restoring the constant metric factor preserves these
+properties.
+\end{proof}
+
+\Needspace{6\baselineskip}
+Take $N=9$. For each of the two mechanical clocks, after the time
+change and any required lifting and product with the center torus,
+at least one of the nine invariant sets has probability in $(0,1/9]$.
+Its union under the at most eight identifications
+of Section~\ref{loc:II.2.2} has probability less than one. This completes the argument
+for part~4 of Theorem~\ref{main} for each fixed smooth or analytic interaction.
+
+\lead{Proof of Corollary~\ref{other}}
+Choose the disk with matching jets and take
+$R$ close enough to its boundary for all collars in Section~\ref{loc:II.4} to be
+disjoint. The proofs of Sections~\ref{loc:II.3}--\ref{loc:II.7} use only this disk for the inner
+passage and the nonpositively curved exterior for the excursion.
+Section~\ref{loc:II.2.3} gives the lower energies for $A$ directly,
+and Section~\ref{loc:II.3.3} gives the normalized range for the approximants.
+Proposition~\ref{high} handles the upper limit. No quotient is needed
+for the geodesic statement.\hfill\qedsymbol
+
+\lead{Scope of the conclusion}
+The invariant curves in Sections~\ref{loc:II.3}--\ref{loc:II.8} would give all-time trapping.
+The formal proofs for the original gases give that conclusion on
+the smooth negative shells. On the other shells, \inpart{IIb} develops
+the consequences of the return estimates and gives precise
+sufficient conditions for the remaining implication.

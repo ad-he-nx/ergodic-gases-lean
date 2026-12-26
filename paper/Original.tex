@@ -1,0 +1,591 @@
+\paperpart{A}{Ergodic two-particle gases}
+Take two particles of mass one. At fixed energy the position determines the speed in configuration space. We can therefore find the paths of the particles first and then determine how fast the particles travel along them. The same family of curves will serve for two different interactions.
+
+\section{Two boxes and the meaning of repulsion}\label{loc:A.1}
+A particle acted on by a repulsive pair potential need not accelerate away from the other particle if a wall exerts a force in the opposite direction. We impose the sign condition on the force due to the other particle. In the square we impose it on each component, using the shorter displacement in that coordinate. We shall obtain both sign conditions from the same conformal factor.
+
+Donnay and Liverani~\cite{dl} constructed potentials on a two-torus for which the Hamiltonian flow is ergodic. For the present problem we also have to prescribe the signs of the forces. We start with the polynomial in Section~\ref{sec:polynomial} and change it near two points. The resulting caps are of the type introduced by Donnay~\cite{d1,d2} and used by Burns and Gerber~\cite{bg}.
+
+Write $\T_L^2=\R^2/(L\Z)^2$. All particles are labeled. We disintegrate Liouville volume by energy and, in the square, also by total momentum. Ergodicity refers to the resulting normalized probability. A measurable set invariant modulo null sets at every real time must be null or conull.
+
+\statement{thm:main}{}{Theorem 1 - Two repulsive interactions (proved)}
+\begin{theorem}\label{thm:main}
+For every $-3/5\le t\le27/64$ there is a family of bounded $C^\infty$ interactions with the following simultaneous properties.
+\begin{enumerate}
+\item On $[0,\pi]$ with specular endpoint reflections, the Hamiltonian
+\[
+  H_I=\tfrac12(p_x^2+p_y^2)+W(x)+W(y)+V(x,y)
+\]
+is ergodic at energy zero. The wall field $W$ decreases strictly up to $\pi/2$ and increases strictly thereafter. The interaction $V$ is symmetric, $V(x,x)=0$, and
+\begin{equation}\label{eq:wall}
+ V_x(x,y)>0,\qquad V_y(x,y)<0\qquad(0<x<y<\pi).
+\end{equation}
+Both inequalities reverse when the order of the particles reverses.
+\item On $\T_\pi^2$ the even interaction $U$ gives a Hamiltonian
+\[
+ H_S=\tfrac12\bigl(|p_1|^2+|p_2|^2\bigr)+U(q_1-q_2)
+\]
+which is ergodic on $p_1+p_2=P$, $H_S=|P|^2/4$, for every $P$ outside a countable union of proper affine lines. On $[-\pi/2,\pi/2]^2$,
+\begin{equation}\label{eq:square}
+ -z_i\,\partial_i U(z)>0\qquad(0<|z_i|<\pi/2).
+\end{equation}
+The corresponding force component vanishes at $z_i=0$ and at both ties $z_i=\pm\pi/2$.
+\end{enumerate}
+Both interactions can also be chosen real analytic, with the same wall field.
+\end{theorem}
+
+\lead{The family in Theorem~\ref{thm:main}}
+Fix $t$ in the closed interval. For each $M\in\R$ and all sufficiently small $\e>0$ the construction gives one smooth pair and a sequence of analytic pairs. The smooth pair and, for all sufficiently large $n$, the $n$th analytic pair have the asserted properties and satisfy
+\[
+             V(\pi,0)<-M,\qquad U(\pi/2,\pi/2)<-M .
+\]
+The interactions are bounded individually, with no bound uniform in the family. The exceptional lines may depend on the interaction. The stated energy levels are regular and every configuration is accessible. The flows are jointly measurable in time and state and preserve the specified probabilities, including at the exceptional momenta in the square.
+
+The interval interaction may depend on the positions separately. Only its contribution to the force is required to point away from the other particle. The square interaction is translation invariant and anisotropic. Neither construction uses a hard core. We make no assertion about every energy of a fixed interaction or a central force in a three-dimensional reflecting box.
+
+\section{One conformal factor and two force inequalities}\label{loc:A.2}\label{sec:polynomial}
+On $\T_{2\pi}^2$ we seek a positive $A=e^{2\ph}$ for which $A(dx^2+dy^2)$ has ergodic geodesic flow. Put
+\[
+ u=\cos x,\quad v=\cos y,\quad
+ b=1+uv-\frac{(u+v)^2}{6},\qquad f=b+\frac{t}{4}(u-v)^2 b^3 .
+\]
+Our initial choice is $A=1/f$ away from two poles. For $x=z_1+z_2$, $y=z_1-z_2$ set $X=\cos^2 z_1$, $Y=\cos^2 z_2$. Then $uv=X+Y-1$, $(u+v)^2=4XY$ and $(u-v)^2=4(1-X)(1-Y)$. Thus $f$ in the new coordinates is $p$, where
+\begin{equation}\label{eq:p}
+  g=X+Y-\tfrac23 XY,\qquad p=g+t(1-X)(1-Y)g^3 .
+\end{equation}
+Throughout the construction we preserve the two reflections, coordinate exchange and translation by $(\pi,\pi)$ in the original coordinates.
+
+\statement{lem:poly}{}{Lemma 2 - Polynomial inequalities (proved)}
+\begin{lemma}\label{lem:poly}
+For the stated $t$, write $d(u)=f(u,u)=1+u^2/3$ and $\alpha(u)=f_u(u,u)=u/3$. On $[-1,1]^2$ one has
+\begin{align}
+ \cK(f)&=\sum_{w=u,v}\bigl[(1-w^2)(f_w^2-f f_{ww})+w f f_w\bigr]
+           \ \ge\ \frac{(1+uv)^2}{100},\label{eq:K}\\
+ B(u,v,t)&=\frac{f_u(u,v)d(u)^2-\alpha(u) f(u,v)^2}{v-u}
+           \ \ge\ \frac{1-uv}{20} .\label{eq:B}
+\end{align}
+The quotient has its polynomial continuation on $v=u$. On $[0,1]^2$ one has
+\begin{equation}\label{eq:P}
+                  p_X\ge\tfrac14,\qquad p_Y\ge\tfrac14 .
+\end{equation}
+\end{lemma}
+\begin{proof}[Proof by exact polynomial arithmetic]
+The numerator in \eqref{eq:B} vanishes identically at $v=u$. Subtract each claimed bound and clear positive rational denominators. On an interval $[\ell/d_0,r/d_0]$ substitute
+\[
+         w=\frac{\ell+r Z}{d_0(1+Z)},\qquad Z\ge0 .
+\]
+Multiply by $[d_0(1+Z)]^m$ for degree $m$ in that variable. Repeat in all three variables. Nonnegative coefficients of the resulting integer polynomial prove the bound. The omitted upper faces follow by continuity.
+
+For \eqref{eq:K} split both spatial variables at zero. Each same-sign quadrant gives one box. In each mixed quadrant split $t$ at $-57/640$. Keep the upper parameter box intact and split the lower one at the midpoint of the $u$-interval. This gives eight boxes. For \eqref{eq:B} and $p_X$ one box each suffices. Exchange $X,Y$ for $p_Y$.
+\begin{center}\small
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Residual & Multidegree & Boxes & Coefficient positions\\
+\midrule
+Curvature \eqref{eq:K} & $(15,15,2)$ & 8 & 6,144\\
+Interval \eqref{eq:B} & $(16,15,2)$ & 1 & 816\\
+Square \eqref{eq:P}, $X$ & $(3,4,1)$ & 1 & 40\\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal proof checks the ten integer calculations by kernel reduction and establishes the evaluation identities and the covering of the boxes. The coefficient positions are those of the corresponding tensor Bernstein tables.
+\end{proof}
+Since $p(0,0)=0$, \eqref{eq:P} leaves just the poles $(0,\pi)$ and $(\pi,0)$ on $\T_{2\pi}^2$. Away from them $\ph=-\tfrac12\log f$ satisfies
+\[
+ \lap\ph=\frac{\cK(f)}{2 f^2}>0,\qquad K=-e^{-2\ph}\lap\ph<0 .
+\]
+Here $K$ denotes Gaussian curvature. The two mechanical prescriptions are
+\begin{equation}\label{eq:potential}
+\begin{aligned}
+ W(x)&=-\frac1{2d(\cos x)},& V(x,y)&=-A(x,y)-W(x)-W(y),\\
+ U(z)&=-A(z_1+z_2,z_1-z_2).&&
+\end{aligned}
+\end{equation}
+On the unchanged region the identities
+\[
+ W'(x)=-\frac{\sin x\,\alpha(u)}{d(u)^2},\qquad
+ V_x=\frac{\sin x\,(u-v) B(u,v,t)}{f^2 d(u)^2},\qquad
+ U_{z_1}=-\frac{\sin(2z_1)\,p_X}{p^2}
+\]
+give the desired signs. The diagonal remains unchanged, so $V(x,x)=0$. The endpoint identity $B(1,1,t)=8(27-64t)/243$ shows why a larger $t$ fails for this exterior formula near a same-wall corner.
+
+\section{Smooth caps and the geodesic flow}\label{loc:A.3}\label{sec:caps}
+\subsection{The transition annulus}\label{loc:A.3.1}
+In centered flat coordinates $(\xi,\eta)$ put $r^2=\xi^2+\eta^2$. At either pole
+\[
+ f=\tfrac12 r^2-\tfrac1{12}r^4+O(r^6),\qquad
+ \ph=\ph_0+O(r^4),\qquad
+ \ph_0=-\log r+\tfrac12\log 2+r^2/12 .
+\]
+The term $-(u+v)^2/6$ cancels the angular dependence at fourth order and the term containing $t$ starts at order six. After scaling $(\xi,\eta)=\e(\xi_0,\eta_0)$ on a fixed annulus, Taylor expansion and division by $r^2$ give a smooth bounded remainder in $(\ph-\ph_0)/\e^4$, with bounded derivatives through order two in the scaled coordinates.
+
+Let $\chi$ be a nondecreasing smooth step, zero on $(-\infty,0]$ and one on $[1,\infty)$. Replace $\ph$ on $\e\le r\le 2\e$ by
+\[
+  \ph_0+\chi\bigl((r^2/\e^2-1)/3\bigr)(\ph-\ph_0).
+\]
+The correction to $\ph_0$, extended by zero inside, has second derivatives $O(\e^2)$. Thus the Laplacian is $1/3+O(\e^2)>0$ on this annulus.
+
+In either the original orthonormal frame or the one rotated through $\pi/4$, the correction is even in each coordinate by reflection and exchange symmetry about the pole. Its derivative in a coordinate $l$ is therefore $O(\e^2|l|)$, by integration from the axis. Since $(\ph_0)_l=l(-1/r^2+1/6)$, the new function decreases strictly as $|l|$ increases, even arbitrarily close to the axis.
+
+\subsection{The interior profile}\label{loc:A.3.2}
+For a radial function put $h=1+r\ph_r$. Then $\lap\ph=h_r/r$ off the center. A circle of positive radius is geodesic exactly when $h=0$, since its metric radius is $re^\ph$ and the radial distance element is $e^\ph\dd r$. Put $\rho=\e/2$ and $a=\rho^2$. The inner profile is
+\begin{equation}\label{eq:profile}
+ s=r^2/a,\qquad h_1=\left(\frac{1-s}{1+s}\right)^2,\qquad
+ \ph_1=C+\frac{2}{1+s}.
+\end{equation}
+The outer profile for $\ph_0$ is $h_0=as/6$. On $[1+a/8,1+a/4]$ we have $0<h_1<h_0<1$ for small $a$, and both functions increase strictly. Use
+\[
+ \psi=\chi\left(\frac{s-1-a/8}{a/8}\right),\qquad h=(1-\psi)h_1+\psi h_0 .
+\]
+Then $h_s>0$ for $s>1$ up to $r=\e$. Integrate $\ph_s=(h-1)/(2s)$ inward with value $\ph_0$ at $s=1+a/4$. This fixes $C$ in \eqref{eq:profile} and gives a smooth function at the center. Since $h<1$ for $0<r\le\e$, the radial derivative is strictly negative. Through $s=1+a/8$ we have
+\[
+ K=\frac{8e^{-2\ph_1}(1-s)}{a(1+s)^3},\qquad
+ K_s=\frac{16e^{-2\ph_1}s(s-3)}{a(1+s)^5}.
+\]
+Thus $K$ decreases to zero on the disk $s\le1$ and has strictly negative outward derivative at its geodesic boundary. The remainder of the surface has negative curvature.
+
+Use identical replacements at every lift of either pole. Write $d_0(x)=\arcsin(\sin x)$ and $r_*=(d_0(x)^2+d_0(y)^2)/\e^2$ for the folded squared radius. The sign $\cos x\cos y<0$ selects the pole charts, where $r_*=s/4$. The formulas agree with the exterior before the chart edges.
+
+Near $(0,\pi)$, $(-A)_x>0$ for $x>0$ and $(-A)_y<0$ for $y<\pi$, while $W'(x)<0<W'(y)$ in the interior there. This proves \eqref{eq:wall} in the changed region by exchange. For \eqref{eq:square} each centered rotated coordinate measures signed distance from a tie, up to a constant factor. The signs just proved give strict repulsion and symmetry gives the zero components. Translation by $(\pi,\pi)$ and periodicity make $U$ periodic of period $\pi$ in each variable.
+
+\subsection{Geodesic dynamics on the common cover}\label{loc:A.3.3}\label{sec:marked}
+We follow Burns and Gerber~\cite{cones,bg}. Their cone argument uses the work of Wojtkowski~\cite{woj} on Lyapunov exponents and of Pesin~\cite{pesin} on the stable and unstable manifolds. We give the estimates and the construction of the arcs directly for our metrics. The base periods on the common cover are $4\pi$ and the angle period is $2\pi$. For the interval it remains to change time and fold the square. For the periodic problem we must also account for the motion of the center of mass. Here we need ergodicity. The Bernoulli conclusion for the metrics on the sphere in~\cite{bg} does not by itself give a Bernoulli theorem for either physical flow.
+
+The key quantity is the product of a transverse displacement and its derivative along a geodesic. It increases in negative curvature for any nonzero transverse Jacobi field. We first show that the product cannot decrease across an entire cap, even though its derivative may change sign inside. Repeated gains then give contracting arcs in both time directions. To conclude ergodicity we must control what happens to null sets when these arcs cross.
+
+Write $q=(x,y)$, $e_\theta=(\cos\theta,\sin\theta)$ and $e_\theta^\perp=(-\sin\theta,\cos\theta)$. For any smooth periodic $\ph$ the unit geodesic field and the three components of a variation $(\xi,\nu)$ are
+\[
+ \mathcal V=e^{-\ph}(e_\theta,\grad\ph\cdot e_\theta^\perp),\qquad
+ \lambda=e^\ph e_\theta\cdot\xi,\quad J=e^\ph e_\theta^\perp\cdot\xi,\quad
+ R=\nu+\ph_x\xi_y-\ph_y\xi_x .
+\]
+The bounded periodic field has a complete smooth flow $\Phi$. Along $D\Phi_{\sigma\tau}$, $\sigma=\pm1$, differentiation gives $\lambda'=0$ and, with $D=\sigma R$,
+\begin{equation}\label{eq:J}
+ J'=D,\qquad D'=-kJ,\qquad k(\tau)=K(\Phi_{\sigma\tau}z),\qquad Q=JD .
+\end{equation}
+The frame takes $\mathcal V$ to $(1,0,0)$. For instance, differentiating the transverse displacement along a forward variation gives
+\[
+ J'=\nu+(\grad\ph\cdot e_\theta)(e_\theta^\perp\cdot\xi)
+       -(\grad\ph\cdot e_\theta^\perp)(e_\theta\cdot\xi)=R.
+\]
+Differentiating $R$ cancels the mixed terms and leaves $e^{-2\ph}(\lap\ph)J$. Conservation of the Wronskian preserves $J\wedge R$ and hence the volume $\lambda\wedge J\wedge R=e^{2\ph}\dd x\dd y\dd\theta$. On the contact plane $\ker\lambda$, $J^2+R^2$ is uniformly equivalent to squared tangent norm.
+
+\lead{The return criterion}
+Let $\mathcal U=\{m<0\}$ for a continuous periodic function $m\ge K$. Assume $\mathcal U$ is path connected, almost every orbit visits it at some real time, and every solution of \eqref{eq:J} in either time direction satisfies
+\begin{equation}\label{eq:return}
+ Q(l)\le Q(b)\qquad(l<b,\ \Phi_{\sigma l}z,\Phi_{\sigma b}z\in\mathcal U).
+\end{equation}
+We call these endpoints marked. Sections~\ref{sec:rates}--\ref{sec:hopf} show that the flow is ergodic under these hypotheses. We first verify them for the smooth caps with $m=K$. Disjoint closed disks have path connected exterior on the torus, as one sees by detouring around slightly larger disks. Taking the product with the angle circle preserves this property.
+
+\lead{Passage through a cap}
+Center the coordinates at the pole. Along a unit geodesic,
+\[
+ S=e^{2\ph}q\cdot q',\qquad S'=1+q\cdot\grad\ph=h_1,\qquad
+ s'=2e^{-2\ph}S/a,\qquad S''=-kS
+\]
+on the cap, by \eqref{eq:profile}. An orbit avoiding the exterior stays in one disk. A nonzero $S$ would force unbounded change in $s$ in one time direction by monotonicity. Thus $S\equiv0$ and $s\equiv1$, a null condition. On a component $(l,b)$ of $s<1$ between visits, $S$ increases strictly from negative to positive, $S'=k=0$ at the ends, and $k'S\le0$, strictly somewhere.
+
+Suppose $Q(l)>Q(b)$. Constancy of $S'J-SD$ implies $S(l)D(l)=S(b)D(b)$, so $D(b)\ne0$. The solution
+\[
+ Y=D(b)\big[(J(b)-J(l))S-(S(b)-S(l))J\big]
+\]
+has $Y(l)=Y(b)=-S(l)(Q(l)-Q(b))>0$ and $Y'(b)<0$. Thus $S'Y-SY'>0$ is constant. The ratio $Y/S$ decreases on either side of the zero of $S$. The endpoint signs and the Wronskian at the zero give $Y>0$ everywhere. But $S'Y'+kSY$ vanishes at both ends and has derivative $k'SY\le0$, strictly negative somewhere. This contradiction proves the passage inequality.
+
+Where $k\le0$, $Q'=D^2-kJ^2\ge0$. On the closed set of those times between visits, maximize $Q(\tau)+\gamma\tau$ for $\gamma>0$. Any maximizer before the last endpoint is excluded by a nearby point to the right or by jumping over a gap as above. Let $\gamma\downarrow0$. This proves \eqref{eq:return} even with infinitely many gaps.
+
+\subsection{Recurrence and exponential estimates}\label{loc:A.3.4}\label{sec:rates}
+Fix $\sigma$, take $T=\Phi_\sigma$ and denote the normalized invariant volume by $\mu$. We work at almost every $z\in\mathcal U$. For $h=1/(i+1)$, $i\ge0$, let $W_h$ consist of the points where $m(\Phi_{\sigma\tau}z)\le-h$ throughout $[0,h]$. These windows cover $\mathcal U$ by continuity.
+
+\lead{Returns with controlled gaps}
+For almost every point of $W_h$ some $d=1/(l+1)>0$ gives at least $dn$ visits to $W_h$ among the first $n$ iterates, starting at time zero, for every $n\ge1$. Indeed the functions
+\[
+ F_0=0,\qquad F_{n+1}=(d-\one_{W_h}+F_n\circ T)_+
+\]
+increase in $n$ and dominate the deficit $dn-\sum_{j<n}\one_{W_h}\circ T^j$. On $\{F_n>0\}$ the recursion gives $F_n-F_n\circ T\le d-\one_{W_h}$, and elsewhere the difference is nonpositive. Integration gives $\mu(W_h\cap\{F_n>0\})\le d$. Take the increasing union in $n$ and let $d\downarrow0$.
+
+For fixed $h,d$ call the subset satisfying all the visit bounds $B$. For almost every $z\in B$, the times $\mathcal S=\{j\ge0:T^jz\in B\}$ have sublinear gaps. Indeed, writing $\tau_B$ for first positive return, the sets $T^n(B\cap\{\tau_B>n\})$ are pairwise disjoint. Thus $\sum_n\mu(B\cap\{\tau_B>n\})\le1$. For any integer $m_0>0$ and $0\le i<m_0$, apply Borel--Cantelli to $T^{m_0 k+i}z\in B$ with next return later than $k$ steps. Eventually every such gap is at most $k$. Consequently, for any $\gamma>0$ each $n$ admits $j\in\mathcal S$ with $0\le n-j\le C_\gamma+\gamma n$.
+
+\lead{Two transverse directions}
+Write $E=J^2+D^2$ and $C_0=\sup|1-K|$. Globally $|E'|\le C_0 E$. On a window, $Q'\ge hE\ge2h|Q|$. Hence at its start $j$,
+\[
+ Q(j+h)\ge e^{\pm 2h^2}Q(j),\qquad Q(j+h)-Q(j)\ge\beta E(j),
+ \qquad\beta=h^2 e^{-C_0h}.
+\]
+Both signed bounds hold. Count the disjoint windows from $j\in\mathcal S$ to any marked $b\ge j+2$ and use \eqref{eq:return} between them. With $c=h^2d$ this gives $Q(b)\ge e^{\pm c(b-j)}Q(j)$.
+
+Choose a unit contact vector $v$ with $Q_v\le0$ at every future mark. For a finite list pull back the line $\lambda=J=0$ from the last mark, normalize and use compactness. Reversing time with its own window gives $w$ with $Q_w\ge0$ at zero and hence at all future marks. Both initial signs are strict by the window gains. At good returns $\beta E_v\le-Q_v$, so the directions are uniformly separated. For any rescalings put $u=v+w$. Expanding $0\le Q_w$ yields $\beta E_v\le\sqrt{E_v E_u}+E_u/2$. Young's inequality gives $E_v\le(1+\beta)E_u/\beta^2$, hence
+\[
+ E_v+E_w\le \bigl(3(1+\beta)/\beta^2+2\bigr)E_{v+w}.
+\]
+For $j\le l$ in $\mathcal S$ the gains give $E_v(l)\le e^{2c}\beta^{-1}e^{-c(l-j)}E_v(j)$ and $E_w(j)\le(1+1/\beta)E_w(l)$, using the first window at $j$ for the latter bound when $j<l$.
+
+Transport the splitting $\R v\oplus(\R w+\R\mathcal V)$ by $DT^j$. Denote projection at time $m$ onto the first and second summands, followed by transport to $n$, by $P_{nm}$ and $Q_{nm}$ respectively. In particular $P_{nn}+Q_{nn}=I$. With $\eta=c/12$ and a point-dependent constant $B_0$,
+\begin{equation}\label{eq:split}
+ \begin{aligned}
+ \norm{P_{nm}}&\le B_0 e^{\eta m-3\eta(n-m)} &&(m\le n),\\
+ \norm{Q_{nm}}&\le B_0 e^{\eta m} &&(n\le m).
+ \end{aligned}
+\end{equation}
+Indeed, project at the last good return before or at $m$. The separation bound and the invariant contact coordinate control both projections there. Use the preceding inequalities between the last good returns for $m$ and $n$, and $|E'|\le C_0 E$ on the two gaps. The extra factors are bounded by a constant times $\exp(C_1\gamma(m+n))$, including the change in the decay exponent. Taking $\gamma$ small gives \eqref{eq:split} from the intervening norm decay $e^{-c(n-m)/2}$ in the first case and the uniform backward bound in the second.
+
+\subsection{Stable and unstable arcs}\label{loc:A.3.5}\label{sec:arcs}
+Use Euclidean lifts with the maximum norm. At $z_j=T^jz$ set
+\[
+ R_j(u)=T(z_j+u)-T(z_j)-DT(z_j)u .
+\]
+There is a uniform bound $\norm{R_j(u)-R_j(v_0)}\le L\max(\norm u,\norm{v_0})\norm{u-v_0}$ by smoothness and periodicity. To find an orbit following $z_j$, solve
+\begin{equation}\label{eq:perron}
+ u_n=P_{n0}(bv)+\sum_{j<n}P_{n,j+1}R_j(u_j)
+                    -\sum_{j\ge n}Q_{n,j+1}R_j(u_j).
+\end{equation}
+In the norm $\sup_n e^{2\eta n}\norm{u_n}$ the two sums together have Lipschitz bound $B_0e^{3\eta}Lr/(1-e^{-\eta})$ on the ball of radius $r$, by \eqref{eq:split}. Take it below $1/2$ and $|b|\le r/(2B_0)$. The fixed point satisfies $z_{n+1}+u_{n+1}=T(z_n+u_n)$ by cancellation of the two series and $P_{nn}+Q_{nn}=I$.
+
+The derivative in $b$ solves the same equation with initial term $P_{n0}v$ and remainders replaced by $DR_j(u_j)$ applied to the unknown sequence. Its linear operator has norm at most $1/2$. The quadratic Taylor error in the original equation gives an $O(|\Delta b|^2)$ error after subtracting this linearization, and the derivative is Lipschitz by the same series bound. Thus $\gamma(b)=z+u_0(b)$ is $C^{1,1}$, with $\gamma'(0)=v$. Bounded derivatives for the fractional time give
+\[
+ \norm{\Phi_{\sigma\tau}\gamma(b)-\Phi_{\sigma\tau}\gamma(b')}
+ \le C_z e^{-2\eta\tau}|b-b'|\qquad(\tau\ge0).
+\]
+Its tangents are contact by invariance of $\lambda$ and decay. The two signs of $\sigma$ give stable and unstable arcs.
+
+\lead{Uniform lengths after pulling back}
+Group the base points by common bounds on the arc, its derivative and Lipschitz constant, a common domain and tracking constants. Use a countable choice of bounds. On compact coordinate boxes the resulting existence sets can be taken compact by Arzelà--Ascoli applied to arcs and derivatives. The requirement $m<0\Rightarrow Q_v\le0$ at each future time is closed. We apply recurrence to each block intersected with the half ball below.
+
+Fix a marked point $p$ and a small ball of radius $r$ with a common window $[0,h]$ in both directions. Set $\ell_\sigma=J_p-\sigma R_p$ as a fixed linear functional and $W_\sigma=\sqrt{-\sigma JR}$ in the negative cone. A nonzero contact tangent satisfying $Q(h)\le0$ has $Q(0)<0$ by strict gain. Compactness of the unit tangents therefore gives some $0<\alpha<1$ with
+\[
+ W_\sigma\ge\alpha\norm v,\quad
+ |\ell_\sigma(v)|\ge\alpha\max(W_\sigma,\norm v),\quad
+ |\ell_{-\sigma}(v)|\le(1-\alpha)|\ell_\sigma(v)|.
+\]
+Here the inequalities at $p$ follow from $J$ and $\sigma R$ having opposite signs. By shrinking $r$ they persist, with $\alpha$ reduced if needed, and $|\lambda_p(v)|\le\epsilon|\ell_\sigma(v)|$ for any prescribed $\epsilon>0$.
+
+At a late return to the same block in the half ball, take two short sides of uniform size through the returning point. A slightly later mark gives $Q(h)<0$ at the base, uniformly by compactness. The common derivative bounds retain $Q(h)\le0$ on both sides. Pull them back through successive returns to the block and half ball, translating by deck vectors and truncating at the first exit from the ball. If the time between returns is $t_0\ge1$, the retained tangents at the earlier visit satisfy
+\[
+  0\ge Q(t_0)\ge Q(h)\ge e^{-2h^2}Q(0).
+\]
+Thus an uncut side gains a factor $e^{h^2}$ in $\int W_\sigma$ under pullback. A cut side has $\int W_\sigma\ge\alpha r/2$ by its displacement. Starting sufficiently late produces both sides of at least this length, with exponential tracking preserved by every finite pullback.
+
+\lead{Local crossing}
+The coordinate $\ell_\sigma$, measured from the base, parametrizes the two sides together over at least $[-\alpha^2r/2,\alpha^2r/2]$. Their Lipschitz bound is $1/\alpha$ and the slope in $\ell_{-\sigma}$ is bounded by $\kappa=1-\alpha$. The signs of the initial tangents are opposite. For stable $\gamma$ and unstable $\delta$ based sufficiently near $p$, solve
+\[
+ H(b,u,t)=\gamma(b)-\Phi_t\delta(u)=0,\qquad
+ A_0=(\ell_+,-\ell_-,-\lambda_p).
+\]
+In these coordinates $\zeta\mapsto\zeta-A_0 H(\zeta)$ has Lipschitz constant at most $\kappa+3\epsilon$ on a sufficiently small cube. The three principal terms cancel the identity. The two cross slopes contribute at most $\kappa$, the two contact errors at most $2\epsilon$, and the remaining short-time flow error at most $\epsilon$ by continuity of its derivative. Choose $\epsilon=(1-\kappa)/4$. Moving the bases close enough to $p$ makes the image of the origin smaller than the unused fraction of the cube radius. The fixed point gives an intersection after a time shift.
+
+\subsection{Absolute continuity at a crossing}\label{loc:A.3.6}\label{sec:holonomy}
+An intersection alone does not ensure that a statement valid almost everywhere holds there. We give the distortion estimate and both null-set arguments. Write $\pi_q$ for projection onto the two position coordinates. For every small $\epsilon>0$, almost every lifted marked point $x$ admits $B\ge1$ and scales $a_n=\norm{DT_x^n w}/\norm w$, $a_0=1$, satisfying for $j\le n$
+\[
+ a_j\le B e^{\epsilon j}a_n,\qquad a_{j+1}\ge a_j/B,\qquad
+ \norm{DT^{n-j}_{T^jx}}\le B e^{\epsilon j}a_n/a_j .
+\]
+Use the good-return bounds with $c$ replaced by any $0<c'\le c$ and take arbitrarily small gap exponents. For the last inequality, resolve at $j$ into the stable, complementary contact and flow directions. The norms of these projections grow subexponentially in $j$. Up to this factor the stable and flow contributions are bounded, while the complementary direction expands by exactly $a_n/a_j$. The step bound follows from bounded inverse derivative.
+
+For $d=x'-x$ either $\norm d\le B\norm{\pi_q d}$ or, increasing $B$ as needed,
+\begin{equation}\label{eq:shift}
+ \norm{DT_x^n d+b\mathcal V(T^n x)}\ \ge\ a_n\norm d/B
+ \qquad(n\ge0,\ b\in\R).
+\end{equation}
+Indeed, an almost vertical $d$ has $|(J\wedge R)(v,d)|$ bounded below by a positive multiple of $\norm d$ since $J(v)\ne0$. Area preservation and boundedness of $DT^nv$ first give a lower bound proportional to $\norm d$ for the shifted vector. Its contact-coordinate value is bounded by a constant times its norm. Subtract the flow component and the transported stable component, the latter bounded by a constant times $\norm d$. The remainder is a multiple of $DT^nw$ with coefficient of absolute value $|(J\wedge R)(v,d)/(J\wedge R)(v,w)|$. This proves \eqref{eq:shift}.
+
+Take countably many compact blocks for these estimates, fixing $\epsilon$ in a sequence decreasing to zero and taking integer $B$. Closedness follows by retaining the scales as auxiliary variables, bounded above at each fixed $n$ by the derivative norm and below by $1/B$. On a block use the relation $x\mathrel{\mathcal R} y$ if there exists $|\theta|\le r_0$ with
+\[
+  \norm{T^n y-T^n\Phi_\theta x}\le r_0 e^{-4\epsilon n}\qquad(n\ge0).
+\]
+For $r_0$ small enough, related pairs $(x,y)$ and $(x',y')$ satisfy
+\begin{equation}\label{eq:hol}
+ \norm{x-x'}\le C\max\bigl(\norm{\pi_q(x-x')},\norm{y-y'}\bigr).
+\end{equation}
+We justify this estimate with the shift present, since the crossing just constructed includes an unknown real time.
+
+\lead{Proof of \eqref{eq:hol}}
+Use \eqref{eq:shift} in the only case requiring proof and assume $x'\ne x$. Apply the inverse of the first time shift to both $y$ and $y'$. The Lipschitz constant of this map is uniformly bounded. We may thus compare $y$ with $x$ and $y'$ with $\Phi_\theta x'$, with the new shift and tracking errors as small as needed. Stop at the first $n$ for which either pair $(x,x')$ or $(y,y')$ has separation at least $8\delta e^{-2\epsilon n}$ under $T^n$.
+
+Before this time both pairs lie within $9\delta e^{-2\epsilon j}$ of $T^jx$ at step $j$. For either pair with initial difference $d_0$, the error of its difference at time $n$ from $DT_x^n d_0$ is bounded by
+\[
+ \Lambda a_n\norm{d_0},\qquad
+ \Lambda=\frac{18 B^3 e^\epsilon L\delta}{1-e^{-\epsilon}}\le\frac1{2B}.
+\]
+Indeed use the inductive bound $2Ba_j\norm{d_0}$ for the difference at step $j$. Multiply it by $9L\delta e^{-2\epsilon j}$ for the Taylor error and transport from $j+1$ to $n$ by the derivative bound on the block. The geometric sum gives the displayed estimate and closes the induction for sufficiently small $\delta$. If there were no stopping time, \eqref{eq:shift} with $b=0$ and $a_n\ge1/B$ would contradict vanishing separation.
+
+At the stopping time put $p=T^n x$, $q=T^n x'$ and $A_1=a_n\norm{x'-x}/(2B)$. We have
+\[
+ A_1\le\norm{q-p+b\mathcal V(p)}\quad(b\in\R),\qquad \norm{q-p}\le4B^2 A_1 .
+\]
+Since the speed is bounded away from zero, $|\theta|+\norm{q-p}$ is bounded by a constant times $\norm{q-p+\theta\mathcal V(p)}$. The error in replacing $\Phi_\theta q-q$ by $\theta\mathcal V(p)$ is $O(|\theta|(|\theta|+\norm{q-p}))$. Choose the shift small enough that this error is at most $\tfrac14\norm{q-p+\theta\mathcal V(p)}$. Take each tracking error at most $\delta e^{-2\epsilon n}/(4B^2)$. If the first pair reaches the threshold, the sum of the two errors is at most $A_1/4$. Otherwise the second pair already exceeds $\norm{q-p}\ge A_1$. In either case
+\[
+ A_1/2\le\norm{T^ny'-T^ny}\le2Ba_n\norm{y'-y},
+\]
+as required. For almost every marked base, recurrence to these blocks covers every exponentially following point together with a short interval of its flow translates. Indeed take $4\epsilon$ below the tracking rate, then shift both points to a sufficiently late return, using a common deck translation. The tracking bound then holds for all subsequent iterates.
+
+\lead{Null sets on a stable arc}
+Lift an invariant null set $D$ from the torus. For any two-coordinate projection $\rho$, the map $(y,\pi_q x)\mapsto(x,\rho y)$ on related pairs is well defined and Lipschitz by \eqref{eq:hol}. Its image for $y\in D$ is null in dimension five. Fubini gives, for almost every $x$, a null projection $\rho\{y\in D:x\mathrel{\mathcal R}y\}$.
+
+Discard the countably many preimages of exceptional bases under integer times and deck shifts. Sweep a stable side by $(s,t)\mapsto\Phi_t(\Phi_{\sigma n}\gamma(s)+w)$ in a return chart. The side's nonzero contact tangent is independent of the flow direction. Some projected two-dimensional derivative is therefore invertible locally. Apply the preceding null conclusion in the return charts, then pull it back using these local inverses. All chart choices are countable. If a parameter is bad, invariance makes a whole interval of flow times bad. Fubini thus gives a null set of bad parameters on every such side at almost every marked base.
+
+\lead{Avoidance by unstable arcs}
+Fix a Lipschitz curve $\gamma$ and a null parameter set $E$. Use the reverse time direction. On $x\mathrel{\mathcal R}\gamma(s)$ the map $(\pi_q x,s)\mapsto x$ is Lipschitz by \eqref{eq:hol}. Its image for $s\in E$ is null. This excludes every unstable follower of almost every base from $\gamma(E)$, even after an arbitrary time shift. Indeed, if $\Phi_t y=\gamma(s)$, take a rational $q$ so close to $t$ that $t-q$ is in the allowed interval. At return time $n$ the test curve is $\Phi_{\sigma n-q}\gamma(s)+w$ with $w$ a deck vector. These choices are countable.
+
+\subsection{The Hopf argument}\label{loc:A.3.7}\label{sec:hopf}
+We use the Hopf argument in the form of Burns and Gerber~\cite[Section~\ref{loc:A.3}]{cones}. We shall compare membership in an invariant set along a stable arc and then along an unstable arc. The point where the arcs meet must belong to a prescribed set of full measure, possibly after a shift in time.
+
+For any conull set $G$, choose a measurable conull $G_0\subset G$ and set
+\[
+ H=\{x:\Phi_t x\in G_0\text{ for almost every }t\in\R\}.
+\]
+This is exactly invariant and conull by Fubini. In a crossing neighborhood fix one typical stable base $x\in G$. Its two sides miss $H$ only on null parameter sets. Apply unstable avoidance to these two fixed sets. For almost every unstable base $y$ in the neighborhood the crossing lies in $H$. A further shift gives a point $z\in G$. The pair $x,z$ approaches exponentially forward in time, and $y,z$ backward, each with a fixed offset of time. This order of choices avoids needing a measurable selection of arcs.
+
+Let $D$ be a measurable set invariant modulo null sets at every time. The same operation used to define $H$, applied to $D$, gives an exactly invariant representative by Fubini. Use that representative. Choose compact $K_n\subset D$ and $L_n\subset D^c$ with respective errors at most $2^{-n}$. The compact sets $\Phi_{[-n,n]}K_n$ and $L_n$ are disjoint. Let $\Delta_n>0$ be a lower bound for their separation and choose $t_n\ge n$ with $e^{-t_n/(n+1)}<\Delta_n$.
+
+By invariance of volume and Borel--Cantelli there is a conull $G$ on which both images at $\pm t_n$ eventually lie in $K_n\cup L_n$. Two points of $G$ approaching exponentially in either direction with a fixed time offset must agree in membership in $D$. Otherwise their images would violate the separation for large $n$, since the offset lies in $[-n,n]$ and the exponential rate eventually exceeds $1/(n+1)$. If necessary interchange the two points and reverse the offset.
+
+The crossing through $z$ now makes membership almost everywhere constant in a neighborhood of each marked point. Nonempty open overlaps have positive volume. By connectedness and a countable subcover the same constant works throughout $\mathcal U$ almost everywhere. Almost every orbit visits $\mathcal U$ at a rational time by openness. This proves ergodicity and completes the return criterion.
+
+\Needspace{6.5\baselineskip}
+\section{Mechanical flows and invariant measures}\label{loc:A.4}\label{sec:mech}
+\subsection{Disintegration on the specified shells}\label{loc:A.4.1}
+For $H=c|p|^2-B(q)$ with $p\in\R^2$, $c>0$, write $p=r e_\theta$. Since $r\dd r=\dd E/(2c)$ at fixed $q$, the unnormalized shell measure acts by
+\begin{equation}\label{eq:shell}
+ \nu_E(g)=\frac1{2c}\int_{B(q)+E>0}\int_0^{2\pi}
+ g\left(q,\sqrt{\frac{B(q)+E}{c}}\,e_\theta\right)\dd\theta\dd q .
+\end{equation}
+For every nonnegative measurable test $f$, integrating $f(H(q,p),q,p)$ against $\dd q\dd p$ gives $\int \nu_E(f(E,\cdot))\dd E$. We use the explicit formula at the prescribed levels and verify its agreement with the normalized quotient laws there. An almost-everywhere identity in $E$ alone would leave the law at a single energy undetermined.
+
+In the interval, $c=1/2$, $B=A$ and $E=0$. The mass is $2\pi^3$. The law is uniform in $(x,y)$ with independent uniform angle and $p=\sqrt{2A}\,e_\theta$.
+
+In the square take product Haar probability on the positions and write $p_1=P/2+p$, $p_2=P/2-p$. This change has absolute determinant one. Apply \eqref{eq:shell} with $c=1$, $B=-U(q_1-q_2)$ and relative energy $E-|P|^2/4$, integrating also in $P$. The joint law in $\dd P\dd E$ thus has factor $1/2$. At zero relative energy the mass is $\pi$, the positions have product Haar law and $p=\sqrt{-U}\,e_\theta$ with independent uniform angle. In the formal proof the positions in the square are measured in units of $\pi$ and the momenta in physical units.
+
+\subsection{The mechanical clock}\label{loc:A.4.2}
+For $H_0=c|p|^2-A(q)$ the shell $H_0=0$ is the level $G=1$ of $G=c|p|^2/A$ and there $\dd G=\dd H_0/A$. To compare with the \emph{unit-speed} geodesic, put $k=\sqrt c$. At $p=e^\ph e_\theta/k$ Hamilton's equations give
+\[
+  \dot q=2ke^\ph e_\theta,\qquad
+  \dot\theta=2ke^\ph\grad\ph\cdot e_\theta^\perp .
+\]
+Thus the mechanical flow $\Psi$ satisfies
+\[
+ \Psi_\tau z=\Phi_{\alpha_z(\tau)}z,\qquad
+ \alpha_z'(\tau)=b(\Psi_\tau z),\qquad \alpha_z(0)=0,\qquad b=2kA .
+\]
+The two clocks are global smooth inverses along each orbit because $b$ is bounded above and bounded away from zero.
+
+The geodesic flow preserves $b\dd q\dd\theta$. For a continuous $f$ and any $t$, differentiate the function $z\mapsto\int_0^t f(\Psi_u z)\dd u$ along geodesic time at zero. The result is $(f(\Psi_tz)-f(z))/b(z)$. It is continuous and bounded, so its integral against geodesic volume is zero by invariance and differentiation under the integral. This gives invariance of $\dd q\dd\theta$ under $\Psi$.
+
+If a measurable set is invariant modulo null sets at every mechanical time, Fubini gives agreement of membership along almost every orbit at almost every time. Changing clocks preserves those time-null sets and the two volumes are equivalent. Thus membership agrees at almost every geodesic time for almost every base point. By Fubini the set of times for which agreement holds almost everywhere is conull. It is a subgroup by preservation of measure, hence all of $\R$. Geodesic ergodicity now gives mechanical ergodicity.
+
+\subsection{The reflecting interval}\label{loc:A.4.3}
+First descend to the $2\pi$-periodic quotient, which sends normalized geodesic volume to the corresponding volume there. Ergodicity passes to a factor by taking inverse images of invariant sets. Use the mechanical clock with $c=1/2$. Reflection of $x$ changes $\theta$ to $\pi-\theta$ and reflection of $y$ changes $\theta$ to $-\theta$. These symmetries commute with the mechanical dynamics. Fold each position $a$ to $\arccos(\cos a)$ and send its momentum component $u$ to
+\[
+ \begin{cases}
+  \operatorname{sgn}(\sin a)\,u,&\sin a\ne0,\\
+  \cos a\,|u|,&\sin a=0 .
+ \end{cases}
+\]
+This gives the outgoing velocity at each wall, including both components at a corner. The fibers are exactly the reflection orbits. Choosing the folded representative gives a measurable inverse on the quotient. The four branches away from the boundary give the uniform law of \eqref{eq:shell} after normalization. The resulting action is jointly measurable and ergodic.
+
+For a component hitting a wall, the right position derivative equals the recorded velocity and the left derivative is its negative. In the interior both Hamilton equations hold. Upstairs, grazing and corner states lie in countably many lines in $(x,y,\theta)$. Sweeping each line by the differentiable flow gives a null image from dimension two into dimension three. Almost every orbit therefore avoids all such states at every time. Infinitely many hits in a compact time set would have an accumulation point and hence a grazing contact by differentiation of the unfolded position.
+
+Every configuration admits momenta of magnitudes $\sqrt A$ in each component, with signs chosen inward at walls. The momentum differential $v\mapsto p\cdot v$ is onto on the shell since $|p|^2=2A>0$. This is regularity in ambient momentum variables, including at a corner.
+
+\subsection{The periodic square}\label{loc:A.4.4}\label{sec:square}
+Use center $s\in\T_\pi^2$ and lifted displacement $z\in\T_{2\pi}^2$. The map
+\[
+ q_1=s+z/2,\qquad q_2=s-z/2\pmod\pi
+\]
+is four-to-one, with identifications generated by $(s,z)\mapsto(s+\pi e_i/2,z+\pi e_i)$ for the two standard basis vectors. The momentum one-form is $P\cdot\dd s+p\cdot\dd z$, so
+\[
+ H_S=|P|^2/4+|p|^2+U(z),\qquad \dot s=P/2,\quad
+ \dot z=2p,\quad \dot p=-\grad U(z).
+\]
+Thus in physical lifts $\dot q_i=p_i$ and $\dot p_1=-\dot p_2=-\grad U(q_1-q_2)$.
+
+\lead{The additional double cover}
+Put
+\[
+ R=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+ X=(x,y)\in\T_{4\pi}^2,\qquad z=RX/2\bmod 2\pi,\qquad \xi=Rp/2 .
+\]
+Since $R^T=R$ and $R^2=2I$, the position map $X\mapsto z$ has degree two in absolute value, $p\cdot\dd z=\xi\cdot\dd X$, and $p=R\xi$. The lifted relative Hamiltonian is
+\[
+ H_{\rm rel}=2|\xi|^2-A(X).
+\]
+Use the clock of Section~\ref{loc:A.4.2} with $c=2$. At zero relative energy $\xi=\sqrt{A/2}\,e_\theta$ and $p=\sqrt A\,e_{\pi/4-\theta}$. This relative flow is ergodic by the argument on the common cover.
+
+The full position map is $q_{1,2}=s\pm RX/4\bmod\pi$. Its fibers are generated by
+\[
+ (X,s)\longmapsto(X+\pi(1,1),s+\tfrac{\pi}{2}e_1),\qquad
+ (X,s)\longmapsto(X+\pi(1,-1),s+\tfrac{\pi}{2}e_2).
+\]
+The two commuting generators have order four and equal squares, giving the eight identifications of the composite cover. The angle stays fixed. The deck transformations commute with the product dynamics by the symmetries of $A$. The position map is a surjective homomorphism, so normalized Haar pushes to product Haar. Reflection of angle preserves its uniform law. This gives exactly the shell probability in Section~\ref{loc:A.4.1}.
+
+Taking representatives of the positions, lifting their sum and difference, and recovering the angle from the nonzero relative momentum gives a measurable inverse into the quotient. Thus the product descends to a jointly measurable measure-preserving action for every $P$. The preceding equations apply to every physical orbit. Each configuration is accessible since $|p|=\sqrt{-U}>0$. The joint differential in momenta,
+\[
+ (v_1,v_2)\longmapsto(v_1+v_2,\ p_1\cdot v_1+p_2\cdot v_2),
+\]
+is onto, since variations $(v,-v)$ change energy by $2p\cdot v$ at fixed total momentum.
+
+\lead{Exceptional momenta}
+Let $\Sigma$ consist of the real frequencies $\lambda$ of nonzero complex $L^2$ eigenfunctions $F\circ\Psi_\tau=e^{i\lambda\tau}F$ for the mechanical relative flow on the $4\pi$ cover. Distinct frequencies have opposite phases at some time, so corresponding unit eigenfunctions have distance at least one by invariance and the triangle inequality. Separability makes $\Sigma$ countable. Exclude the countable union of proper null lines
+\begin{equation}\label{eq:lines}
+ \bigcup_{0\ne m\in\Z^2}\ \bigcup_{\lambda\in\Sigma}\{P:m\cdot P=-\lambda\}.
+\end{equation}
+
+Indeed, the center character $e^{2i m\cdot s}$ acquires the factor $e^{i(m\cdot P)\tau}$. The $m$-th center Fourier coefficient of a bounded invariant function on the product must therefore have relative frequency $-m\cdot P$ if nonzero. Off \eqref{eq:lines} every nonconstant mode vanishes, and the zero mode is constant by relative ergodicity. Fourier completeness gives constancy almost everywhere. Ergodicity descends to the physical quotient. This proves the smooth assertion. The exclusion is sufficient and need not be minimal.
+
+\section{Real analytic interactions}\label{loc:A.5}\label{sec:analytic}
+Keep the small positive $\e$ fixed. We now construct analytic approximants to the smooth metric. We need both a force estimate at the zeros of the force and a passage estimate uniform over near-tangencies. We give the interpolation and stability arguments for the present tori directly, following the strategy of \cite{bg}.
+
+\subsection{Interpolation along all boundary circles}\label{loc:A.5.1}
+To preserve the diagonal, set
+\[
+ H=(\cos x-\cos y)^4,\qquad A_*=(f+H)^{-1},\qquad A=A_*+HF .
+\]
+The denominator is positive everywhere. Near $H=0$ the construction leaves $A=1/f$, so $F$ extends smoothly there as $1/[f(f+H)]$. For $q=(x,y)$ and $j=(m,l)\in\Z^2$ put
+\[
+ b_j=\pi(1+m+l,m-l),\quad r_j=|q-b_j|^2,\quad
+ D_j=(r_j-a)^4,\quad B_j=\exp\left(2C+\frac{4a}{r_j+a}\right).
+\]
+Here $r_j$ denotes squared distance. The $b_j$ are exactly the lifts of the two poles. By \eqref{eq:profile} we have $B_j=A$ on an open collar of $r_j=a$. Off the circles put
+\[
+ S=\sum_j\frac1{D_j},\qquad B=\sum_j\frac{B_j}{D_j},\qquad
+ \omega=(1+H^2 S)^{-1},\qquad R_0=F+H(AS-B).
+\]
+At the $j$-th circle set $\omega=0$ and omit the identically vanishing local term $(A-B_j)/D_j$ in $R_0$. Thus $R_0$ is smooth.
+
+To justify analytic summation put $d_j=2+|b_j|^2$. The sequence $((r_j-a)/d_j)_j$ is a polynomial in $q$ with values in $\ell^\infty$. Away from its zeros it is invertible there, since its entries tend to one. Analytic inversion, the same computation with $r_j+a$ and the exponential give the bounded sequence functions needed for the two sums. Summation with weights $d_j^{-4}$ is continuous linear because these weights are summable on the lattice. The argument also applies with one center omitted.
+
+Average the smooth remainder by the normalized trigonometric kernel
+\[
+ Q_n(q)=
+ \frac{\displaystyle\int_{[-\pi,\pi]^2}(2+\cos u+\cos v)^n R_0(q+(u,v))\dd u\dd v}
+      {\displaystyle\int_{[-\pi,\pi]^2}(2+\cos u+\cos v)^n\dd u\dd v}.
+\]
+
+Translating the integral over a period puts the variable $q$ into the kernel, so $Q_n$ is a trigonometric polynomial. The kernel base has unique maximum four at the origin on this box. The normalized mass outside any fixed neighborhood tends to zero geometrically by comparison with a smaller neighborhood. Derivatives commute with averaging. Uniform continuity of each derivative gives $Q_n\to R_0$ in every fixed $C^k$ norm.
+
+Now put
+\[
+ F_n=F+\omega(Q_n-R_0),\qquad A_n=A_*+H F_n .
+\]
+Write $S_j,B^{(j)}$ for the sums omitting $j$. On a neighborhood meeting no other circle, cancellation gives
+\[
+ F_n=
+ \frac{D_jQ_n+H\big[B_j-A_*+D_j(B^{(j)}-A_*S_j)\big]}
+ {D_j(1+H^2 S_j)+H^2}.
+\]
+The denominator is positive since $H\ne0$ on $r_j=a$. The same denominator gives $\omega$ with numerator $D_j$. This proves real analyticity across each circle and at ordinary points. The errors $F_n-F$ and $A_n-A$ vanish to at least fourth order transverse to the circle. In particular values, first derivatives and full second derivatives agree there.
+
+The lattice sums respect the reflections, interchange and translation by $(\pi,\pi)$. The kernel respects the first two symmetries and averaging commutes with translations. Thus the approximations retain all three. Smooth periodicity of the multipliers gives convergence in every fixed $C^k$, in particular $C^6$. For large $n$, $A_n>0$ by compactness, and $L=\tfrac12\log A_n$ converges to $\ph$ with the same second-order matching. The same estimates hold on the common cover.
+
+\subsection{Force margins at the zeros}\label{loc:A.5.2}\label{sec:force}
+The factor $H$ keeps the wall field and diagonal data fixed. The smooth model obeys
+\begin{equation}\label{eq:margin}
+ V_x(x,y)\ge\frac{\sin x\,(\cos x-\cos y)^3}{2560}
+ \quad(0<x<y<\pi).
+\end{equation}
+In the exterior use \eqref{eq:B}, $(u-v)^2\le2(1-uv)$, $f\le4$ and $d\le2$. At the modified pole near $(0,\pi)$, $(-A)_x\ge0$, so $-W'(x)$ alone suffices since $\cos x\ge1/2$ there. For the square there is a $c_0>0$ with
+\[
+ -U_z(z,w)\ge c_0\sin(2z)\qquad(0<z<\pi/2,\ 0\le w\le\pi/2).
+\]
+In the exterior this follows from \eqref{eq:P}. Near a tie the partial derivative divided by its centered coordinate extends with strict sign to the axis by \eqref{eq:profile} and $h<1$ off the center. The annular derivative estimate gives the same conclusion through the join. Compactness gives a uniform margin for the fixed $\e$.
+
+For $E=F_n-F$ make $|E|\le\eta$ and the pure second derivatives in the original coordinates and in $(z,w)\mapsto(z+w,z-w)$ at most $2\eta/\pi$ in absolute value. Integrate from the nearest reflection axis, using $\sin v\ge2v/\pi$ on $[0,\pi/2]$. This gives
+\[
+ |E_x|\le\eta\sin x,\qquad
+ |\partial_z E(z+w,z-w)|\le\eta\sin(2z)
+\]
+on the respective ranges. Consequently $|\partial_x(HE)|\le6\eta\sin x\,|u-v|^3$. Since $H(z+w,z-w)=16\sin^4z\sin^4w$, the rotated product derivative is bounded by $48\eta\sin(2z)$. Taking $\eta$ small preserves both strict signs even at $t=27/64$. Symmetry supplies the remaining components and the exact zeros.
+
+\subsection{The marked exterior for the analytic metrics}\label{loc:A.5.3}\label{sec:enlarged}
+The approximating metric can lose rotational symmetry. Enlarge each disk to $s\le1+c$, where $s=r_j/a$ and $c=\min(1/2,a/16)$. These disks are disjoint and lie inside the region of \eqref{eq:profile}. Their open exterior is path connected on the cover. With $r_*$ as in Section~\ref{loc:A.3.2} put $m_0=\min(-\cos x\cos y,1+c-4r_*)$. Then $m_0<0$ precisely on this exterior. Use $m=\max(m_0,-e^{-2L}\lap L)$ in the return criterion.
+
+Fix $a\le1$ and $\eta>0$. In each enlarged disk, for all sufficiently large $n$ we have
+\begin{equation}\label{eq:jet}
+ |L-\ph|\le\eta|s-1|^3,\quad
+ |\partial_i(L-\ph)|\le\eta|s-1|^2,\quad
+ |\lap(L-\ph)|\le\eta|s-1|.
+\end{equation}
+Use equality of the second jets on $s=1$, the uniform third derivative bound on the error and Taylor expansion from the nearest point of that circle. The distance is $\sqrt a\,|\sqrt s-1|\le\sqrt a\,|s-1|$. Since $\lap\ph=8(s-1)/(a(1+s)^3)$ here, the new curvature has the sign of $1-s$. Global $C^2$ convergence keeps it strictly negative on the complement of the interiors of the enlarged disks.
+
+For a unit-speed geodesic $q(\tau)$, set
+\[
+ M=e^{2L}(q-b_j)\cdot\dot q,\qquad
+ \dot M=1+(q-b_j)\cdot\grad L,\qquad \dot s=2e^{-2L}M/a .
+\]
+The middle identity follows from the geodesic equation, with no symmetry assumption. By \eqref{eq:jet}, $|\dot M-h_1|\le4\eta(s-1)^2$. Thus for $\eta\le1/100$,
+\begin{equation}\label{eq:drift}
+              (s-1)^2/10\le\dot M\le2(s-1)^2 .
+\end{equation}
+A complete orbit avoiding the exterior stays in one disk. As before, boundedness of $s$ in both time directions forces $M\equiv0$ and then $s\equiv1$. The initial points on these circles have zero volume. Thus almost every orbit has a marked visit.
+
+\subsection{Passages of arbitrarily small depth}\label{loc:A.5.4}\label{sec:limit}
+Consider a passage through an enlarged disk. If $\min s\ge1$ then $Q$ is nondecreasing. Otherwise let $\delta=1-\min s\in(0,1]$. Since $M$ is nondecreasing, $s$ decreases to its minimum and increases thereafter. Cut the passage at $s=1+c\delta$ on either side of the minimum. The outer pieces have nonpositive curvature.
+
+Let $b_0$ be the duration of the middle interval, and parametrize it affinely by $x\in[0,1]$. Put
+\[
+ T=b_0\sqrt\delta,\qquad w=(s-1)/\delta,\qquad u=M/\delta^{3/2}.
+\]
+Divide $(J,b_0\dot J)$ by its initial Euclidean norm and call the resulting pair $(Y,D)$. A zero initial pair gives the zero solution, so we may assume the norm positive. The sign of the endpoint change in $YD$ is the sign of the change in $J\dot J$. In the new variable,
+\begin{equation}\label{eq:trial}
+ \begin{aligned}
+ w'&=T(2e^{-2L}/a)u,& u'&=T V_0,& V_0&=\dot M/\delta^2,\\
+ Y'&=D,& D'&=-T^2e^{-2L}R_1Y,& R_1&=-\lap L/\delta .
+ \end{aligned}
+\end{equation}
+The range of $w$ is $[-1,c]$, its endpoint values are $c$, and $(w,u)=(-1,0)$ at the turn. Writing $s=1+\delta w$, the three functions $(L,V_0,R_1)$ differ from
+\[
+ \left(C+\frac{2}{1+s},\quad\frac{w^2}{(1+s)^2},\quad
+                    \frac{-8w}{a(1+s)^3}\right)
+\]
+by at most $(\eta,4\eta,\eta)$ respectively. These bounds are uniform down to zero depth.
+
+\lead{Duration bounds}
+Write $0<l\le2e^{-2L}/a\le h$ with uniform constants. In time $Tx$ start at the turn and move outward on either side. After one unit, if that side lasts so long, either $w$ has stayed below $-1/2$, giving $|u|\ge1/40$ by \eqref{eq:drift}, or $w$ has risen by at least $1/2$, giving $|u|\ge1/(2h)$ by monotonicity of $|u|$.
+
+In either case $|u|$ stays at least $j_0=\min(1/40,1/(2h))$. The remaining time on that side is at most $2/(l j_0)$. Thus $T\le2(1+2/(l j_0))$. Conversely $V_0\le2$ and $u=0$ at the turn give $|u|\le2T$, so the excursion of $w$ implies $1\le 2hT^2$.
+
+\lead{Compactness including zero depth}
+Suppose for arbitrarily late indices there is a middle interval on which $YD$ fails to increase strictly. Choose a sequence of such failures with $\eta\to0$. The duration estimates and \eqref{eq:trial} bound $w,u$ and their derivatives uniformly. The coefficient of $Y$ in $D'$ is uniformly bounded. An exponential bound on $Y^2+D^2$ starting from one therefore gives uniform bounds and Lipschitz constants for both components.
+
+Take a common limit of $T,\delta,w,u,Y,D$, with uniform convergence for the four functions on $[0,1]$. Equivalently, the formal proof uses a single ultrafilter extending the tail filter and the common Lipschitz bounds. The coefficient errors tend uniformly to zero, so passing to the integral equations yields \eqref{eq:trial} with the exact displayed coefficients and $0\le\delta\le1$. In particular when $\delta=0$, $s=1$ but $R_1=-w/a$ still varies with $w$. The limiting pair has $Y(0)^2+D(0)^2=1$ and $Y(1)D(1)\le Y(0)D(0)$.
+
+Put $k=T^2e^{-2L}R_1$ in this exact system. The identity
+\[
+ \frac{\mathrm d}{\mathrm dw}\left(\frac{w^2}{(1+s)^2}\right)
+   =\frac{4w}{(1+s)^3}
+\]
+gives $u''=-ku$ without dividing by the limiting depth. Moreover
+\[
+  \frac{\mathrm dk}{\mathrm dw}
+    =-\frac{16T^2 e^{-2L}s(3-s)}{a(1+s)^5}.
+\]
+On each component of $w<0$ the field $u$ increases strictly from negative to positive, with $u'=k=0$ at the ends. We have $k'u\le0$, strictly somewhere, by the formula for $w'$. Thus the Wronskian argument in Section~\ref{sec:marked} applies with $u$ in place of $S$. On the closed remainder $(YD)'=D^2-kY^2\ge0$. This derivative is strictly positive near entry since $w(0)=c>0$ and the initial pair has norm one. The closed-set argument now gives $Y(1)D(1)>Y(0)D(0)$, a contradiction.
+
+Consequently every sufficiently late metric has the passage inequality for all fields. Join the middle and outer pieces, then apply closed-set gluing between marked visits, allowing tangencies and arbitrarily many passages. The same calculation holds in reverse time. This proves \eqref{eq:return} on the enlarged exterior. The curvature in the Jacobi equation throughout this argument is the actual curvature of $A_n$. The function $m$ only determines which endpoints are marked and supplies a negative upper bound on the windows.
+
+The criterion, mechanical clocks and quotient arguments now give both analytic assertions, with \eqref{eq:lines} computed for the new mechanical flow. At each fixed small $\e$ the construction works for the entire tail of the sequence.
+
+\lead{Distinct interactions}
+Fix $M$. Choose $0<z<\pi/2$ so close to $\pi/2$ that $1/f(\cos(2z),1)>M+2$. For all sufficiently small $\e$ this point is unchanged. Apply \eqref{eq:square} in the two coordinates in succession to get $A(\pi,0)>A(2z,0)>M+2$. As $W(\pi)=W(0)=-3/8$, we have
+\[
+ V(\pi,0)=-A(\pi,0)+3/4<-M,\qquad
+ U(\pi/2,\pi/2)=-A(\pi,0)<-M.
+\]
+At each fixed $\e$, uniform convergence gives $A_n(\pi,0)>M+1$ for every sufficiently late $n$. Thus the same two strict bounds hold for the analytic pairs. This proves Theorem~\ref{thm:main}. \hfill$\qedsymbol$
+
+\Needspace{12\baselineskip}
+\section{Prescribing a center velocity}\label{loc:A.6}\label{sec:cor}
+The exceptional lines in the proof of Theorem~\ref{thm:main} have nonzero integer normals. This arithmetic information gives a useful rescaling argument.
+
+\statement{cor:scale}{}{Corollary 3 - Prescribed momentum (proved)}
+\begin{corollary}\label{cor:scale}
+Fix $P$ with $m\cdot P\ne0$ for every $0\ne m\in\Z^2$. For any square interaction $U$ constructed above, the conclusion of Theorem~\ref{thm:main} for the square at this $P$ holds for $c^2U$ for all but countably many $c>0$.
+\end{corollary}
+\begin{proof}
+Start on the shell with momentum $P/c$ and potential $U$. Keep positions fixed, multiply both momenta by $c$, and evaluate the original trajectory at time $c\tau$. The resulting trajectory has momentum $P$, potential $c^2U$ and energy $|P|^2/4$. This identification preserves the product of the uniform angle law and Haar measure on positions. The inverse divides momenta by $c$, so ergodicity transfers. Each exceptional line $m\cdot Q=d$ meets $Q=P/c$ at most once, since $m\cdot P\ne0$. Taking the countable union proves the bound.
+\end{proof}
+If $m\cdot P=0$ for a nonzero integer vector $m$, the function
+\[
+             \exp\bigl(2i m\cdot(q_1+q_2)\bigr)
+\]
+is well defined on the physical square and is a first integral because $\dot q_1+\dot q_2=P$. It is nonconstant under the product Haar position law. Thus a resonant momentum precludes ergodicity on the physical square.
+
+In \plink{cor:old}{Corollary~3 of Part~I} we shall see that for the present family there are no exceptional positive strengths at a nonresonant momentum. The point is to exclude all nonzero eigenfrequencies of the relative flow.

@@ -1,0 +1,133 @@
+% !TeX program = pdflatex
+\documentclass[a4paper,11pt,twoside]{article}
+\input{Style}
+\input{Notation}
+\begin{document}
+\color{bodytext}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\thispagestyle{first}
+\pdfbookmark[0]{Introduction}{introduction}
+\begin{center}
+  \vspace*{-10.4pt}
+  \includegraphics[width=\linewidth]{title.pdf}\par
+  \vspace{4pt}
+  {\fontsize{12.2}{14.25}\selectfont\color{ink}Adam Henriksson\par}
+  {\sffamily\small\color{teal}Revised December 26, 2026\par}
+\end{center}
+\vspace{7.17pt}
+{\fontsize{10.75}{13.25}\selectfont\noindent
+\textbf{\color{ink}Abstract.}\enspace
+We construct smooth repulsive interactions for which the motion of two
+particles is ergodic at a given energy. We consider an interval with
+reflecting endpoints and a square with periodic boundary conditions.
+In the square we fix the interaction and take the energy to be the
+kinetic energy of the center of mass. We determine all positive masses
+and total momenta for which the motion is ergodic. We also consider $N$ equal masses on a ring
+at zero total momentum. Every ergodic component has microcanonical
+measure zero. For certain nonuniform initial distributions we show
+that the empirical distribution of position and velocity approaches
+the microcanonical prediction over a time interval that grows with $N$. We present a computer-assisted proof, verified in Lean.
+The results have not been independently reviewed.\par}
+\vspace{.42em}
+\section*{Introduction}
+Simon \cite[p.~428]{simon} asked for a class of smooth repulsive
+potentials for which the motion of $N$ particles in a box is ergodic
+(Problem 2A). He also asked how a large system in which the forces
+are attractive at some distances can approach equilibrium if it is
+not ergodic in finite volume (Problem 2B).
+
+Consider two particles on a periodic square. If their masses are equal
+and the total momentum is zero, the sum of their positions, taken
+modulo the side of the square, is constant. Thus fixing the energy
+and the total momentum does not suffice for ergodicity. What happens
+if we change just one of the masses?
+
+For the interaction constructed in \inpart{A}, put
+$\alpha=m_1/(m_1+m_2)$ and let $P$ be the total momentum. We show in
+\inpart{I} that, at energy $|P|^2/(2(m_1+m_2))$, the motion is ergodic if and only if
+\[
+  \alpha\notin\mathbb Q
+  \quad\text{or}\quad
+  k\cdot P\ne0 \quad\text{for all } k\in\mathbb Z^2\setminus\{0\}.
+\]
+In particular, at zero momentum a change in one mass, however small,
+can give mixing of all orders. For two hard disks the distinction between
+rational and irrational mass ratios goes back to Simányi and Wojtkowski
+\cite{sw}. In our examples the particles can even occupy the same position.
+
+On the ring let $x_i$ be the angular position of particle $i$. Since the
+masses are equal and the total momentum is zero, $\sum_i x_i$ is
+constant modulo $2\pi$. We let the number of particles increase,
+keeping the number per unit length fixed. The range of the interaction
+increases with the circumference of the ring. Suppose the average of $\cos x_i$ is initially
+bounded away from zero. How long does it take for this average to become
+small?
+
+In \inpart{III} we give a class of initial states for which we can
+estimate this time. More generally, we bound the error in replacing
+the empirical distribution by the product of the uniform law on the
+ring and a Gaussian velocity law. The estimates hold for every value
+of the conserved sum. The initial states we use occupy an exponentially
+small fraction of the surface of fixed energy and momentum.
+
+The \hyperref[sec:formal]{index of results} gives the extent of the
+formal proof. In particular the Bernoulli assertions in \inpart{I}
+and the invariant curve arguments in \inpart{II} have not been formalized.
+\clearpage
+\pdfbookmark[0]{Contents}{overview}
+\phantomsection\label{contents}
+\section*{Contents}
+Parts~A through IIb concern two particles and related examples. \inpart{III} can be read independently. The numbering of
+sections, equations and theorems starts afresh in each part.
+
+\entry{A}{Ergodic two-particle gases}{We use one metric on a torus for
+the two problems. In the interval there is a force from the walls as well
+as the repulsion between the particles. In the square we prescribe the
+force in terms of the displacement alone. Both interactions can be
+chosen real analytic.}
+
+\entry{I}{Changes of time and the mass ratio}{We determine the exceptional
+momenta in the square, remove the wall field in a second example on the
+interval and estimate the time spent in a disk of positive curvature.
+We also consider what can be obtained from a sum of three pair potentials
+on a circle.}
+
+\entry{II}{Varying the energy}{We keep the potential fixed. Decreasing
+the energy in either smooth example of Part~A traps a set of positive
+measure for all time, as long as all positions remain accessible.
+We discuss the additional argument needed when the radial symmetry
+is lost.}
+
+\entry{IIb}{Return maps and slow correlations}{Above the original energy
+we find disjoint intervals on which both elliptic and hyperbolic periodic
+orbits occur in the reduced system. We estimate the lengths of the intervals and the time
+for which nearby orbits remain close. For the analytic models we give a test whose correlations admit no power-law
+upper bound at sufficiently high energies outside a countable set.}
+
+\entry{III}{Equilibration on a growing ring}{The first two Fourier
+coefficients of the spatial distribution determine the force. For every
+fixed $0<\alpha<1$ we can bound both by a decreasing exponential up to time
+$N^\alpha/8$ in units of the crossing time. With a fixed exponential bound and a fixed positive lower bound
+on the initial amplitude of the first mode, the interval has length $O(N)$.}
+
+\par\addvspace{1.1em}
+\noindent\hyperref[sec:formal]{\textbf{The formal proof and index of results}}\hfill\pageref{sec:formal}\par
+\noindent\hyperref[sec:references]{\textbf{References}}\hfill\pageref{sec:references}\par
+
+\lead{Extent of the formal proof}
+All results in the abstract have formal proofs. A single dagger\someproof\
+marks a statement for which only specified cases or steps have been
+formalized. A double dagger\noproof\ marks one without a formal proof.
+An unmarked statement has a formal proof under the hypotheses given. The theorem numbers link to the index,
+which specifies the extent of the proof in each case. The page numbers
+in the running heads lead back here.
+
+\input{Original}
+\input{Clocks}
+\input{Windows}
+\input{Returns}
+\input{Ring}
+\input{Formal}
+\input{References}
+\end{document}

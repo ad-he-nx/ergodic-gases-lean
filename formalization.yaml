@@ -1,0 +1,151 @@
+version: v0.4
+project:
+  name: Ergodic two-particle gases and equilibration without ergodicity
+  authors:
+  - Adam Henriksson
+  responsible_maintainers:
+  - Adam Henriksson
+  license: CC-BY-4.0
+  description: Two repulsive particles exhibit ergodic motion on a reflecting interval and on a periodic
+    square at specified energies. For three particles, derivative and curvature obstructions restrict
+    pair potentials. For a finite ring gas at zero total momentum, every ergodic component has zero
+    microcanonical measure. Selected nonuniform preparations approach Maxwellian equilibrium over time
+    intervals that grow with the number of particles. The formal comparison covers seven statements
+    from Parts A, I and III.
+classification:
+  arxiv:
+  - math.DS
+  - math-ph
+  msc2020:
+  - 37A25
+  - 37D40
+  - 82C22
+  - 82C40
+  - 68V20
+sources:
+- type: preprint and software
+  title: Ergodic two-particle gases and equilibration without ergodicity
+  authors:
+  - Adam Henriksson
+  location: v2, 26 Dec 2026, paper/Ergodic-Gases.pdf
+  relationship: formalizes
+  id: https://zenodo.org/records/25666076
+  note: Source of the preprint and the Lean files. The complete result index on pages 114 to 120 describes
+    the original Lean 4.28.0 archive.
+- type: paper
+  title: Fifteen problems in mathematical physics
+  authors:
+  - Barry Simon
+  location: Perspectives in Mathematics, 1984, pp. 423 to 454, Problems 2A and 2B on p. 428
+  relationship: background
+  id: https://math.caltech.edu/SimonPapers/R27.pdf
+- type: preprint
+  title: Ergodic-two-particle-gases-1
+  authors:
+  - Adam Henriksson
+  id: https://zenodo.org/records/25637074
+  relationship: background
+  note: v1, 25 Dec 2026.
+status:
+  scope: Seven statements from Part A, Part I Proposition 10 and the kinetic theorem of Part III. The
+    comparison excludes the remaining results, including all of Parts II and IIb.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: ErgodicGases.two_particle_gases
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: ErgodicGases.polynomial_bounds
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: ErgodicGases.prescribed_momentum
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: ErgodicGases.local_obstruction
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: ErgodicGases.equal_mass_sharpness
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: ErgodicGases.global_obstruction
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: ErgodicGases.ring_equilibration
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    tool_setup: Mathematical research, programming, writing and formalization as described in the preprint.
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean, Lake, Mathlib and Python for the port, comparison statements and local checks.
+  notes: AI tools assisted with research, programming, writing and formalization. GPT-6.3 Astra made
+    the main AI contributions to the proof. OpenAI Codex (GPT-6) prepared the Lean 4.36.0 port and
+    the Palomar comparison.
+alignment:
+  statements:
+  - source: Part A, Theorem 1
+    lean: ErgodicGases.two_particle_gases
+    module: Solution
+    status: proved
+    note: Ergodicity on the reflecting interval at energy zero and on the periodic square at the center-of-mass
+      energy outside a countable union of momentum lines. The approximating sequence is existential
+      in the statement and is supplied by Approx.geoLog in the proof.
+  - source: Part A, Lemma 2
+    lean: ErgodicGases.polynomial_bounds
+    module: Solution
+    status: proved
+    note: Polynomial inequalities and the derivative factorization, with the diagonal factor written
+      as a real polynomial.
+  - source: Part A, Corollary 3
+    lean: ErgodicGases.prescribed_momentum
+    module: Solution
+    status: proved
+    note: Nonresonance is necessary and sufficient for some positive strength to work. At a nonresonant
+      momentum at most countably many strengths are exceptional.
+  - source: Part I, Proposition 10, local obstruction
+    lean: ErgodicGases.local_obstruction
+    module: Solution
+    status: proved
+    note: Third derivatives cannot match. A match of second derivatives forces equality of the three
+      masses.
+  - source: Part I, Proposition 10, sharpness
+    lean: ErgodicGases.equal_mass_sharpness
+    module: Solution
+    status: proved
+    note: For zero-centered configurations in the specified range of the parameter, matching through
+      order two by a smooth even periodic profile is equivalent to equality of the masses.
+  - source: Part I, Proposition 10, global obstruction
+    lean: ErgodicGases.global_obstruction
+    module: Solution
+    status: proved
+    note: The negative integral and second-derivative estimates imply positive curvature somewhere
+      on each of the three tie lines.
+  - source: Part III, selected conclusions of Theorems 1 to 3 and Corollaries 7 and 8
+    lean: ErgodicGases.ring_equilibration
+    module: Solution
+    status: proved
+    note: The kinetic theorem combines shell nonergodicity, Maxwellian concentration, preparation estimates,
+      finite observations and the supremum of damping exponents. The flow is specified by the lifted
+      equations of motion. The bounds apply to the stated preparations. The exponent one is a supremum.
+fidelity:
+  divergences: The v2 index classifies 35 of 56 results as proved in Lean, 16 as partial and 5 as unformalized.
+    These figures describe the complete archive. This port contains the proof dependencies for seven
+    comparison statements. The analytic family and ring flow are exhibited by the solution. The all-mass
+    classification, Bernoulli assertions, invariant-curve arguments and the full treatment of other
+    energies lie outside these statements. The proof files use Lean and Mathlib 4.36.0 in place of
+    4.28.0. Shared model definitions are collected in Gases/Models.lean and reproduced in the independent
+    Challenge. The original quotient flows are in Gases/QuotientFlows.lean.
+review:
+  status: unchecked
+  notes: The preprint has not undergone peer review. The README and the index in the preprint distinguish
+    original formalization coverage from the comparison statements.

@@ -1,0 +1,782 @@
+\paperpart{III}{Equilibration on a growing ring}
+What can we infer about the distribution of a large number of particles from the microcanonical measure if the motion is not ergodic? We consider a gas for which this measure gives the right prediction for a class of initial states far from equilibrium. The time for which we can justify the prediction depends on how the gas is prepared.
+
+\section{The gas on a ring}\label{loc:III.1}
+One explanation of the approach to equilibrium, attributed by Simon to Wightman \cite[p.~428 and reference~20]{simon}, is that one ergodic component occupies a fraction of phase space tending to one as the volume increases at fixed particle density. In Problem~2B Simon also asked for another explanation if this one fails.
+
+In the following example every ergodic component has measure zero, independently of the size of the ring. Nevertheless we can prescribe a nonuniform distribution of the particles at time zero and estimate when their empirical distribution will be close to that of a typical point of the energy surface. We give upper and lower bounds on the probabilities of the sets of initial conditions we use. These probabilities are exponentially small.
+
+\lead{The scaling}
+Take $N\ge2$ and fix a number density $\rho>0$. Put $L=N/(2\pi\rho)$ and take $N$ unit masses with positions $q_i$ on a ring of circumference $2\pi L$ and velocities $v_i\in\R$. Use a fixed $0<\kappa\le 1/100$ and the Hamiltonian
+\begin{equation}\label{eq:H}
+ H_N=\sum_{i=1}^N \frac{v_i^2}{2}
+        +\frac{\kappa}{N}\sum_{i<j} W((q_i-q_j)/L),
+ \qquad W(x)=\cos(2x)-\cos x .
+\end{equation}
+All pairs interact. In coordinates $x_i=q_i/L$ of period $2\pi$ and time $s=t/L$, Hamilton's equations read
+\begin{equation}\label{eq:particles}
+    x_i'=v_i,\qquad v_i'=\frac{1}{N}\sum_{j=1}^N K(x_i-x_j),
+    \qquad K(x)=-\kappa W'(x)=\kappa\sin x\,(4\cos x-1).
+\end{equation}
+Thus a positive shorter displacement gives a repulsive force up to $\arccos(1/4)$ and an attractive force from there to $\pi$. The physical crossover distance grows with $L$. This choice permits a quantitative treatment of phase mixing in a large system. Our estimates therefore give no answer for an interaction of fixed microscopic range.
+
+\lead{What is measured}
+We compare spatial and velocity distributions at box scale. A measurement can depend jointly on position and velocity. Tests resolving a fixed microscopic position interval as $L$ grows have increasing Lipschitz cost in the normalized coordinates. The estimates concern macroscopic observations.
+
+In the usual Hamiltonian mean-field model the interaction has a single cosine term \cite{hmf}. For a model involving the first two harmonics see Teles et al.~\cite{teles}. Here we give the two terms opposite signs. This gives the change in sign of the force and allows us to estimate both terms separately.
+
+\subsection{Observable, ensemble and time scale}\label{loc:III.1.1}
+Let $\unif$ be uniform probability on $\T=\R/(2\pi\Z)$. Use the Gaussian density $M(v)=(2\pi)^{-1/2}\exp(-v^2/2)$ and define
+\[
+  \eq=\unif\otimes M(v)\dd v,\qquad
+  \mu_N(s)=\frac{1}{N}\sum_i\delta_{(x_i(s),v_i(s))}.
+\]
+We use the first Wasserstein distance $\wone$ for circular distance plus absolute velocity difference. Equivalently it tests all functions of Lipschitz constant at most one. Let $\sigma_N$ be normalized Liouville volume disintegrated on the shell
+\[
+           \Sigma_N=\left\{\sum_i v_i=0,\quad H_N=N/2\right\}.
+\]
+As $N$ grows we keep $\kappa$ fixed in \eqref{eq:particles}.
+
+Write $Z_j(f)=\int e^{ijx}\dd f$, $Z_j(s)=Z_j(\mu_N(s))$ and
+$D_N(s)=\wone(\mu_N(s),\eq)$. Let $J_N=\sum_i x_i\bmod 2\pi$. For every $\gamma\in\T$, let $\sigma_N^\gamma$ be the law obtained by rotating a shell sample through $[\gamma-J_N]/N$, with brackets denoting the representative in $[-\pi,\pi)$. Below, $\nu_N$ denotes either $\sigma_N$ or any $\sigma_N^\gamma$.
+
+\statement{thm:equi}{}{Theorem 1 - Equilibrium and a fixed initial density (proved)}
+\begin{theorem}[Equilibrium and a fixed preparation]\label{thm:equi}
+Fix $0<\epsilon\le1/2$. There exists a single law $f_0$, valid for every large $N$, with smooth positive density relative to $\dd\unif\dd v$, finite first moment, mean velocity zero and $\int\cos x\dd f_0\ge\epsilon/3$.
+\begin{enumerate}
+\item For $N\ge2$ the shell law is invariant and nonergodic. Every ergodic probability supported on $\Sigma_N$ is concentrated on a shell-null set. For every $d>0$, $\nu_N\{D_N(0)\ge d\}\to0$ uniformly in the choice of law.
+\item For all sufficiently large $N$ the relatively open set
+\[
+ \mathcal A_N=\{X\in\Sigma_N:\wone(\mu_N(0),f_0)<N^{-1/8}\}
+\]
+satisfies $e^{-5N}\le\nu_N(\mathcal A_N)\le128e^{-N\epsilon^2/128}$ for all the laws simultaneously.
+\item Throughout this set and for every $s\ge0$,
+\begin{equation}\label{eq:bound}
+  \frac{12\epsilon}{25(1+s)}-N^{-1/8}e^s
+  \le D_N(s)\le N^{-1/8}e^s+\frac{137\epsilon}{1+s}.
+\end{equation}
+In particular, convergence to $\eq$ is uniform over this preparation and physical times in $L[a_N,c_0\log N]$ whenever $a_N\to\infty$, $0<c_0<1/8$ and $a_N\le c_0\log N$ eventually.
+\item On the same set, $|Z_1(s)|\le N^{-1/8}e^s+\epsilon e^{-s}$ for every $s\ge0$.
+\end{enumerate}
+\end{theorem}
+\lead{Relation to Landau damping}
+Caglioti and Maffei~\cite{cm} prescribed the asymptotic motion in their study of the Vlasov--Poisson equation on a circle. We follow the scattering approach of Benedetto, Caglioti and Rossi~\cite{bcr} for the Vlasov--HMF equation. For the forward problem Faou and Rousset~\cite[Section~\ref{loc:III.5}]{fr} consider finite sums of cosine potentials. We compare the continuum and particle motions by the stability argument of Dobrushin~\cite{dob}. Below we prove the estimates with the constants needed for this particular gas.
+
+\section{The equilibrium prediction}\label{loc:III.2}\label{sec:micro}
+For a probability $f$ with finite second velocity moment, put
+\[
+ D(f)=|Z_2(f)|^2-|Z_1(f)|^2,\qquad
+ \mathcal E(f)=\tfrac12\int v^2\dd f+\tfrac\kappa2D(f).
+\]
+Since $W(0)=0$, one has $H_N/N=\mathcal E(\mu_N)$ exactly, including the diagonal terms. Hence on $\Sigma_N$ the velocity sphere in the zero-sum subspace has squared radius $N(1-\kappa D)$, with $D=D(\mu_N)$ a function of positions alone. This is at least $N(1-\kappa)>0$, so the two constraints are independent everywhere.
+
+\lead{Disintegration}
+Start with independent uniform angles $x_i$ and independent standard normal variables $g_i$ independent of them. Write
+\[
+  \overline g=N^{-1}\sum_i g_i,\qquad S^2=N^{-1}\sum_i(g_i-\overline g)^2,\qquad
+  v_i=\frac{\sqrt{1-\kappa D}}{S}(g_i-\overline g).
+\]
+The conditional velocity distribution is uniform on the sphere by rotational invariance in the zero-sum subspace. Call this reference law on the shell $\tau_N$. In dimension $N-1$ radial volume is proportional to $r^{N-2}\dd r$, and differentiation of energy contributes $r\dd r$. Thus
+\begin{equation}\label{eq:density}
+        \frac{\dd\sigma_N}{\dd\tau_N}
+       =\frac{B_N}{\mathbb E_{\tau_N}B_N},\qquad
+        B_N=(1-\kappa D)^{(N-3)/2}.
+\end{equation}
+Constant Jacobians from $L$ and the momentum constraint cancel.
+
+\lead{Why the shell law is invariant}
+We sample the direction by normalizing a uniform point of the unit ball of the zero-sum subspace. Centering Gaussian coordinates gives the same direction. Indeed the Gaussian density factors in the mean and orthogonal coordinates. In the latter coordinates each superlevel set of the density is a centered ball, and radial rescaling preserves direction. Thus the normalized direction has the ball's directional law.
+
+We first consider volume on the zero-momentum space. A force step translates the velocities in that subspace because the accelerations sum to zero. A free step translates the angles. Fubini gives volume preservation for their composition. Iterating with step $s/m$ converges to the flow, by summing the local $O((s/m)^2)$ errors with the Lipschitz stability factor. Bounded acceleration controls the velocities on bounded time intervals. Passing to the limit first on bounded regions and then using the inverse flow proves invariance of this volume.
+
+By energy conservation the band $N/2\le H_N<N/2+\eta$ is invariant. For a continuous test, integrate over this band and divide by $\eta$. Radial differentiation as $\eta\downarrow0$ gives a fixed positive multiple of its shell integral, just as in \eqref{eq:density}. The radii stay uniformly positive, and the band for $\eta\le1$ lies in a fixed compact set. Dominated convergence therefore applies also to the test composed with the flow. Comparing the limits proves invariance.
+
+\lead{A quantitative change of measure}
+For $N\ge3$ put $S_N=N\max(|Z_1|^2,|Z_2|^2)$. Under the product angle law each real projection of either phasor has zero mean and values in $[-1,1]$. As in Hoeffding's inequality~\cite{hoeffding}, its exponential moment at $u$ is at most $\cosh u\le e^{u^2/2}$ by the chord bound. Independence and exponential Markov give
+\[
+ \tau_N\{S_N\ge b\}\le8e^{-b/4}\qquad (b\ge0)
+\]
+by testing both signs of both components of each mode at threshold $\sqrt{b/(2N)}$. Since $N|D|\le S_N$ and $|\kappa D|\le1/100$, the logarithm in \eqref{eq:density} gives $|\log B_N|\le S_N/100$. On $S_N<16$ this gives $B_N\ge e^{-16/100}$, so $\mathbb E_{\tau_N}B_N\ge1/4$. The weighted mass of $b\le S_N<b+16$ is at most
+$8e^{(b+16)/100-b/4}\le16 e^{-b/8}$. Sum over strips of width 16 and normalize to get
+\begin{equation}\label{eq:tail}
+ \sigma_N\{S_N\ge b\}\le128e^{-b/8}.
+\end{equation}
+The same result holds under $\sigma_N^\gamma$, since rotations preserve mode moduli. Also $S_N\le N$, so the normalized density is at least $e^{-N}$. Splitting an event $A$ at $S_N=b$ gives
+\begin{equation}\label{eq:transfer}
+ e^{-N}\tau_N(A)\le\sigma_N(A)
+ \le4 e^{b/100}\tau_N(A)+128e^{-b/8}.
+\end{equation}
+
+\lead{Concentration}
+For independent $(x_i,g_i)$, first truncate $g_i$ to a bounded interval and round both coordinates on a finite mesh. The law of large numbers for the finitely many cells gives vanishing transport cost on that grid, bounded by its diameter times total variation. The truncation cost is controlled by the Gaussian first-moment tail, and the rounding cost tends to zero with the mesh. This proves convergence of the unprojected empirical law to $\eq$ in $\wone$ in probability. Also $D\to0$, $\overline g\to0$ and $S\to1$. By Cauchy--Schwarz the mean absolute velocity change is at most $|\overline g|+|S-\sqrt{1-\kappa D}|$. This proves concentration under $\tau_N$. In \eqref{eq:transfer} take $N\to\infty$ at fixed $b$, then $b\to\infty$. The cost of the angle adjustment is at most $\pi/N$, uniformly in $\gamma$.
+
+\lead{The obstruction to ergodicity}
+The angle $J_N$ is constant by \eqref{eq:particles} at zero momentum. Translating every position by $h$ preserves the shell law and shifts $J_N$ by $Nh$. Thus $J_N$ is uniform. Under any ergodic law on the level, every Borel event in this constant of motion has probability zero or one, so its distribution is a point mass. Its supporting fiber has zero shell probability. This proves part 1.
+
+\lead{Every angle, including exceptional values}
+Write $C_\gamma X=R_{[\gamma-J_N(X)]/N}X$, where $R_h$ adds $h$ to all angles. Averaging $C_\gamma X$ over independent uniform $\gamma$ rotates $X$ by a uniform angle in $[-\pi/N,\pi/N)$ independent of $X$. This preserves the shell law. The image lies in $J_N=\gamma$, and on the shell $C_\gamma$ commutes with the dynamics. This yields invariant conditional laws. The identity
+$R_h C_\gamma=C_{\gamma+Nh}R_h$ gives rotation covariance and in particular invariance under $Nh=0\bmod 2\pi$.
+
+\section{Preparing a spatially nonuniform state}\label{loc:III.3}
+We construct a family of probability measures $f_s$ transported by the force they produce. Use continuous labels $a=(z,w)\in\T\times\R$ distributed according to
+\[
+           \dd m(a)=(1+\epsilon\cos z)\dd\unif(z) M(w)\dd w .
+\]
+These are the desired asymptotic free coordinates. Seek positions $X_s(a)=z+sw+d_s(a)$, with the correction real and periodic in $z$. In the Banach space of continuous corrections of finite norm $\|d\|_*=\sup_{s\ge0,a}e^s|d_s(a)|$, set
+\begin{align}
+  F_d(s,x)&=\int K(x-X_s(b))\dd m(b),\nonumber\\
+  (\mathcal T d)_s(a)&=\int_s^\infty (u-s) F_d(u,X_u(a))\dd u .
+                 \label{eq:fixed}
+\end{align}
+Here the subscript $0$ in $F_0$ indicates the zero correction. Direct integration of the two Fourier modes gives
+\[
+                F_0(s,x)=-\tfrac12\kappa\epsilon e^{-s^2/2}\sin x .
+\]
+Since $\|K'\|_\infty\le 5\kappa$, the difference of the integrands in \eqref{eq:fixed} before multiplication by $u-s$ is at most $10\kappa e^{-u}\|d-\tilde d\|_*$. Using $\int_s^\infty(u-s)e^{-u}\dd u=e^{-s}$ proves
+\[
+    \|\mathcal T0\|_*\le\tfrac12 e^{1/2}\kappa\epsilon,\qquad
+    \|\mathcal T d-\mathcal T\tilde d\|_*
+                      \le10\kappa\|d-\tilde d\|_* .
+\]
+Continuity follows by dominated convergence. The unique fixed point satisfies $\|d\|_*\le\kappa\epsilon$ since $\kappa\le1/100$.
+
+\lead{Characteristics}
+Set $F=F_d$ at this fixed point. We have
+\[
+   \|F(s,\cdot)\|_\infty\le
+           \big(\tfrac12 e^{1/2}+5\kappa\big)\kappa\epsilon e^{-s}
+               \le\kappa\epsilon e^{-s}.
+\]
+Differentiating \eqref{eq:fixed} in time gives
+\begin{equation}\label{eq:as}
+     X_s'=V_s=w-\int_s^\infty F(u,X_u)\dd u,\qquad V_s'=F(s,X_s),
+ \qquad |V_s-w|\le\kappa\epsilon e^{-s}.
+\end{equation}
+Define $f_s=(X_s,V_s)_*m$. Then $F(s,x)=\int K(x-y)\dd f_s(y,v)$ and $f_s$ solves the Vlasov transport equation in the weak sense by the chain rule. Integration against the label law also gives bounded velocity moments of all fixed orders. At $s=0$ we have
+\[
+      \int\cos x\dd f_0\ge\int\cos z\dd m-\|d\|_*
+                    \ge(1/2-\kappa)\epsilon .
+\]
+The initial field therefore has a nonzero first Fourier harmonic.
+
+\Needspace{6.5\baselineskip}
+\subsection{Smoothness and the initial density}\label{loc:III.3.1}
+\lead{A second contraction with the field fixed}
+We use the bounded function $e^sd_s$ and apply the operator
+$Rg(s)=\int_0^\infty e^{-u}g(s+u)\dd u$ twice to the weighted force. This gives exactly \eqref{eq:fixed} after removal of the weight. To differentiate in the free labels, freeze $F$ at the solution. The two harmonics, their free Gaussian decay and the already established displacement bound give $\|\partial_x^jF(s,\cdot)\|_\infty\le C_j e^{-s}$. In particular
+$\|\partial_x F(s,\cdot)\|_\infty\le(3/200)e^{-s}$.
+Indeed the first and second mode errors are bounded by $\kappa\epsilon e^{-s}$ and $2\kappa\epsilon e^{-s}$. Differentiating the two harmonics of $K$ gives factors $\kappa$ and $4\kappa$, respectively.
+
+For a real lift $p=(z,w)$ set $u_p(r)=e^r d_{2r}(p)$. On bounded continuous functions of $r\ge0$ put
+\[
+ H(p,u)(r)=e^r F(2r,z+2rw+e^{-r}u(r)).
+\]
+Every derivative of order $j$ is bounded locally in operator norm by a constant times $(1+2r)^j e^{-r}$. Taylor remainders satisfy the corresponding bound with $j+1$, proving smoothness in the sup norm. Since $(1+2r)e^{-r}\le2$,
+\[
+ \|H(p,u)-H(p',u')\|_\infty\le
+ \tfrac3{200}\big(2\|p-p'\|_\infty+\|u-u'\|_\infty\big).
+\]
+With $s=2r$, the equation becomes $u_p=(2R)^2 H(p,u_p)$. The right side contracts in $u$ by at most $12/200$, so the derivative of the fixed point equation in $u$ is invertible by the geometric series. The implicit function theorem gives smooth dependence on $p$. Evaluating $u_p$ and $-2R H(p,u_p)$ at $0$ gives the position and velocity corrections $U(p)$. The displayed inequality, first applied to $u_p-u_{p'}$ and then to the velocity correction, gives $\operatorname{Lip}_\infty(U)\le1/2$.
+
+\lead{Change of variables}
+The map $p\mapsto p+U(p)$ is a smooth bijection on the cover. Solve $p=y-U(p)$ by contraction, and differentiate using $\|DU\|_\infty\le1/2$. The correction $U$ is $2\pi$-periodic in the angular coordinate, so this map descends to a diffeomorphism of the cylinder. The inverse derivative has norm at most two, hence absolute determinant at most four. By change of variables, $f_0$ has smooth positive density. Since $|w-v|\le\kappa\epsilon$,
+\begin{equation}\label{eq:likelihood}
+ \frac{\dd f_0}{\dd\unif\dd v}(x,v)
+ \le 8e^{\kappa\epsilon |v|}M(v).
+\end{equation}
+No exact Jacobian identity is needed.
+
+\subsection{Decay and a test of the surviving signal}\label{loc:III.3.2}
+Write $g_s$ for the free law of $(z+sw,w)$. The coupling by labels costs at most $2\kappa\epsilon e^{-s}$ between $g_s$ and $f_s$. The free law differs from $\eq$ by the signed density $\epsilon\cos(x-sv)M(v)$ against $\dd\unif\dd v$. For a 1-Lipschitz test $\phi$ define
+\[
+ c(v)=\int_\T \phi(x,v)\cos(x-sv)\dd\unif(x).
+\]
+Subtracting $\phi(0,v)$ gives $|c|\le\pi$. For $s\ge1$ put $a=\pi/s$. The angle phase changes sign on translating $v$ by $a$, so $|c(v)+c(v+a)|\le a$. Translating the Gaussian integral costs at most $4\int|M(v-a)-M(v)|\dd v$. The latter integral without the factor four is at most $a\int |M'|\le a$. Thus in particular $|\int c M|\le17a\le136/(1+s)$. For $s<1$ the absolute bound suffices. Together with the free first harmonic and $e^{-s^2/2}\le(9/5)e^{-s}$ it gives
+\begin{equation}\label{eq:weak}
+ \left|\int\phi\dd f_s-\int\phi\dd\eq\right|\le\frac{137\epsilon}{1+s},
+ \qquad |Z_1(f_s)|\le\epsilon e^{-s}.
+\end{equation}
+For $\phi_s(x,v)=\cos(x-sv)/(1+s)$ the equilibrium expectation vanishes, and the free expectation equals $\epsilon/(2(1+s))$. Since $\phi_s$ is 1-Lipschitz, we obtain
+\begin{equation}\label{eq:sharp}
+ \int\phi_s\dd f_s\ge\frac{\epsilon}{2(1+s)}-2\kappa\epsilon e^{-s}
+ \ge\frac{12\epsilon}{25(1+s)}.
+\end{equation}
+Resolving the original modulation requires increasing velocity resolution.
+
+\section{Finite systems on the exact energy shell}\label{loc:III.4}
+
+\subsection{Comparison in both time directions}\label{loc:III.4.1}
+A coupling of the empirical law with a law $f$ assigns to each label $i$ a conditional distribution $P_i$, with $N^{-1}\sum_iP_i=f$. Its cost is the mean of the expected distances from the respective particles. The infimum is the same as for the empirical law, since one can split the mass of any repeated atom among its labels. When $f=f_s$, pull back the density of $P_i$ relative to $f_s$ along the characteristic map to the space of free labels. This is possible since $P_i\le N f_s$. The lifted measures average to $m$ and give the same transport cost at time $s$.
+
+The identification with the supremum over Lipschitz tests is the Kantorovich--Rubinstein formula~\cite[Chapter~1]{villani}. Here is the argument when the first measure is empirical. Every coupling bounds the discrepancy on anchored 1-Lipschitz tests. Conversely, let the sample points be $x_i$ and take a finite target with masses $p_j$ at $y_j$. By finite-dimensional linear programming duality the minimum cost equals $N^{-1}\sum_i a_i+\sum_j p_j b_j$ for some $a_i,b_j$ satisfying $a_i+b_j\le d(x_i,y_j)$. The function $\phi(y)=\min_i(d(x_i,y)-a_i)$ is 1-Lipschitz, satisfies $\phi(y_j)\ge b_j$ and $\phi(x_i)\le-a_i$, so the minimum cost is at most the difference of the two test integrals. Subtracting $\phi(0,0)$ changes no discrepancy. Approximate a general first-moment target by finite grids as in Section~\ref{sec:micro}. Redistributing each grid atom over its original cell increases the cost by at most the grid error. That error also controls the change of every test integral. Passing to the limit proves the desired converse.
+
+Evolve the lifted coupling using the two systems. Write $A(s),B(s)$ for the expected circular position difference and absolute velocity difference. In either time direction their increments over an interval are bounded by the integrals over that interval of $B$ and $10\kappa A$, respectively. Indeed, for the acceleration error take a second independent copy of the coupling. Since $K$ is $5\kappa$-Lipschitz, the expected acceleration error is at most $5\kappa$ times the sum of the two expected position differences, each equal to $A$. For $A+B$ the growth coefficient is at most one. For $A+3B$ it is at most $1/3$, since $30\kappa\le1/3$. Grönwall and the infimum over couplings give, with $E_s=\wone(\mu_N(s), f_s)$,
+\begin{equation}\label{eq:dob}
+ E_s\le e^s E_0,\qquad E_0\le3e^{s/3} E_s \qquad(s\ge0).
+\end{equation}
+In the forward estimate use \eqref{eq:weak} and \eqref{eq:sharp}, testing the mode with an optimal constant phase. This gives parts 3 and 4 of Theorem~\ref{thm:equi}. Uniformity follows since $N^{-1/8}e^s\le N^{c_0-1/8}$ and $(1+s)^{-1}\le(1+a_N)^{-1}$ on the specified interval.
+
+\subsection{Probability by prescribing a terminal sample}\label{loc:III.4.2}
+\lead{Upper bound}
+Continuity of transport cost in the empirical coordinates gives relative openness. For $N^{-1/8}\le\epsilon/12$ every member of $\mathcal A_N$ has $\Re Z_1(0)\ge\epsilon/4$ by testing with $\cos x$. Apply \eqref{eq:tail} with $b=N\epsilon^2/16$.
+
+\lead{Lower bound at a later time}
+Set $H=(\log N)/4$. We will show, simultaneously for all the laws and every $T\ge H$,
+\begin{equation}\label{eq:termlower}
+ \nu_N\{\wone(\mu_N(0),g_T)<N^{-1/4}\}\ge e^{-5N}.
+\end{equation}
+Here $g_T$ is the free probability with density $1+\epsilon\cos(x-Tv)$ relative to $\eq$. Its density ratio is at most two, and its velocity marginal is exactly Gaussian. We detail how to realize the precision in \eqref{eq:termlower} without a factor $\log N$ in the exponent.
+
+Let $r=N^{1/80}$. Divide $|v|\le r^3$ into cells in $(x,v)$ with each coordinate width at most $r^{-24}$, using at most $27r^{51}$ cells. For each cell $C$ reserve $\lfloor Ng_T(C)\rfloor$ slots requiring a point of $C$. Assign the unused slots to $|v|\le2$. The total missing fraction is at most $27r^{51}/N+g_T\{|v|>r^3\}$. Permit every permutation of the slots.
+
+Under independent draws from $\eq$, let $C_j$ be the set required for slot $j$ and $p_j=\eq(C_j)>0$. The sum $\sum_j\one_{C_j}(x)/p_j$ is at most $4N$ everywhere. The ordinary cells are disjoint, $g_T(C)\le2\eq(C)$, and $\eq\{|v|\le2\}\ge1/2$. Integrate
+\[
+  \sum_{\sigma\in\mathcal S_N}\prod_{i=1}^N
+       \frac{\one_{C_{\sigma(i)}}(x_i,g_i)}{p_{\sigma(i)}} .
+\]
+Its integral is $N!$. It vanishes off the permitted event and is bounded pointwise by $(4N)^N$ by summing also over noninjective assignments. Hence the event has probability at least $N!/(4N)^N\ge e^{-4N}$.
+
+\lead{Cost after projection}
+For each accepted sample the errors on anchored 1-Lipschitz tests, $v$, $v^2$, and the first two modes with arbitrary phase are at most $d=1000r^{-21}$ for all sufficiently large $r$. Indeed, variation of $v^2$ inside a cell is at most $2r^{-21}$, and the other tests vary by at most $2r^{-24}$. The lost fractional cell masses cost $O(r^{51+6}/N)$ even for the quadratic test. On the tail, the integral of $1+v^2$ is $O(r^{-24})$ by the Gaussian tenth moment. The test values on the unused slots are bounded. These bounds are independent of $T$.
+
+The target first mode is at most $e^{-T^2/2}$ and its second is zero. Thus both sampled modes have modulus at most $2d$ for large $N$. The empirical mean and the discrepancy in the second velocity moment are at most $d$. It follows that $|S^2-1|\le2d$ and $|\kappa D|\le d$. Factoring differences of squares bounds the cost of projecting to the level by $20d$. Including the angle adjustment gives
+\[
+ 21d+\pi/N<r^{-20}=N^{-1/4}.
+\]
+By \eqref{eq:transfer}, before adjusting the angle the shell probability is at least $e^{-N}$ times the probability under $\tau_N$. This proves \eqref{eq:termlower}.
+
+\lead{Return to the initial time}
+Apply invariance to \eqref{eq:termlower} with $T=H$. On its pullback by the actual flow, $E_H\le N^{-1/4}+2\kappa\epsilon e^{-H}$. Consequently
+\[
+ E_0\le 3(1+2\kappa\epsilon)N^{-1/6}<N^{-1/8}
+\]
+eventually. This gives the lower probability in part 2. Finally the positive probability provides exact zero-momentum states in arbitrarily small balls around $f_0$. Testing with $v$ gives $|\int v\dd f_0|\le N^{-1/8}$ for every such $N$. This proves that the mean vanishes and completes Theorem~\ref{thm:equi}. \hfill\qedsymbol
+
+\section{Relaxation through a power of the particle number}\label{loc:III.5}\label{sec:power}
+Longer windows require a different choice of initial states. For an open set $U_N$ in the labeled state space write $\mathcal B_N=U_N\cap\Sigma_N$. The common conclusions at a horizon $T$ are permutation invariance of $U_N$ and the estimates
+\begin{align}
+ e^{-C_\epsilon NT}\le\nu_N(\mathcal B_N)&\le e^{-NT/2},
+ & C_\epsilon&=200+10|\log\epsilon|,\label{eq:prob}\\
+ \Re Z_1(0)&>\epsilon/3,
+ & |Z_1(s)|+|Z_2(s)|&\le16e^{-s}\quad(0\le s\le T).\label{eq:modes}
+\end{align}
+The dynamical inequalities apply on all of $U_N$. The probability inequalities apply on its intersection with the level, using one set for all $\nu_N$.
+
+\statement{thm:power}{}{Theorem 2 - Cube-root window (proved)}
+\begin{theorem}[Cube-root window]\label{thm:power}
+For all sufficiently large $N$ there exists such a preparation at $T=N^{1/3}/8$. It satisfies \eqref{eq:prob}--\eqref{eq:modes} and throughout $U_N$,
+\begin{equation}\label{eq:power}
+ D_N(s)\le1300\left((1+s)^{-1}+N^{-1/12}\right)\qquad(0\le s\le T).
+\end{equation}
+In physical time the upper endpoint is $LN^{1/3}/8$.
+\end{theorem}
+
+\lead{Example}
+For $t\in L[N^{1/12},N^{1/3}/8]$ the theorem gives $D_N(t/L)\le2600N^{-1/12}$. For each law the probability bounds become
+\[
+ e^{-C_\epsilon N^{4/3}/8}\le\nu_N(\mathcal B_N)\le e^{-N^{4/3}/16}.
+\]
+Here we choose the initial states afresh. We do not know whether the longer time interval works for every member of $\mathcal A_N$.
+
+\lead{Longer time intervals}
+To increase the upper time limit we can allow a larger error. For small exponents the best estimate below comes from placing the velocities directly on a lattice. For larger exponents we add a sequence of symmetric velocity increments. In either case the second term in the error bound is independent of $s$ and can eventually exceed the first.
+\Needspace{6\baselineskip}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\statement{thm:long}{}{Theorem 3 - Sublinear powers (proved)}
+\begin{theorem}[All sublinear powers and one longer family]\label{thm:long}
+For fixed $0<\alpha<1$ and all sufficiently large $N$, there are open sets as in \eqref{eq:prob}--\eqref{eq:modes} with $T=N^\alpha/8$. Throughout the window and on $U_N$,
+\begin{align}
+ \frac{\epsilon^2}{512(1+s)}&\le D_N(s)\le
+ 16000\left((1+s)^{-1}+N^{-\beta_*}\right),\label{eq:twosided}\\
+ \beta_*&=\max\left(\frac12-\frac{5\alpha}{4},\frac{1-\alpha}{5}\right).\nonumber
+\end{align}
+For $0<\alpha\le2/9$ the upper bound can be replaced by $32000/(1+s)$.
+
+Another family, independent of $\alpha$, satisfies \eqref{eq:prob}--\eqref{eq:modes} and
+\begin{equation}\label{eq:near}
+ q=1024\log N,\quad T=\frac{N}{256q^5},\qquad
+ \frac{\epsilon^2}{512(1+s)}\le D_N(s)\le\frac{5804}{q}+\frac{138}{1+s}.
+\end{equation}
+This horizon eventually exceeds $CN^\alpha$ for every fixed $C>0$ and every fixed $\alpha<1$.
+\end{theorem}
+
+\lead{Why we prescribe the final state}
+We first choose free particles for which the two Fourier coefficients satisfy an exponential bound and vanish at the final time. If the total momentum is zero and the sum of the squared velocities is $N$, the final state lies on the required energy surface. We can therefore solve the interacting equations backward from this state. Small perturbations and rotations of all the particles by the same small angle give the open sets. Sections~\ref{sec:mesh}--\ref{sec:patch} prove the constructions. Section~\ref{sec:ring-bound} supplies the lower bounds and the converse.
+
+\section{Free data and the velocity lattice}\label{loc:III.6}\label{sec:mesh}
+\subsection{Direct Gaussian quadrature}\label{loc:III.6.1}
+Use the scales
+\[
+ T=R^2/8,\qquad h=(qR^2)^{-1},\qquad
+ 10^5\le q\le R^2,\quad q^2R^5\le N,\quad \log N\le T
+\]
+with $R$ sufficiently large. Write $v_j=jh$ and use the unnormalized weights $w_j=hM(v_j)$ on $|v_j|\le R$. Put $Q(s)=\sum_j w_j\cos(sv_j)$. By Poisson summation for the Gaussian,
+\[
+ h\sum_{j\in\Z}M(jh)\cos(sjh)
+   =\sum_{k\in\Z}\exp(-(s-2\pi k/h)^2/2).
+\]
+For $s\in[0,T]$ one has $sh\le1/(8q)$, so each nonzero alias is bounded by $e^{-k^2/(2h^2)}$. Their total is at most $2e^{-2T}$ for large $R$. For discarded terms bound $e^{-v^2/2}$ by $e^{-R^2/4} e^{-v^2/4}$, and sum the remaining Gaussian by integral comparison. It follows that
+\begin{equation}\label{eq:q}
+ |Q(s)-e^{-s^2/2}|\le 6e^{-2T},\qquad
+ |Q(s)|\le\tfrac52e^{-s},\qquad |Q(0)-1|\le (qR)^{-1}.
+\end{equation}
+For the second moment compare each $v_j$ with the points in its interval of length $h$. The variation in the square is at most $3Rh=3/(qR)$, and the density ratio is bounded by $e^{3/(2qR)}$. Integrating over disjoint intervals gives $\sum_j w_jv_j^2\le1+10/(qR)$.
+
+\lead{Joint tests}
+For $F(0,0)=0$ and $\operatorname{Lip}(F)\le1$ let $P_s(v)$ be the expectation of $F(x+sv,v)$ when $x$ has density $1+\epsilon\cos x$ relative to $\unif$, averaged also over replacing $v$ by $-v$. This even function is bounded by $4+|v|$ and has Lipschitz constant at most $1+s$. Symmetry of the Gaussian removes the extra sign in its integral. For $m_F=\int F\dd\eq$, the sign cancellation used in \eqref{eq:weak} gives
+\[
+ \left|\int P_s(v)M(v)\dd v-m_F\right|\le136/(1+s).
+\]
+On each lattice interval the function varies by at most $(1+s)h$. The density comparison above costs at most $O((qR)^{-1})(4+R)$ in total, and the tails have exponentially small first moment. More explicitly, $e^{3/(2qR)}-1\le 4/(qR)$ and $(1+s)h\le1/q$ here. We obtain
+\begin{equation}\label{eq:mesh}
+ \left|\sum_j w_j P_s(v_j)-m_F\right|\le100/q+136/(1+s).
+\end{equation}
+
+\subsection{Dyadic extension with a shorter velocity cutoff}\label{loc:III.6.2}
+Here the construction requires
+\begin{equation}\label{eq:design}
+ 10^5\le q\le R,\qquad 1024\log N\le q,\qquad 32q^5R^2\le N.
+\end{equation}
+Use the same $h,T$, with $R$ large. Only the sites $|v_j|\le2q$ will receive particles. The Gaussian estimates out to $R$ concern only the weights, so their proof can use an auxiliary population $N^7$. There is no requirement $q^2R^5\le N$ in this construction.
+
+Truncate the base Gaussian weights to $|v_j|\le q$ and set $b_0=q^2/8$. The omitted mass is $O(e^{-q^2/4})$ by the preceding Gaussian bound, and the omitted first moment is $O(1/q)$ by the second moment estimate. Thus the truncated mass differs from one by at most $2/q$, its second moment is at most $1+10/q$ and its cosine transform is bounded by $3e^{-s}$ on $[0,b_0]$.
+
+\lead{Extending the transform bound}
+For each $b=2^jb_0\le T$, $j\ge0$, take $m_b=\lfloor256b\rfloor$ independent symmetric signs of amplitude
+\[
+ d_b=h\left\lfloor\frac{1}{2bh}\right\rfloor,\qquad
+ \frac1{4b}\le d_b\le\frac1{2b}.
+\]
+The lower bound follows from $bh\le Th\le1/4$. For $b\le s\le2b$ one has $1/4\le sd_b\le1$, so $|\cos(sd_b)|\le e^{-1/100}$ and $|\cos(sd_b)|^{m_b}\le e^{-s}$. Each group adds at most 128 to the support radius and $64/b$ to the variance. The sum $Y$ of these independent increments therefore satisfies
+\[
+ |Y|\le256\log T+128\le q,\qquad
+ \mathbb E Y^2\le128/b_0=1024/q^2 .
+\]
+Since every increment belongs to $h\Z$, convolution of the truncated weights with the law of $Y$ gives weights $w_j$ on the same lattice. Combine coincident velocities before rounding. Their support is in $[-2q,2q]$, containing at most $5q^2R^2$ lattice sites. Mass is unchanged. Symmetry eliminates the cross term in the second moment, and the transforms multiply. The low interval is covered by the truncated Gaussian, and every higher time lies in one of the doubling intervals. Thus
+\begin{equation}\label{eq:dyad}
+ |Q(0)-1|\le2/q,\qquad \sum_jw_jv_j^2\le1+11/q,\qquad
+ |Q(s)|\le3e^{-s}\quad(0\le s\le T).
+\end{equation}
+
+\lead{Uniform cost of the velocity noise}
+For fixed $Y=y$, translating the free velocities translates the final test by $(sy,y)$. Haar measure absorbs the first shift in the target. The velocity shift costs at most $|y|$. To apply the base estimate to a translated test, subtract $F(sy,y)$ first. Restoring that constant costs at most $(2/q)(4+|y|)$ from the mass discrepancy. Pairing $y$ with $-y$ handles the sign average in $P_s$. The base error is at most $130/q+136/(1+s)$ by \eqref{eq:mesh} and truncation (the omitted mass and first moment are bounded using $v^2/q^2$ and $v^2/q$). The combined bound at fixed opposite shifts is at most $138/q+136/(1+s)+2|y|$. Since $|y|\le1/q+qy^2$, we have $\mathbb E|Y|\le1025/q$.
+\par\Needspace{4\baselineskip}
+Averaging now gives
+\begin{equation}\label{eq:response}
+ \left|\sum_j w_j P_s(v_j)-m_F\right|\le2200/q+136/(1+s).
+\end{equation}
+
+\section{Equal masses and the exact level}\label{loc:III.7}\label{sec:packets}
+\subsection{Rounding the counts without rounding the first mode}\label{loc:III.7.1}
+The direct and dyadic lattices use the same angular rule. Write $V=R$ for the direct cutoff and $V=2q$ for the dyadic cutoff. Set
+\[
+ S=N/q,\qquad B=N-100S,\qquad
+ M_j=B w_j/8,\qquad n_j=\lfloor M_j\rfloor+1.
+\]
+At every lattice site in $[-V,V]$, including those of zero weight, allocate $n_j$ packets of eight particles. A packet at phase $a$ and velocity parameter $v_j$ uses all independent signs
+\[
+ z=\pm a\pm\pi/4,\qquad w=\pm v_j .
+\]
+Its momentum vanishes, its sum of squared velocities is $8v_j^2$, and the unnormalized first and second spatial modes at time $s$ are $8\cos(a)\cos(\pi/4)\cos(sv_j)$ and zero. These identities follow by summing separately over the three signs.
+
+Put $u=\epsilon/\cos(\pi/4)$, so $|u|\le1$. With the phase drawn against $(1+u\cos a)\dd\unif(a)$, the mean test value per particle is exactly $P_s(v_j)$. Indeed averaging over the two shifts by $\pi/4$ reduces the amplitude to $u\cos(\pi/4)=\epsilon$. Partition the circle into at most $9q$ arcs of length at most $1/q$. For arc $i$ let $p_i$ be its probability, and choose a point $a_i$ on its closure with cosine equal to the conditional mean cosine. Zero-mass arcs may be ignored. Then $\sum_i p_i\cos a_i=u/2$.
+
+Assign $m_i=\lfloor M_jp_i\rfloor$ packets to $a_i$ and put $r_j=n_j-\sum_i m_i\ge1$. Since
+\[
+ \left|M_j u/2-\sum_i m_i\cos a_i\right|
+ \le\sum_i (M_jp_i-m_i)\le r_j ,
+\]
+the remaining $r_j$ packets can all be given a common phase with cosine equal to the signed deficit divided by $r_j$. The resulting first mode, before normalization and terminal correction, is exactly
+\begin{equation}\label{eq:signal}
+ A(s)=B(\epsilon/2)Q(s).
+\end{equation}
+The second mode is identically zero at every stage.
+
+\lead{Cost of rounding}
+For a test $F$ as in Section~\ref{sec:mesh}, the packet average at phase $a$ has angular oscillation at most $\pi$ and absolute value at most $4+V$. Replacing each arc by its representative changes the sum of the test values by at most $8M_j/q$. To bound integer rounding, subtract the packet average at the residual phase from all arc values. The fractional errors then multiply differences bounded by four. Restoring the constant costs at most $8(4+V)$ since $0<n_j-M_j\le1$. The total error on a site is at most
+\[
+ 400 V^2+8M_j/q,
+\]
+using $q\le V^2$ and $V\ge10^5$.
+
+The number $J$ of sites obeys $JV^2\le3S$. For the direct lattice, $J\le3qR^3$ and $q^2R^5\le N$. For the dyadic lattice, $J\le5q^2R^2$ and \eqref{eq:design} gives the claim. The total assigned count $P$ and squared speed $E$ therefore satisfy
+\[
+ N-102S\le P\le N-74S,\qquad E\le N .
+\]
+Indeed $B\sum w_j\le P\le B\sum w_j+8J$, $|\sum w_j-1|\le2/q$, and
+$E\le B(1+11/q)+8JV^2$. The sum of the test values differs from $B\sum w_jP_s(v_j)$ by at most $2000S$.
+
+\subsection{Two correcting packets and stationary polygons}\label{loc:III.7.2}
+Since $T\ge\log N$ in both designs,
+$|A(T)|\le3N(\epsilon/2)e^{-T}\le1$. Add a stationary packet with unnormalized first Fourier coefficient $-A(T)$, possible because $8\cos(\pi/4)>1$. Add one more packet with phase $\pi/2$ and speed $\sqrt{(N-E)/8}$. This packet brings the sum of squared velocities to $N$ without adding either mode. Fill the remaining slots by stationary equilateral triangles and squares. Every integer at least six is a sum of threes and fours, and both polygon sums vanish for harmonics one and two. The count leaves ample room since $P\le N-74S$.
+
+Let $\eta_s$ be this empirical free law. At time $T$ both modes vanish exactly and the energy is $N/2$. For the whole interval its second mode is zero and
+\begin{equation}\label{eq:balanced}
+ Z_1(\eta_s)=\frac{A(s)-A(T)}{N},\quad
+ Z_1(\eta_0)\ge\frac{99\epsilon}{200},\quad
+ |Z_1(\eta_s)|\le3\epsilon e^{-s}.
+\end{equation}
+Here the lower bound uses $B/N=1-100/q$, $Q(0)\ge1-2/q$ and $|Q(T)|\le3/N$. The added particles contribute at most $4(N-P)+\sqrt{8N}$ in absolute value to the sum, since only eight have nonzero velocity. As $S\ge\sqrt N$, the total error in the sum is at most $3000S$. Finally $|m_F|\le6$ so replacing $B m_F$ by $Nm_F$ costs at most $600S$. Combining these estimates with \eqref{eq:mesh} and \eqref{eq:response} gives
+\begin{equation}\label{eq:free}
+ \wone(\eta_s,\eq)\le \frac{136}{1+s}+
+ \begin{cases}
+  3700/q &\text{for the direct lattice},\\
+  5800/q &\text{for the dyadic lattice}.
+ \end{cases}
+\end{equation}
+
+\lead{Sharper constant at the cube root}
+For Theorem~\ref{thm:power}, take $r=N^{1/12}$, $R=r^2$ and $q=r$. Thus $h=r^{-5}$ and $T=r^4/8$. The error at a site is bounded by $400r^3+8M_j/r$, even if we bound the rounding error by the absolute values of the packet sums. There are at most $3r^7$ sites. Hence the error in the sum is at most $2r^{11}$ for large $r$, and after the additions at most $500r^{11}$. Including the $600r^{11}$ error from replacing $B$ by $N$ and using \eqref{eq:mesh}, this gives $1200/r+136/(1+s)$.
+
+\section{Backward evolution and open sets}\label{loc:III.8}\label{sec:patch}
+\subsection{Terminal comparison}\label{loc:III.8.1}
+Let the actual system agree with the free particles $(z_i+s w_i,w_i)$ at time $T$. Conservation keeps it in $\Sigma_N$. In lifts write $x_i(s)=z_i+s w_i+d_i(s)$. Integration backward gives
+\begin{equation}\label{eq:terminal}
+ d_i(s)=\int_s^T (u-s)\frac1N\sum_j
+ K\big(z_i-z_j+u(w_i-w_j)+d_i(u)-d_j(u)\big)\dd u .
+\end{equation}
+By \eqref{eq:balanced} the force on the free sample is at most $3\kappa\epsilon e^{-s}$. Write $D=\max_{i,s}e^s|d_i(s)|$ over the compact interval. Subtracting the free force in \eqref{eq:terminal} yields $D\le3\kappa\epsilon+10\kappa D$. Integrating once instead of twice yields the same bound on the weighted velocity error, so
+\[
+ \max_i\max\{|d_i(s)|,|d_i'(s)|\}\le6\kappa\epsilon e^{-s}.
+\]
+The initial state $X^*$ therefore has $\Re Z_1(0)\ge(99/200-6\kappa)\epsilon\ge\epsilon/3+\epsilon/10$. Each real projection of mode $k$ changes by at most $6k\kappa\epsilon e^{-s}$. The sum of the two absolute projected modes, using any common phase, is at most $5e^{-s}$. The same-label coupling costs at most $12\kappa\epsilon e^{-s}\le1/(1+s)$, increasing the 136 in \eqref{eq:free} to 137.
+
+\subsection{Perturbations, relabeling and rotations}\label{loc:III.8.2}
+Set $a=\min(\epsilon/10,e^{-2T})$ and $d=a/N^4$. Project the open sup norm ball of radius $d$ about a lift of $X^*$ to the cylinder. Let $U_N$ consist of configurations that enter the projected ball after some permutation and some common rotation by $|b|\le\pi/N$. The projection is open and each fixed relabeling and rotation is a homeomorphism. The union is open and permutation invariant.
+
+After aligning the labels and angles the initial empirical distance is at most $2d\le a/2$. Applying the coupling argument of \eqref{eq:dob} to the two empirical solutions bounds the distance by $e^{-s}$ up to $T$. Undoing the rotation costs at most $\pi/N$ in transport and preserves both mode moduli. Before undoing it, the two absolute projected modes sum to at most $(5+1+2)e^{-s}$. Taking the maximizing phase separately for each gives the bound $16e^{-s}$ in \eqref{eq:modes}. The initial real part loses at most $a/2+\pi/N<\epsilon/10$ for $600<\epsilon N$. The additional transport costs change \eqref{eq:free} to
+\begin{equation}\label{eq:finalfree}
+ D_N(s)\le\frac{138}{1+s}+
+ \begin{cases}
+  1204/r &\text{at the cube root},\\
+  3704/q &\text{for the general direct lattice},\\
+  5804/q &\text{for the dyadic lattice}.
+ \end{cases}
+\end{equation}
+We used $\pi/N\le4/q$ (and $q=r$ at the cube root).
+
+\subsection{Probability of the same set at every angle}\label{loc:III.8.3}
+\lead{Lower bound}
+The shell probability of the projected labeled ball is at least $(d/(256N))^{2N}$. To see the volume estimate, use the angular law and the unit-ball direction of Section~\ref{sec:micro}. Require each angle to be within $\delta=d/(16N)$ of its prescribed value and the point in the zero-sum unit ball to be within $\delta$ of the half-unit vector in the prescribed velocity direction. Normalization changes each direction coordinate by at most $4\delta$. The velocity radius is bounded by $2N$ and changes by at most $N\delta$ by the mode Lipschitz bounds and the difference-of-squares identity. Hence the velocity error is at most $9N\delta<d$. The angular event has measure at least $(\delta/8)^N$ by \eqref{eq:density}, since $B_N/\mathbb E_{\tau_N} B_N\ge e^{-N/50}$ and the product mass is $(\delta/\pi)^N$. The direction event has probability $\delta^{N-1}$, proving the stated weaker bound.
+
+For each $\gamma$, $C_\gamma$ sends the entire projected ball into $U_N$, so the same lower estimate holds for every $\nu_N$. Since $d/(256N)\ge(a/(256N))^5$, $T\ge3$ and $\log N\le8T$, taking logarithms gives
+\[
+ (d/(256N))^{2N}\ge(a/(256N))^{10N}
+ \ge\exp\big(-(200+10|\log\epsilon|)NT\big).
+\]
+Indeed $\log a\ge-|\log\epsilon|-9-2T$ and $\log256\le8$.
+
+\lead{Upper bound}
+Enlarge the ball by allowing all common rotations. For a fixed ordering, membership implies that a set of rotations of Haar probability at least $d/\pi$ puts the angles in arcs of radius $2d$ about the prescribed angles. By averaging over rotations and applying the upper density bound from \eqref{eq:density}, the shell probability is at most $\pi(4d)^N/d$. This enlarged event is rotation invariant, so the bound holds under every $\sigma_N^\gamma$. Sum over at most $N^N$ permutations. Substituting $d\le e^{-2T}/N^4$ gives
+\[
+ \pi N^N 4^N d^{N-1}\le e^{-NT/2}
+ \qquad(N\ge4096,\ T\ge3).
+\]
+The shell and angle laws are supported on the level. This proves \eqref{eq:prob}.
+
+\subsection{Choosing the scales}\label{loc:III.8.4}
+For $r=N^{1/12}$ the first case of \eqref{eq:finalfree} implies \eqref{eq:power}. This proves Theorem~\ref{thm:power}.
+
+For any $0<\alpha<2/5$ define $\delta=1/2-5\alpha/4$, $R=N^{\alpha/2}$ and $q=\min(N^\delta,R^2)$. Then $q^2R^5\le N$ and $T=N^\alpha/8\ge\log N$ eventually. If $q=R^2$ then $1/q\le1/(1+s)$ on the window. Thus the middle case of \eqref{eq:finalfree} gives
+\[
+ D_N(s)\le4000\big((1+s)^{-1}+N^{-\delta}\big).
+\]
+
+For any $0<\alpha<1$ take $R=N^{\alpha/2}$ and $q=N^{\beta}/2$, where $\beta=\min(\alpha/2,(1-\alpha)/5)$. Then $q\le R$ and $32q^5R^2=N^{5\beta+\alpha}\le N$. Also $q\ge1024\log N$ eventually. Thus \eqref{eq:design} applies and \eqref{eq:finalfree} gives the exponent $\beta$ with prefactor 16000. Use the direct construction for $\alpha\le2/7$ and the dyadic one for $\alpha\ge2/7$. Equating $\delta$ to $(1-\alpha)/5$ gives the transition $2/7$, where $\beta=\alpha/2$. This gives the maximum in \eqref{eq:twosided}. For $\alpha\le2/9$, $\beta_*\ge\alpha$, so $1+s\le N^{\beta_*}$ eventually and the two terms are each at most $1/(1+s)$.
+
+Finally set $q=1024\log N$ and $R=\sqrt{N/(32q^5)}$. Then $q\le R$ eventually, \eqref{eq:design} holds, and $T=R^2/8$ is the horizon in \eqref{eq:near}. For each $\alpha<1$ its ratio to $N^\alpha$ tends to infinity since $N^{1-\alpha}/(\log N)^5\to\infty$. This proves all construction and upper-bound claims in Theorem~\ref{thm:long}.
+
+\section{How far exponential damping can continue}\label{loc:III.9}\label{sec:ring-bound}
+We now start from a bound on the force along the interacting trajectory. No choice of energy, total momentum or initial distribution is needed. The first step is an elementary estimate of Turán type for a sum of powers~\cite{turan}. We give the short proof since the velocities in our application can coincide.
+
+\statement{lem:extra}{}{Lemma 4 - Extrapolation of a power sum (proved)}
+\begin{lemma}[Extrapolation from consecutive samples]\label{lem:extra}
+Let $P(j)=\sum_{i=1}^m c_i u_i^j$ with complex coefficients and $|u_i|=1$. If $d$ is a nonnegative integer and $|P(j)|\le E$ for all integers $d\le j\le d+m$, where $E\ge0$, then
+\[
+ |P(0)|\le 4^m2^d E.
+\]
+\end{lemma}
+\begin{proof}
+Induct on $m$ and, for fixed $m$, on $d$. An empty sum or a sample starting at zero gives the base cases. For $m,d>0$ the sum $P(j+1)$ has the same number of terms and obeys the bound starting at $d-1$. Thus $|P(1)|\le4^m2^{d-1}E$. The sum $u_mP(j)-P(j+1)$ has at most $m-1$ terms and is bounded by $2E$ on $d\le j\le d+m-1$. Hence its value at zero is bounded by $4^{m-1}2^d(2E)$. Add the two inequalities and use $|u_m|=1$.
+\end{proof}
+
+\statement{thm:ceiling}{}{Theorem 5 - Bounds on the time and the distance (proved)}
+\begin{theorem}[Linear upper bound and inverse-time lower bound]\label{thm:ceiling}
+Let $A>0$, $T\ge0$, and suppose an interacting trajectory satisfies $|Z_1(s)|+|Z_2(s)|\le Ae^{-s}$ on $[0,T]$. Then
+\begin{equation}\label{eq:inverse}
+ D_N(T)\ge\frac{9|Z_1(0)|^2}{32A(1+T)}.
+\end{equation}
+If $|Z_1(0)|\ge\delta>0$, then $T\le20N+2\log(A/\delta)$.
+\end{theorem}
+
+\begin{proof}
+Assume for now that each mode is bounded by $B e^{-s/2}$ on the interval. We may start with $B=A$. Take the free motion with the same positions and velocities as the given trajectory at $T$, and denote its modes by $Z_k^f$. The actual acceleration is bounded by
+\[
+ \kappa(|Z_1(s)|+2|Z_2(s)|)\le3\kappa B e^{-s/2}\le (B/32)e^{-s/2}.
+\]
+Each integration from $T$ back to $s$ introduces a factor of at most two. Hence positions differ by at most $(B/8)e^{-s/2}$ and, for $k=1,2$,
+\begin{equation}\label{eq:half}
+ |Z_k(s)-Z_k^f(s)|\le (B/4)e^{-s/2},\qquad
+ |Z_k^f(s)|\le(5B/4)e^{-s/2}.
+\end{equation}
+
+\emph{The time bound.}
+For $s+20N\le T$, sample $Z_k^f$ at $s+10j$. This gives a sum as in Lemma~\ref{lem:extra}, with $m=N$, $u_i=e^{10ikv_i(T)}$ and coefficients $N^{-1}e^{ik(x_i(T)+(s-T)v_i(T))}$. On $N\le j\le2N$ its modulus is at most $(5B/4)e^{-s/2} e^{-5N}$. Extrapolating to $j=0$ costs $8^N$, and $(8e^{-5})^N\le1/4$. Thus $|Z_k^f(s)|\le(5B/16)e^{-s/2}$. Adding the first error in \eqref{eq:half} gives a coefficient $9B/16\le3B/4$. On the remaining interval the original bound $Ae^{-s}$ gives coefficient $C=Ae^{-(T-20N)/2}$. The improvement is therefore
+\[
+ B\longmapsto\max(3B/4,C).
+\]
+Iterating gives valid coefficients $C+(3/4)^j A$ for every $j\ge0$, and then $C$ by passage to the limit. At $s=0$ this gives $\delta\le C$, proving the time bound.
+
+\emph{The distance bound.}
+Independently of extrapolation, every free mode at $s$ can be read from the actual terminal positions and velocities by the test
+$\cos(k(x+(s-T)v)+\theta)$ with a suitable phase. Its equilibrium expectation is zero and its Lipschitz constant is at most $2(1+T)$. Write $D=2(1+T)D_N(T)$. Then $|Z_k^f(s)|\le D$ and
+\[
+ |Z_k(s)|\le\min(Ae^{-s},D)+(B/4)e^{-s/2}
+ \le (\sqrt{AD}+B/4)e^{-s/2}.
+\]
+Starting again from $B=A$ and iterating gives the limiting coefficient $4\sqrt{AD}/3$. At time zero this implies \eqref{eq:inverse}.
+\end{proof}
+
+Apply \eqref{eq:inverse} with terminal time $s$ at every point of the windows in Theorem~\ref{thm:long}. With $A=16$ and $|Z_1(0)|>\epsilon/3$ it gives $\epsilon^2/[512(1+s)]$. This completes the proof of that theorem.
+
+\statement{prop:quantization}{}{Proposition 6 - The cost of a finite sample (proved)}
+\begin{proposition}[A lower bound from the number of particles]\label{prop:quantization}
+For every configuration of $N\ge1$ particles, $\wone(\mu_N,\eq)\ge2/(3\sqrt N)$.
+\end{proposition}
+\begin{proof}
+Let $r=N^{-1/2}$. The ball of radius $r$ around a particle lies inside a product of an angular arc of radius $r$ and a velocity interval of radius $r$. Their probabilities are $r/\pi$ and at most $r$ respectively, since $M\le1/2$. Thus the rectangle has target probability at most $r^2/3$. Every probability row of a transport from the labeled sample to $\eq$ is bounded as a measure by $N\eq$. At most a third of that row can travel less than $r$. Average the resulting lower bound $2r/3$ over the rows and take the infimum.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{The critical exponent}\label{loc:III.9.1}
+Let $\mathcal P_\kappa$ consist of all $\alpha>0$ for which there are constants $c,A,\delta>0$ such that, for arbitrarily large $N$, some $X\in\Sigma_N$ satisfies
+\[
+ |Z_1(0)|\ge\delta,\qquad
+ |Z_1(s)|+|Z_2(s)|\le Ae^{-s}\quad(0\le s\le cN^\alpha).
+\]
+Only one state for each of those particle counts is required.
+
+\statement{cor:sup}{}{Corollary 7 - Supremum of exponents (proved)}
+\begin{corollary}[Exact supremum]\label{cor:sup}
+For every $0<\kappa\le1/100$,
+\[
+ (0,1)\subseteq\mathcal P_\kappa\subseteq(0,1],\qquad
+ \sup\mathcal P_\kappa=1.
+\]
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:long} with $\epsilon=1/2$ and take $c=1/8$, $A=16$, $\delta=1/6$. The positive probability in \eqref{eq:prob} ensures that a state on the exact level exists for every sufficiently large $N$. Conversely, if $\alpha>1$ then $cN^\alpha>20N+2\log(A/\delta)$ eventually for any fixed constants. Theorem~\ref{thm:ceiling} excludes such states even along a subsequence. Every real number $b<1$ is exceeded by the admissible exponent $(\max(b,0)+1)/2$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\lead{Linear endpoint}
+Does $1$ belong to $\mathcal P_\kappa$?
+\formalnote{Neither attainment nor exclusion of a window $cN$ with fixed $c,A,\delta>0$ follows from the formal results. The nearly linear horizon divided by $N$ tends to zero. The upper bound concerns exponential damping of the force modes. The maximal duration of Wasserstein equilibration alone is also unresolved.}
+
+\section{Finite observations and equilibrium fluctuations}\label{loc:III.10}\label{sec:end}
+
+\statement{cor:labels}{}{Corollary 8 - Physical observations (proved)}
+\begin{corollary}[Physical observations]\label{cor:labels}
+Fix $k$, $B\ge0$ and $K>0$. For a test $F$ of $k$ particles bounded by $B$ and $K$-Lipschitz in the sum metric, the error of the ordered distinct-label sample mean from $\int F\dd\eq^{\otimes k}$ is at most
+\begin{equation}\label{eq:labels}
+ \frac{k(k-1)}{N}B+kK D_N(s) \qquad(k\le N).
+\end{equation}
+Take a preparation from Theorems~\ref{thm:equi}--\ref{thm:long} and its corresponding upper time $b_N$ in crossing units. If $a_N\to\infty$ and $a_N\le b_N$ eventually, both the empirical distance and the sampling error vanish uniformly on physical times $L[a_N,b_N]$, across the preparation and this test class. The same test conclusion holds in expectation for any fixed distinct labels under either shell or angle law conditioned on the preparation. For unprepared equilibrium draws the fixed-label expectations converge uniformly over every choice of angle and every real time.
+\end{corollary}
+
+\begin{proof}
+With replacement, the conditional sample law is $\mu_N(s)^{\otimes k}$. Its difference from sampling without replacement costs at most twice $B$ times the collision probability, bounded by $k(k-1)/(2N)$. Taking $k$ independent copies of any coupling to $\eq$ bounds the remaining error by $kK$ times its cost. This proves \eqref{eq:labels}.
+
+On the first window the error contribution from initial data is bounded by $N^{c_0-1/8}$. In the other families the residual terms in \eqref{eq:power}, \eqref{eq:twosided} and \eqref{eq:near} vanish. In all cases $(1+s)^{-1}\le(1+a_N)^{-1}$ and $s=t/L$ gives the physical time assertion. The dynamics commute with relabeling. The preparations and laws are permutation invariant, so after restriction and normalization the expectation for any fixed distinct labels equals the average over ordered distinct labels. The same argument applies to any exchangeable probability supported on the preparation. At equilibrium, split at $D_N(s)=d$ and bound the exceptional contribution by $2B\nu_N\{D_N(0)\ge d\}$ by invariance. Apply concentration at fixed $d$ and then let $d$ decrease to zero.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\statement{prop:fluct}{}{Proposition 9 - Equilibrium fluctuations (proved)}
+\begin{proposition}[Equilibrium fluctuations]\label{prop:fluct}
+Let $N\ge3$ and $M_N(s)=\max(|Z_1(s)|,|Z_2(s)|)$. Then
+\[
+ \mathbb E_{\sigma_N} M_N(0)^2\le64/N,\qquad
+ \mathbb E_{\sigma_N}\max_i|v_i'(0)|^2\le576\kappa^2/N .
+\]
+For each $a>0$ and every law $\nu_N$,
+\[
+ \nu_N\left\{\exists s\in[0,(a/4)e^{Na^2/16}]\ :\ M_N(s)\ge2a\right\}
+ \le256 e^{-Na^2/16}.
+\]
+\end{proposition}
+\begin{proof}
+Bound $NM_N(0)^2$ by $48+8\sum_{j\ge0}\one_{\{S_N\ge48+8j\}}$. The tail bound \eqref{eq:tail} makes each indicator's mean at most $2^{-j}$. The acceleration has sup norm at most $3\kappa M_N$. These give the moment estimates. On the shell the mean absolute speed is at most $\sqrt{1+\kappa}\le2$. Thus both modes are 4-Lipschitz in time. An excursion reaching $2a$ implies a value at least $a$ at the preceding grid point of mesh $a/4$. There are at most $2e^{Na^2/16}$ such points. Invariance, \eqref{eq:tail} and the union bound give the result, also for every conditioned law.
+\end{proof}
+
+\subsection{An explicit finite-size comparison}\label{loc:III.10.1}
+The next result compares trajectories with finite free data. It requires no limiting Gaussian approximation.
+
+\statement{prop:finite}{}{Proposition 10 - Two finite time intervals (proved)}
+\begin{proposition}[Two finite windows]\label{prop:finite}
+Assume $600<\epsilon N$. For $N\ge4096$ there are $T>0$ and a preparation satisfying \eqref{eq:prob}--\eqref{eq:modes} with
+$T^5\le N^2\le131072^2 T^5$. For $N\ge64\,000\,000$ a separate choice satisfies $T^3\le N\le512T^3$. In each case all trajectories from $U_N$ are within empirical distance $e^{-s}+\pi/N$ of one reference trajectory on $\Sigma_N$ throughout $[0,T]$. Each is also within $64\kappa e^{-s}$ of a free sample chosen for that trajectory and matching it exactly at $T$. For comparison with independent draws from this free sample, \eqref{eq:labels} holds with $D_N(s)$ replaced by $64\kappa e^{-s}$.
+\end{proposition}
+
+\begin{proof}
+Choose the largest integer $r$ with $4096r^5\le N$ in the first case, or $4096r^6\le N$ in the second. In the latter case $r\ge5$. Put $m=2r^4+1$, $b=\sqrt{2m}$ and $T=\pi b/2$, so $3r^2\le T\le5r^2$. The upper endpoint comparisons follow by $N<4096(r+1)^5\le131072r^5$ in the first case and $N<4096(6r/5)^6\le512(3r^2)^3$ in the second. The other comparisons follow from the lower bounds on $N$.
+
+Let $p_j$ be the probabilities of the sum of $m$ independent symmetric signs at $2j-m$, $0\le j\le m$. Replace each frequency outside $[-8r^3,8r^3]$ by $1$, obtaining frequencies $f_j$. The moment generating function $(\cosh u)^m\le e^{mu^2/2}$ bounds the changed mass by $2e^{-6r^2}$. Thus the transform at $s/b$ differs from $\cos^m(s/b)$ by at most $4e^{-6r^2}$. The unchanged transform is bounded by $e^{-s^2/4}\le e^{1-s}$ on the interval. More precisely $T\le(\pi\sqrt6/2)r^2<4r^2$, so the sum of the two bounds is at most $6e^{-s}$. Every $f_j$ is odd, so the transform vanishes at $T$.
+
+Use $\lfloor Np_j/12\rfloor+1$ eight-particle packets at speed parameter $f_j/b$. Their phases can realize coefficient $N(\epsilon/2)p_j$ exactly, since a packet can supply every coefficient in $[0,4]$. There is room for at least 14 additional particles by $8\sum_j(\lfloor Np_j/12\rfloor+1)\le2N/3+8(m+1)$. Also $\sum_j f_j^2\le580r^9$ by counting the at most $9r^3$ inner frequencies and bounding all others by one. As $\sum p_j f_j^2\le m$, the squared speed is at most
+\[
+ \frac{(2N/3)m+8\cdot580r^9}{2m}\le N .
+\]
+An energy packet and stationary polygons complete the level. This gives the free mode bound $3\epsilon e^{-s}$ and initial amplitude $\epsilon/2$. The comparison and open-set proof of Section~\ref{sec:patch} applies, since $\log N\le8T$ for these choices. It gives the common reference estimate as well.
+
+For each trajectory in the preparation, choose its own free sample by extrapolating its terminal data backward. Its actual acceleration is at most $32\kappa e^{-s}$ by \eqref{eq:modes}. The position and velocity differences are both bounded by $32\kappa e^{-s}$ by two backward integrations. Coupling equal labels and then using the sampling argument proves the remaining estimates.
+\end{proof}
+
+\setlength{\abovedisplayskip}{11pt}
+\setlength{\belowdisplayskip}{11pt}
+\clearpage
+\section{Other proofs of the sampling and approximation estimates}\label{loc:III.11}\label{sec:written}
+For comparison we give a second derivation of the change of measure, the scattering map and the sampling estimate. We also give a different choice of the angles in the finite particle construction. These arguments and their additional identities are outside the formal proof. Theorems~\ref{thm:equi}--\ref{thm:long} above use the weighted fixed point, sampling at the terminal time and groups of eight particles.
+
+\subsection{A second-moment change of measure}\label{loc:III.11.1}
+We can also prove $\sigma_N(A)\le C\tau_N(A)^{1/2}$ for arbitrary events. For $N\ge5$, $\mathbb E_{\tau_N}B_N\ge1$ by Jensen, since the two modes have equal expected squared modulus and $(N-3)/2\ge1$. Moreover $B_N^2\le\exp(\kappa N|Z_1|^2)$. Integrating the product-law tail of Section~\ref{sec:micro} against the derivative of $e^{\kappa b}$ bounds $\mathbb E_{\tau_N}B_N^2$ uniformly, since $\kappa<1/4$. The claim follows from Cauchy--Schwarz. The strip estimates used for \eqref{eq:transfer} already give the concentration needed above.
+
+\subsection{Continuum conservation and the scattering map}\label{loc:III.11.2}
+The mean velocity is constant by oddness of $K$. The derivative of the kinetic term of $\mathcal E$ is $\int v F(s,x)\dd f_s$. Differentiation of the potential term in its symmetric double-integral form gives the negative of that expression. All differentiations are justified by \eqref{eq:as} and the Gaussian moments. At large $s$ the velocities converge in $L^2(m)$ to $w$, while $Z_1,Z_2$ tend to zero by the Gaussian Fourier transform and the vanishing position correction. Thus the mean velocity is exactly zero and $\mathcal E(f_0)=1/2$.
+
+For this fixed external field $F$, every spatial derivative of fixed order has sup norm $O_k(e^{-s})$. This follows either from its two frequencies or from the integral in \eqref{eq:fixed}. Start a characteristic at arbitrary $(x,v)$, and denote it by $(x_s,v_s)$. The limits
+\[
+  w=v+\int_0^\infty F(u,x_u)\dd u,\qquad
+  z=x-\int_0^\infty u F(u,x_u)\dd u
+\]
+define a smooth area-preserving diffeomorphism $(x,v)\mapsto(z,w)$ of the cylinder.
+
+In lifted coordinates, $x_s=x+sv+\int_0^s(s-u)F(u,x_u)\dd u$. The first derivative in initial data is bounded by $C(1+s)$ by dividing the differentiated equation by $1+s$ and applying Grönwall with integrable coefficient $C(1+u)e^{-u}$. Higher derivatives satisfy the same linear equation with inhomogeneous terms under the integral bounded by a polynomial times $e^{-u}$, by induction. Hence the limits of $(x_s-sv_s,v_s)$ converge locally in every derivative order. Each finite map has determinant one by divergence zero and the free shear. The limit therefore has determinant one as well.
+
+For any prescribed $(z,w)$, the trajectory must solve \eqref{eq:fixed} with $F$ fixed. The correction belongs to the weighted space by the bound on $F$, and this single-trajectory equation has contraction constant $5\kappa$. Existence and uniqueness give the inverse, exactly the initial data in \eqref{eq:as}. Thus $f_0$ has smooth positive density with respect to $\dd\unif(x)\dd v$ given by $(1+\epsilon\cos z)M(w)$. This gives the likelihood estimate \eqref{eq:likelihood} directly.
+
+\subsection{A separate sampling argument at time zero}\label{loc:III.11.3}
+An alternative proof of an $e^{-CN}$ lower bound starts from the density just computed. Sample independent $(x_i,g_i)$ with law $f_0$ and apply the deterministic projection of Section~\ref{sec:micro}, defining $S$ and $\overline g$ from these data. Before projection the empirical measure $\xi_N$ satisfies
+\begin{equation}\label{eq:sample}
+             \mathbb E\wone(\xi_N,f_0)=o(N^{-1/8}) .
+\end{equation}
+For general bounds on the expected Wasserstein distance of an empirical measure see Fournier and Guillin~\cite{fg}. For the estimate we need, truncate velocities to $[-R,R]$, $R=\log N$. The expected cost on both measures together is $o(N^{-1})$ by \eqref{eq:likelihood}. Map the truncated rectangle to a grid with mesh $N^{-1/5}$ in each variable at cost $O(N^{-1/5})$. For $m=O(RN^{2/5})$ cells of probabilities $p_j$, the expected sum of absolute empirical cell errors is at most
+\[
+           \sum_{j=1}^m\sqrt{p_j/N}\le\sqrt{m/N}
+\]
+by variance and Cauchy--Schwarz. Moving the excess masses over distances at most $2R+\pi$ proves \eqref{eq:sample}.
+
+By the fourth moment bound, the mean absolute errors of the sample first and second velocity moments are $O(N^{-1/2})$. The same holds for $D$ by the two bounded position modes. The identity $\int v^2\dd f_0=1-\kappa D(f_0)$ and the bound $\sqrt{1-\kappa D}\ge\sqrt{1-\kappa}$ give
+\[
+      \mathbb E\big(|\overline g|+|S-\sqrt{1-\kappa D}|\big)=O(N^{-1/2})
+\]
+by factoring the difference of the squares. This controls the mean cost of projection. Markov's inequality and \eqref{eq:sample} show that the projected state belongs to $\mathcal A_N$ with probability tending to one, even with half the stated radius.
+
+In addition $\sum_i |g_i|\le C_1N$ with probability tending to one for a sufficiently large $C_1$. On this event the likelihood of the original sample relative to independent $\eq$ samples is bounded by $e^{C_2N}$ by \eqref{eq:likelihood}. Thus the probability under independent $\eq$ samples of projecting into $\mathcal A_N$ is at least $\tfrac12 e^{-C_2N}$ for large $N$. But their projected law is exactly $\tau_N$. By \eqref{eq:transfer} this gives the claimed order of the lower bound. The half-radius event leaves room for the common rotation to any $\gamma$. The explicit $e^{-5N}$ bound of Theorem~\ref{thm:equi} comes from \eqref{eq:termlower}.
+
+\subsection{An alternative angular rule and terminal rescaling}\label{loc:III.11.4}
+Here the groups may have arbitrary sizes and we rescale all velocities by the same factor. In the proof of Theorem~\ref{thm:power} we used exact cancellation at time $T$. In the estimates below we leave the constants unspecified.
+For every sufficiently large integer $n$ and $0\le b\le1/3$ we need $n$ angles whose empirical probability $\eta$ has
+\begin{equation}\label{eq:angular}
+    \int e^{ix}\dd\eta=b,\qquad \int e^{2ix}\dd\eta=0,\qquad
+    \wone(\eta,(1+2b\cos x)\unif)\le C/n .
+\end{equation}
+All constants and the threshold $n_*$ are uniform in $b$.
+
+Take the midpoint quantiles of the target density on $[-\pi,\pi]$. They occur in opposite pairs with an additional zero if $n$ is odd. The density is bounded below uniformly, so the error in $\wone$ is at most $C/n$ by moving each interval of mass $1/n$ to its midpoint quantile. Move each angle $x$ to
+\[
+                x+t_1\sin x+2t_2\sin(2x).
+\]
+The two sine moments remain zero. The Jacobian of the first and second cosine moments at $t=0$ is the negative Gram matrix of $\sin x,2\sin(2x)$ under the empirical probability. Under the target probability the Gram matrix dominates $1/3$ times that for $\unif$, so for large $n$ the inverse is uniformly bounded. All second derivatives are bounded independently of $n,b$ and the initial moment errors are $O(1/n)$. Thus parameters of size $O(1/n)$ give the two exact moments. Indeed subtract the target vector, multiply by the inverse initial Jacobian and subtract this correction from $t$. The resulting map is a contraction of a sufficiently large fixed multiple of the $1/n$ ball into itself. The transport cost remains $O(1/n)$, proving \eqref{eq:angular}.
+
+\subsection{Discretizing the free velocities}\label{loc:III.11.5}
+Set $T=N^{1/3}/8$. Put $h=N^{-5/12}$, $R=N^{1/6}$ and $y_j=jh$ for integers $|j|\le J=\lfloor R/h\rfloor$. Normalize the weights $p_j=h M(y_j)/\sum_{|k|\le J}h M(y_k)$. Put $B=2J+1=O(N^{7/12})$. Choose multiplicities
+\[
+           n_j=n_*+\lfloor(N-n_* B)p_j\rfloor ,
+\]
+adding the remaining fewer than $B$ particles to $n_0$ at the central velocity. The resulting counts are symmetric and sum to $N$. With $a_j=n_j/N$ we have $a_j\ge(1-n_* B/N)p_j$ and $\sum_j|a_j-p_j|=O(B/N)$. In group $j$ choose the angles of \eqref{eq:angular} with $b_j=\epsilon p_j/(2a_j)\le1/3$ for large $N$. Assign all members of this group the velocity $c y_j$, with $c$ close to one to be determined. Denote the $N$ labels by $(z_i,w_i)$.
+
+\subsection{An exponentially small free force and exact terminal energy}\label{loc:III.11.6}
+The free positions $z_i+s w_i$ have first mode $(\epsilon/2)Q(cs)$, where
+\[
+              Q(\xi)=\sum_{|j|\le J} p_j e^{i\xi y_j},
+\]
+and their second mode vanishes identically. For $|\xi|\le 2T$,
+\begin{equation}\label{eq:altq}
+       Q(\xi)=e^{-\xi^2/2}+O(e^{-3T}).
+\end{equation}
+Indeed Gaussian Poisson summation gives
+\[
+      h\sum_{j\in\Z} M(jh)e^{ijh\xi}
+           =\sum_{k\in\Z}\exp(-(\xi-2\pi k/h)^2/2).
+\]
+Since $T h\to0$, the nonzero terms on the right sum to $O(e^{-c_1/h^2})$. The discarded Gaussian tail on the left costs $O(e^{-(R-h)^2/2})=O(e^{-3T})$ by integral comparison. Evaluating at $\xi=0$ handles normalization. The same argument for $y^2M(y)$, allowing polynomial factors, gives
+\[
+      V_N:=\sum_j a_j y_j^2
+       =1+O(R^2 B/N)+O(e^{-2T})=1+O(N^{-1/12}).
+\]
+The mean free velocity is zero by symmetry. At time $T$ choose $c$ so that
+\begin{equation}\label{eq:scale}
+              c^2 V_N-\kappa(\epsilon/2)^2 |Q(cT)|^2=1.
+\end{equation}
+The left side is continuous, at most one at $c=V_N^{-1/2}$ and strictly above one at $c=V_N^{-1/2}+e^{-T}$ by \eqref{eq:altq}. Thus $c=1+O(N^{-1/12})$ and the free terminal state lies exactly on $\Sigma_N$.
+
+\lead{Free distribution at intermediate times}
+Write $\xi_s$ for the empirical free law. Uniformly for $0\le s\le T$ we claim
+\begin{equation}\label{eq:altfree}
+             \wone(\xi_s,\eq)\le C\big((1+s)^{-1}+N^{-1/12}\big).
+\end{equation}
+First replace each angular quadrature by its target, at total cost $O(B/N)$, unchanged by translation through $c s y_j$. Before translation the new joint weights on group $j$ are $(a_j+\epsilon p_j\cos z)\dd\unif(z)$. Replace $a_j$ by $p_j$. The unmatched total mass is $O(B/N)$ and the diameter after free evolution is at most $\pi+4R$, so the cost is $O(R B/N)$.
+
+It remains to compare the $p_j$ to a Gaussian. Rounding a standard Gaussian to the nearest grid point and truncating gives cost $O(h)$ in velocity. The sum of the absolute errors between the full rounded bin masses and $hM(jh)$ is $O(h^2)$ by Taylor expansion on symmetric cells and the integrable Gaussian derivative bounds. Truncation adds an exponentially small error.
+
+Moving the remaining velocity mass across $[-R,R]$ costs $O(R h^2)=O(h)$. Thus coupling identical initial angles and these velocities costs $O((1+s)h)=O(N^{-1/12})$ after the rescaled free evolution. The continuous free law at speed $c w$ has velocity standard deviation $c$. The same velocity translation as in the sign cancellation argument, now at scale $c$, gives distance $O((1+s)^{-1})$ to its homogeneous Gaussian law, uniformly for $c$ close to one. Coupling $cw$ to $w$ then costs $O(|c-1|)$. This proves \eqref{eq:altfree}. The order of these comparisons matters. Comparing two nearby speeds before removing the angular modulation could cost an extra factor of $s$.
+
+\lead{Dynamics for these data}
+Use the free data chosen by \eqref{eq:scale} in the backward equation \eqref{eq:terminal}. This map has contraction factor at most $10\kappa$ in the norm $\sup_{i,s} e^s|d_i(s)|$ as in \eqref{eq:fixed}. At zero correction the force has norm bounded by
+\[
+  \frac{\kappa\epsilon}{2}
+    \sup_{0\le s\le T} e^s |Q(cs)|
+    \le\frac{\kappa\epsilon}{2}
+                 \big(e^{1/(2c^2)}+O(e^{-2T})\big).
+\]
+Here the second harmonic is exactly zero and \eqref{eq:altq} controls the first. Thus for large $N$ the fixed point has norm at most $\kappa\epsilon$, since $\tfrac12 e^{1/2}<0.9$ and $c\to1$. Differentiation of \eqref{eq:terminal} gives the same bound on the velocity correction. Uniqueness identifies the trajectory with the actual solution through the terminal data. Conservation keeps it on $\Sigma_N$ throughout.
+
+This state at zero, denoted by $X^*$, satisfies $\Re Z_1\ge(1/2-\kappa)\epsilon$. The corrected first and second modes are bounded by $C e^{-s}$ on the entire interval, and the change to \eqref{eq:altfree} is at most $2\kappa\epsilon e^{-s}$.
+
+For this alternative proof take empirical $\wone$ balls of radius $e^{-2T}$ about common rotations of $X^*$ by less than $2\pi/N$, pulled back to $\Sigma_N$. Permuting labels has no effect on the empirical law. Rotations preserve the mode moduli and the target. Equation~\eqref{eq:dob} for two empirical solutions gives an additional error at most $e^{-T}$ on $[0,T]$. These sets therefore give the same asymptotic orders for the two observables.
+For the lower probability bound draw independent uniform positions and normal velocities before projection, requiring every coordinate to lie within $r_N=e^{-3T}$ of its labeled value in $X^*$. This event has probability at least
+\[
+      (c_2 r_N^2)^N\exp\left(-C_2\sum_i |v_i^*|^2\right)
+                 \ge e^{-C_3 N T}
+\]
+by the Gaussian density and the exact energy bound. The projection of Section~\ref{loc:III.2} changes the sampled velocities by $O(r_N)$ in mean absolute value. Indeed the sampled mean, second moment and $D$ differ from the prescribed ones by $O(r_N)$ by Cauchy--Schwarz and the Lipschitz bounds on the modes.
+
+Consequently the projected state is within $O(r_N)<e^{-2T}$ of the initial empirical law in $\wone$. Transfer by \eqref{eq:transfer} proves the required lower bound. After conditioning on $\gamma$, $C_\gamma$ translates the entire configuration by at most $\pi/N$, which is allowed in the definition of the alternative set. Thus this same event gives the lower bound for every $\sigma_N^\gamma$. For the upper bound set $r=e^{-2T}$. Every position must lie within $Nr$ of a position of some common rotation of $X^*$, or its own mass $1/N$ would already cost more than $r$. Cover all rotations by an $Nr$-net. For each net point all positions must lie in a union of $N$ arcs of radius $2Nr$. Under $\tau_N$ the probability of this necessary condition is at most $(C/(Nr))(CN^2r)^N\le e^{-c NT}$ by independence. This condition permits every rotation and thus includes the preimage under $C_\gamma$. Since $B_N/\mathbb E_{\tau_N} B_N\le e^{N/50}$, this gives an upper bound $e^{-c'NT}$ for some $c'>0$ under the shell and conditional laws.
+
+\lead{Other powers in the alternative construction}
+For $0<\alpha<2/5$, take $\delta=1/2-5\alpha/4$, $T=N^\alpha/8$, $R=N^{\alpha/2}$ and $h=N^{-\alpha-\delta}$. Then $B=O(R/h)$ gives $R^2B/N=O(N^{-\delta})$, $Th=O(N^{-\delta})$ and $Rh=o(1)$. The tail exponent is $(R-h)^2/2=4T+o(1)$ and the nonzero terms of the Poisson sum remain negligible. This gives the analogous asymptotic orders with error $N^{-\delta}$. Section~\ref{sec:patch} proves the explicit version through the direct packet construction and extends the exponent range by dyadic increments.
+
+\Needspace{6\baselineskip}
+\section{Time scales and the choice of initial conditions}\label{loc:III.12}
+For fixed $\epsilon,\kappa,\rho$, the table gives the end time $T$ in crossing units. The physical endpoint is $LT$, and $q_N=1024\log N$ in the last row. The probabilities refer to the shell or any conserved angle and to the chosen preparation at that scale.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Preparation & Upper time $T$ & Lower probability bound\\
+\midrule
+Fixed $f_0$ & $c_0\log N$, $0<c_0<1/8$ & $e^{-5N}$\\
+Cube root & $N^{1/3}/8$ & $\exp(-C_\epsilon N^{4/3}/8)$\\
+Fixed $0<\alpha<1$ & $N^\alpha/8$ & $\exp(-C_\epsilon N^{1+\alpha}/8)$\\
+Nearly linear & $N/(256q_N^5)$ & $\exp(-C_\epsilon N^2/(256q_N^5))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $0<\alpha\le2/9$ the inverse-time rate is sharp up to constants throughout the window by \eqref{eq:twosided}. Beyond this range the lower bounds from the drifting test and the finite particle count constrain the possible rates. They do not determine the best rate on every scale.
+
+\lead{What the estimates imply}
+The preparations have a nonzero macroscopic first mode and exponentially small probability. The proof gives no relaxation law for arbitrary macroscopic preparations. The shell constraint and the variance of the Gaussian are matched, and the asymptotic velocity law is prescribed in the construction. Deriving Maxwellian velocities from an arbitrary nonequilibrium velocity profile would require a further mechanism. In particular these results show phase mixing over a growing interval of times. They do not prove thermalization by collisions or a bound on the full recurrence time.
+
+The sum of the angles is constant because the total momentum is zero. Conditioning on it changes neither the equilibrium limit nor the conclusions for prepared data. The argument does not decide ergodicity after this conditioning. A fixed-range potential at fixed density, and control on longer times for broad classes of initial data, remain distinct questions in Problem 2B.

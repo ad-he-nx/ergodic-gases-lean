@@ -1,0 +1,885 @@
+\paperpart{IIb}{Return maps and slow correlations}
+Suppose that a trajectory makes many turns near the boundary of a cap. We can vary its starting point so that it leaves on a path determined by the symmetries of the square. For many choices of the number of turns there are two such starting points. We use both to estimate the length of the energy intervals and to study the motion near the resulting periodic orbits.
+
+\section{Shooting at positive energy}\label{loc:IIb.1}
+We use the same interactions as in \inpart{II}. Thus
+$-3/5\le t\le27/64$, the depth bound $M$ is arbitrary and the scale
+is sufficiently small. We write $\e_0$ for the scale denoted by $\e$
+in \inpart{II}. We have one smooth log factor $F$ and a sequence
+$F_n$ of analytic approximants. Write $F$ also for a fixed member when there
+is no risk of confusion. Set
+\[
+ A=\exp(2F),\qquad \G=\tfrac12\log(A+E),\qquad E>-\min A.
+\]
+Only the energy varies. On the interval $E$ is the energy and on the
+square it is the excess over the kinetic energy of the center. A periodic
+orbit on the reduced torus can acquire a center translation in the square.
+Throughout, $\asymp$ denotes upper and lower bounds by fixed positive
+multiples in the stated limit.
+
+\lead{The shooting interval}
+Use the diagonal family
+\[
+ (x,y,\theta)=(\pi/2+q,\pi/2+q,-\pi/4)
+\]
+in the lifted geodesic flow of $\G$. Take the entrance time $r_0$ and the
+interval $[q_-,q_+]$ from \plink{bracket}{Proposition~S8 of Part~II}.
+Choose $E_0>0$ so that the proposition holds on $(0,E_0]$ for the smooth
+model and all sufficiently late analytic approximants. This is the
+low-energy bracket used in \plink{r:centers}{Theorem~3}.
+At the first radial turn after entrance write $\phi(E,q)$ for the
+\emph{lifted heading} and $\Pe(E)=\max_q|\phi(E,q)|$. The endpoint
+headings stay bounded. Near the growing maximum the heading is negative.
+For $j\in\N$ put $L_j=\pi/2+j\pi$. A shot with $\phi=-L_j$ meets the
+horizontal axis normally. Reflection there and exchange at the diagonal,
+both with time reversal, complete the shot in eight equal time segments.
+The identities take place on the cover, recording the change of heading
+before reduction modulo $2\pi$.
+
+\lead{Scale}
+Write $o=(\pi,0)$, $\rho=\e_0/2$, $S=|x-o|^2/\rho^2$ for the position
+vector $x$, and $\ab$ for the value of $A$ at $S=1$. The variables
+\[
+ w=\sqrt{E/\ab},\qquad z=\frac{S_{\min}-1}{w},\qquad E>0,
+\]
+separate the location of a turn from the size of its winding. The
+positive windows below use this specific definition of $j$.
+
+We now let $E\downarrow0$. The limiting angle determines the leading
+term of the energy at which a given number of turns is possible.
+To estimate the gap between successive energies we also need the
+derivative of the angle with respect to energy, which we study in
+Section~\ref{loc:IIb.3}.
+
+\Needspace{10\baselineskip}
+\section{The limiting turn and its two branches}\label{loc:IIb.2}
+\statement{r:profile}{}{Theorem 1 - Angular profile (proved)}
+\begin{theorem}[Angular profile]\label{r:profile}
+For shots in the indicated family with scaled turns tending to a finite
+$z$, the normalized angle $\sqrt w\,|\phi|$ tends to
+\[
+ f(z)=\int_0^\infty\frac{\dd t}{2\sqrt{P_z(t)}},
+ \qquad P_z(t)=t+\frac{(z+t)^3-z^3}{12}.
+\]
+The function $f$ has one maximum $\Lstar=f(z_*)$, where $z_*<-1/4$ and
+$f''(z_*)=-5\Lstar/[4(z_*^2+16)]$. As $E\downarrow0$,
+$\sqrt w\,\Pe(E)\to\Lstar$ and maximizing turns concentrate at $z_*$.
+These conclusions apply to the smooth model, sufficiently late fixed
+analytic models, and the joint limit $n\to\infty$, $E\downarrow0$.
+\end{theorem}
+\begin{proof}
+Put $N=e^{\G}(x-o)\cdot(\cos\theta,\sin\theta)$ and let
+$H=1+(x-o)\cdot\nabla\G$. In geodesic time $\dot N=H$ and
+$\dot S=2N/[\rho^2(A+E)]$. Along the incoming leg, $N<0$ up to the
+turn. With $u=S_{\min}$, invert $S$ on this leg. The function
+$Y=N^2/(\rho^2\ab)$ vanishes at $u$ and satisfies
+\[
+ \frac{\dd Y}{\dd S}
+ =w^2+\frac{A}{\ab}\bigl(1+(x-o)\cdot\nabla F\bigr).
+\]
+The second term is $(1/4+o(1))(S-1)^2$ by the matched boundary
+derivatives and the uniform remainder estimate for this sequence. In
+particular, given $\delta>0$ the two comparison primitives in a small
+collar are
+\[
+ w^2(S-u)+(1/4\pm\delta)\frac{(S-1)^3-(u-1)^3}{3}.
+\]
+They bound $Y$ by monotonicity of the differences. With $S=u+wt$,
+division by $w^3$ gives the two bounds tending to $P_z(t)$.
+This use of the radial momentum retains the angular dependence in $A$.
+
+The density for incoming elapsed time in units of $\rho\sqrt{\ab}$
+per unit decrease of $S$ is $(A+E)/(2\ab\sqrt Y)$.
+After multiplication by $w\sqrt w$ the density tends to
+$1/(2\sqrt{P_z(t)})$. The inequality
+$((z+t)^3-z^3)/3=t((z+t/2)^2+t^2/12)$ gives an integrable
+majorant of order $t^{-1/2}$ at zero and $t^{-3/2}$ at infinity using
+the lower primitive. The part away from the collar is controlled by the
+entrance bounds. This proves the time limit. To transfer it to heading,
+split off a fixed thin collar around $S=1$. Outside it the normalized
+duration and rotation go to zero. On the slow leg the velocity becomes
+tangent as the collar shrinks, and the angular speed in these time units
+approaches one in magnitude, by the boundary jet. The initial heading
+contributes $O(\sqrt w)$. The same comparison,
+using a fixed positive lower coefficient in place of $1/4-\delta$,
+gives vanishing normalized angle for escaping scaled minima. Indeed the
+majorant is independent of $z$ and the integrand tends to zero pointwise
+as $|z|\to\infty$. The turn interpolation between the two entrance labels
+realizes each fixed scaled minimum needed here for small enough $E$.
+
+To find the maximum, differentiate under the integral twice. The
+majorants follow from the same cubic bounds on compact $z$-sets. The
+identity used to integrate the derivatives is
+\begin{align*}
+ \bigl[24(z^2+4)(z^2+16)\partial_{zz}
+       +96z(z^2+10)\partial_z+30(z^2+4)\bigr]\frac1{2\sqrt{P_z(t)}}
+  &=\partial_t\frac{-Q_z(t)}{2P_z(t)^{3/2}},\\[-.3em]
+ Q_z(t)&=3(3z^4+8z^2+176)t^2\\
+ &\quad +12z^3t^3+5(z^2+4)t^4 .
+\end{align*}
+Both boundary values of the primitive vanish. Consequently
+\[
+  \bigl[24(z^2+4)(z^2+16) f'(z)\bigr]'=-30(z^2+4)f(z)<0.
+\]
+Since $f>0$ and $f$ tends to zero at both ends, it attains its maximum.
+The strict decrease gives uniqueness, strict monotonicity on the two
+sides and the displayed second derivative. At $z=-1/4$ the positive
+contribution to $f'$ on $(0,1/2)$ is at most $\sqrt{1/2}/16$.
+The contribution on $(1,4)$ is at most $-6/128$, by bounding the
+derivative integrand there by $(1/2-t)/128$. It is nonpositive on the
+rest. Hence $f'(-1/4)<0$. Finally a shot approaching $z_*$ provides the
+lower bound on the maximum. All maximizing sequences have bounded
+scaled minima by the escape estimate. Every subsequential limit must
+maximize $f$, proving both assertions about the maximum.
+\end{proof}
+
+\statement{r:count}{}{Theorem 2 - Counting primitive periodic orbits (proved)}
+\begin{theorem}[Counting selected primitive cycles]\label{r:count}
+The number $N(E)$ of distinct $j$ for which $L_j$ belongs to the image
+of $|\phi|$ on the shooting interval satisfies
+$\sqrt w\,N(E)\to\Lstar/\pi$. A subset of these indices of relative
+size tending to one admits two separated primitive cycles per index.
+One can choose a single integer $m(E)$ for the smooth and all sufficiently
+late analytic examples with at least $m(E)$ pairwise disjoint primitive
+reduced cycles on every integral square cover, where
+\[
+              m(E)(E/\ab)^{1/4}\ \longrightarrow\ 2\Lstar/\pi.
+\]
+\end{theorem}
+\begin{proof}
+If $B$ bounds the endpoint angles, continuity places all the realized
+levels between the minimum and the maximum, with no gaps. The minimum
+is in $[0,B]$, so $|N(E)-\Pe(E)/\pi|\le 1+B/\pi$. For
+$0<L<\Lstar$, $f(z)=L$ has exactly two roots. Bracket each root by
+two nearby scaled minima with opposite strict inequalities against
+$L$. On an arc of labels crossing each bracket, take the last hit of
+the first endpoint before the first hit of the second. Its image in
+the minimum coordinate stays in the bracket. Continuity and the
+profile limit give a shot in each bracket for every sufficiently
+nearby normalized lattice level $\sqrt w L_j$. This argument allows the
+minimum coordinate to turn back as a function of $q$.
+
+On compact subintervals of $(0,\Lstar)$ finitely many such neighborhoods
+suffice. The approach has a fixed clearance from the thin turning
+region. Thus the minimum in each reflected passage is detected along
+the full periodic trajectory. The two shots give different minima.
+To exclude an earlier return, we use the fact that the reflected
+orbit visits the marked turn position just once and that the radial
+coordinate is strictly monotone on each incoming and outgoing leg. The period is eight times the
+time to the first turn. A shorter period on a cover would give a
+position period on the lift, since the total position displacement
+after eight segments vanishes. It would repeat the marked visit.
+Different indices give different lifted
+heading increments over this primitive period. Coincident orbits would
+have the same increment and the same minimum, which excludes all
+overlaps, also after projection to the integral covers.
+
+Let the compact subintervals increase to $(0,\Lstar)$. The lattice
+count then gives the full leading coefficient for the paired indices.
+For uniformity take the minimum of the available doubled counts over
+the smooth example and a fixed late analytic tail. Joint convergence
+controls all sufficiently large $n$ simultaneously for each tolerance.
+There are only finitely many remaining indices in this tail, and
+fixed-model convergence controls those. This proves the asserted common
+lower bound.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\section{Center locations and their separation}\label{loc:IIb.3}
+We give the quantitative argument because the asymptotic formula for
+individual centers alone gives no control over adjacent gaps.
+
+\statement{r:centers}{}{Theorem 3 - Location and spacing of the centers (proved)}
+\begin{theorem}[Selected centers]\label{r:centers}
+There is a common $J$ such that for every $j\ge J$ the equation
+$\Pe(D_j)=L_j$ has a unique solution in the chosen low-energy bracket.
+At each such energy a maximizing shot gives a nonidentity shear. For
+the smooth model and every sufficiently late analytic model,
+\[
+ C=\ab(\Lstar/\pi)^4,\qquad j^4D_j\longrightarrow C,\qquad
+                  D_j-D_{j+1}\asymp j^{-5}.
+\]
+The gap bounds are uniform. With superscripts $0$ for the smooth model
+and $n$ for the analytic models, one also has
+\[
+ \sup_{j\ge J}j^4|D_j^n-D_j^0|\longrightarrow0,\qquad
+                j^4D_j^n\longrightarrow C\quad(n,j\to\infty).
+\]
+\end{theorem}
+\begin{proof}
+\emph{The two variations.}
+Let the transverse Jacobi matrix of the segment ending at the turn
+at time $T$ be
+\[
+ U(T)=\begin{pmatrix}a&b\\ c&d\end{pmatrix},\qquad
+ U(0)=I,\qquad ad-bc=1 .
+\]
+Thus $a,b$ are the displacements and $c,d$ their covariant derivatives.
+Write $J_0>0$ for the incoming transverse length per unit change of
+$q$. In this frame the launch variation is $(J_0,0)$ by diagonal
+symmetry. The energy variation starts at zero. Appending $\dot E=0$
+to the equations and differentiating the flow produces an inhomogeneous
+Jacobi system. Its Wronskian with the first column has derivative
+$-a(t)e^{-2\G(x(t))}\dot\theta(t)$, by differentiation of
+$\G=\frac12\log(A+E)$ in the angular equation.
+
+The endpoint must vary too. Let $J,R$ denote the transverse coordinate
+and its derivative for either variation. At an incoming turn define
+$\sigma=e^{-\G}\nabla\G\cdot(\cos\theta,\sin\theta)$.
+Differentiating $(x-o)\cdot(\cos\theta,\sin\theta)=0$ gives
+\[
+        R=H\,\delta\phi+\sigma J .
+\]
+Adding a flow vector times the derivative of the hitting time leaves
+$J,R$ unchanged. In a stationary shot $\partial_q\phi=0$, so $c=\sigma a$.
+Taking the Wronskian eliminates the same obliquity term from the energy
+variation. This gives
+\begin{equation}\label{r:drive}
+ a(T)H(T)\,\partial_E\phi(E,q)
+      =-\int_0^T a(t)e^{-2\G(x(t))}\dot\theta(t)\dd t .
+\end{equation}
+
+\emph{Bounds on the incoming segment.}
+At the selected maximum, and in the shrinking region of near-maximal
+shots used below, the comparison estimates are
+\begin{equation}\label{r:jac}
+ a(T)\asymp w^{-2},\qquad b(T)\asymp w^{-2},\qquad
+ H(T)\asymp w^2,\qquad J_0\asymp1 .
+\end{equation}
+The estimate for $H(T)$ follows from $S_{\min}-1=O(w)$ and the positive
+term $w^2$. The approach to the collar has bounded length and stays
+in the exterior with controlled Jacobi data. For the sign comparison
+put $u=S-1$. The barrier used for the second
+column, with the small coefficient $\eta_0$ of the collar estimate, is
+\[
+ Q=\frac{u^2}{(2+u)^2}-\eta_0 u|u|+\frac{w^2}{10}-1000w^2u .
+\]
+In the comparison region $0<Q<H$ and $\dot Q+KN\ge0$, with $K$
+the Gaussian curvature. For a Jacobi column $(J,D)$,
+\[
+        (QJ-ND)'=(\dot Q+KN)J+(Q-H)D .
+\]
+The comparison quantity starts positive. Up to its first zero $J$
+cannot take a negative minimum since at such a minimum $D\le0$ and
+$QJ-ND<0$. At a first zero with $J>0$ one has $N<0$ and
+$D=QJ/N<0$. If $J=0$ there instead, the left derivative is
+nonpositive and uniqueness excludes $D=0$. Thus $D<0$ in either
+case, including a possible endpoint zero. The displayed derivative is
+strictly positive, contradicting first contact from above.
+
+For the sizes, the smooth radial computation transports the entry
+flux $HJ-ND$ to the turn where it is $H(T)J(T)$. The two entry
+fluxes have uniform positive lower and finite upper bounds by the
+exterior shooting estimates. For the analytic sequence one uses
+comparison fluxes instead. On the outer part of the collar replace
+$H$ by
+\[
+  \frac{(S-1)^2}{(S+1)^2}+a_0(S-1)^3+b_0w^2
+\]
+with upper and lower choices of $a_0,b_0$. Multiplying the resulting
+flux by $\exp(c_0 S)$, with the corresponding sign of $c_0$, controls
+the derivative errors by monotonicity. On the inner part
+$|S-1|=O(w)$ the drift error relative to the choice $(0,1)$ is at
+most $\eta w^2$ for arbitrarily small fixed $\eta$ on a sufficiently
+late tail. The integrated comparison absorbs this error, using the
+bound on the scaled duration. Applying this estimate to each
+column bounds both $w^2a(T)$ and $w^2b(T)$
+above and away from zero. In \eqref{r:drive} the first column is
+comparable with its final value on a terminal subinterval of length
+comparable to $w^{-1/2}$. The clockwise source
+$-e^{-2\G}\dot\theta$ is positive and bounded below there. On the
+remaining incoming leg the relative upper estimate bounds the total
+by a constant times $a(T)/\sqrt w$, while the bounded approach
+contributes a smaller error. The lower and upper comparisons give
+\[
+        \kappa w^{-5/2}\le\partial_E\phi(E,q)
+                              \le\Lambda w^{-5/2}
+\]
+at a maximizing shot, for constants $\kappa,\Lambda>0$.
+
+\emph{Comparing maxima.}
+For $g(E)=(\ab/E)^{1/4}$, $4\ab g'=-w^{-5/2}$.
+The branch $-\phi(\cdot,q)$ for a maximizing $q$ at $E$ touches
+$\Pe$ from below at $E$. Subtract $4\ab k g$ from both functions.
+For $k=\kappa/2$ the touching branch has strictly negative derivative
+at contact. Each point has strictly larger values of the difference
+to its immediate left. For $k=2\Lambda$ the corresponding larger
+values lie to the right. Applying the maximum principle on closed
+subintervals to these two continuous differences proves that for
+$0<x<y$ sufficiently small,
+\begin{equation}\label{r:height}
+ 4\ab(\kappa/2)(g(x)-g(y))
+ <\Pe(x)-\Pe(y)<4\ab(2\Lambda)(g(x)-g(y)).
+\end{equation}
+This step uses no differentiable selection of the maximizing label.
+
+The maximum tends to infinity as $E\downarrow0$. On the rest of the
+bracket, away from zero, continuity on a compact interval gives a
+bound. Hence each sufficiently high level is attained once, in the
+interval of strict decrease. The profile limit at $D_j$ gives the
+coefficient $C$. Substitution of $x=D_{j+1}$, $y=D_j$ in
+\eqref{r:height} puts the difference of the two $g$-values between fixed
+positive constants, since $L_{j+1}-L_j=\pi$. Both values are comparable
+to $j$. Applying the mean value theorem to $\ab g^{-4}$ proves the gap
+estimate. The same proof works in the joint limit. For any tolerance
+the joint estimate controls the high indices, and continuity of each
+fixed crossing under approximation handles the remaining finite set.
+This proves weighted uniform convergence.
+
+Finally the vertical turn is on the symmetry axis, where $\sigma=0$.
+Stationarity gives $c=0$. The reflected two-segment matrix, up to the
+choice of signs of the transverse frame, has diagonal entries $ad+bc$
+and off-diagonal entries $2bd$ and $2ac$. It is a nonidentity shear
+since $b>0$ and $ad=1$. The fourth power retains nonzero shear.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{Energy intervals with two periodic orbits}\label{loc:IIb.4}
+\statement{r:strip}{}{Theorem 4 - Intervals with two periodic orbits (proved)}
+\begin{theorem}[Prescribed strips]\label{r:strip}
+Fix an integer $k\ge0$ and $0<\varepsilon\le1$. There are
+$0<u<v$, $\gamma>0$ and $K_0$ such that for the smooth model and
+all sufficiently late analytic models, every $j\ge K_0$ gives
+\[
+ I_j=[D_j-vD_j^{9/2},\,D_j-uD_j^{9/2}]
+                    \ \subset\ (D_{j+1},D_j).
+\]
+At each $E\in I_j$ there are reduced periodic returns, in both mechanical
+clocks, with determinant one and traces respectively in
+\[
+           (2-\varepsilon,2-\gamma),\qquad(2+\gamma,2+\varepsilon).
+\]
+No characteristic root has order at most $k+2$. Each model uses its
+own centers.
+\end{theorem}
+\begin{proof}
+\emph{Trace as a function of the slope.}
+With the notation of the preceding proof put $\beta=c/a$ and $x=bc$.
+The two-segment matrix has trace $2+4x$ and determinant one. Doubling
+twice gives the full trace
+\[
+ \mathcal T(x)=((2+4x)^2-2)^2-2
+       =2+64x(x+1)(2x+1)^2 .
+\]
+Near zero $\mathcal T(x)-2$ has the sign of $x$. A sufficiently small
+punctured neighborhood of 2 avoids all the finitely many traces
+$\zeta+\zeta^{-1}$ for roots of unity of the specified orders. Since
+$x=ab\beta$ and $ab\asymp w^{-4}$, it suffices to find two level
+crossings with opposite signs of $\beta$ and
+\begin{equation}\label{r:beta}
+                 \eta w^4<|\beta|<\rho_1 w^4
+\end{equation}
+for a sufficiently small $\rho_1>0$ and some $0<\eta<\rho_1$.
+This also gives the uniform positive trace gap.
+
+\emph{Curvature of the shooting curve.}
+Set $h=\beta-\sigma$. At the maximum $h=0$. At a vertical shot
+$h=\beta$. The moving endpoint equation gives
+$\partial_q\phi=(J_0a/H)h$. Differentiating the Jacobi equation along
+the launch family and using its Wronskian gives
+\[
+ \partial_q\beta=
+ -\frac{J_0}{a(T)^2}\int_0^T a(s)^3\nabla_\perp K(s)\dd s
+ -(K(T)+\beta^2)\partial_qT .
+\]
+Here $\nabla_\perp$ denotes differentiation in the positive unit
+normal of the Jacobi frame. The first term comes from variation of
+curvature, the second from moving the terminal time. In the near-maximum
+region $\Pe+\phi<1$ and $|h|\le w^4$, the first term lies between
+positive multiples of $a(T)/\sqrt w$. To see the scale, the normal
+derivative has strict negative sign on the incoming collar, and on
+the final segment $a(s)$ is comparable to $a(T)$ for a time of order
+$1/\sqrt w$. The bounded approach is absorbed using the uniform lower
+bound on $a(T)$.
+The time and obliquity corrections together are $O(w^{-2})$.
+In particular the derivative of the
+obliquity term is included even though the term vanishes at the
+vertical level. Combining with \eqref{r:jac} yields
+\[
+ h'>0,\qquad \phi'=A_1 h,\qquad
+        2l w^{-3/2} h'\le A_1\le 2H_1w^{-3/2} h'
+\]
+for fixed $l,H_1>0$, with primes now denoting label derivatives.
+
+Compare $\phi-lw^{-3/2}h^2$ and $\phi-H_1w^{-3/2}h^2$
+on either side of $h=0$. Their derivative signs give
+\[
+ l w^{-3/2} h^2\le\phi+\Pe\le H_1w^{-3/2}h^2 .
+\]
+Follow each side up to the first level crossing or the boundary
+$|h|=\rho_1 w^4$. The shooting interval endpoints have bounded
+angle, so a high level cannot end there while still below $-L_j$.
+Thus whenever
+\[
+     H_1\eta^2w^{13/2}<\Pe(E)-L_j<l\rho_1^2w^{13/2}<1 ,
+\]
+both crossings occur before the outer boundary and after
+$|h|=\eta w^4$. This proves \eqref{r:beta}.
+
+\emph{Choosing the offsets.}
+For $E<D=D_j\le2E$, \eqref{r:height} bounds $\Pe(E)-L_j$
+above and below by constants times $(D-E)w^{-5/2}$.
+For $uD^{9/2}\le D-E\le vD^{9/2}$ the resulting bounds are
+constant multiples of $u w^{13/2}$ and $v w^{13/2}$ respectively.
+Choose $v$ small enough for the upper inequality, then $u\in(0,v)$,
+then $\eta$ small enough for the lower inequality. All constants
+work on a common analytic tail by the joint estimates. The center
+gaps are of order $j^{-5}$ and the offsets of order $j^{-18}$, so
+the strict inclusion follows upon increasing $K_0$. The changes of
+clock add a flow-direction term to the derivative. The transverse
+quotient removes it and preserves the trace calculation.
+\end{proof}
+
+\lead{Choosing the intervals before or after approximation}
+We can first fix the analytic member and then any sufficiently
+large $j$ before choosing
+$k,\varepsilon$. A whole interval $(x,D_j)$ works, now with $\gamma=0$.
+Near an analytic maximizing shot the stationary level has
+finite order because the phase is analytic and nonconstant on the
+shooting interval. The local level analysis gives simple
+crossings on either side just below the center, with traces approaching
+two. The neighborhood can shrink with the choices. Alternatively we can keep the energies of a chosen
+smooth strip. The strict crossing and trace inequalities persist on
+a neighborhood of each point of that strip under analytic approximation.
+A finite subcover gives one threshold for that strip. This threshold
+can depend on $j$.
+
+\statement{r:mass}{}{Corollary 5 - Length in the energy parameter (proved)}
+\begin{corollary}[Length in the energy parameter]\label{r:mass}
+Put $U_m=\bigcup_{j\ge m}I_j$. For the strips in
+Theorem~\ref{r:strip},
+\[
+ m^{17}|U_m|\longrightarrow\frac{(v-u)C^{9/2}}{17},\qquad
+ \frac{|U_{K_0}\cap(0,x]|}{x^{17/4}}
+                   \longrightarrow\frac{(v-u)C^{1/4}}{17}
+                   \quad(x\downarrow0).
+\]
+\end{corollary}
+\begin{proof}
+The ordered strips are disjoint and measurable. Their lengths
+$(v-u)D_j^{9/2}$ are asymptotic to $(v-u)C^{9/2}j^{-18}$.
+Compare the successive differences of $|U_m|$ and $m^{-17}$.
+Their ratio tends to $(v-u)C^{9/2}/17$ since
+$m^{-17}-(m+1)^{-17}\sim 17m^{-18}$. Both sequences tend to
+zero. Telescoping the upper and lower comparisons proves the first limit. For $D_{m+1}\le x\le D_m$ the cutoff
+measure is between the two successive tail masses. Since
+$x\sim Cm^{-4}$, division gives the second limit. Neither computation
+measures a set of initial conditions on a fixed shell.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{The local return and confinement for finite times}\label{loc:IIb.5}
+
+From now on use a sufficiently late \emph{analytic} example unless
+otherwise specified. A derivative with trace in $(-2,2)$ describes
+the linearized dynamics. To obtain an estimate on actual trajectories
+we first construct a return defined on a neighborhood.
+
+\statement{r:section}{}{Proposition 6 - A section for the two flows (proved)}
+\begin{proposition}[A section in both clocks]\label{r:section}
+The analytic returns of Theorem~\ref{r:strip} and the analytic negative
+returns in \inpart{II} admit a transverse analytic return germ $R$ fixing
+zero, with positive analytic return time and a positive invariant
+area density $\omega$ normalized by $\omega(0)=1$. Its derivative
+represents the two transverse mechanical derivatives in one frame.
+There are local analytic area coordinates tangent to the identity.
+\end{proposition}
+\begin{proof}
+At a point $p$ of the periodic orbit let $\mathcal F_p$ be the linear
+map taking a variation to its coordinates in the frame of
+\plink{sec:marked}{Section~3.3 of Part~A}, with $\ph=\G$. The first
+coordinate is along the flow. On the cover take the affine section
+$\sigma_p(z)=p+\mathcal F_p^{-1}(0,z_1,z_2)$.
+Near the end of one lifted period solve
+\[
+           \Phi_{\tau(z)}\sigma_p(z)=\sigma_p(Rz)+d
+\]
+for time and the two outgoing section coordinates. Here $d$ records
+the angular turn, or the spatial lattice displacement for a circulating
+orbit. The derivative in the three unknowns is invertible by
+transversality. Analytic flow dependence and the implicit function
+theorem give the germ with $\tau(0)>0$. Differentiation adds a flow
+vector times $\dd\tau$. Taking transverse coordinates removes this
+term, as well as the corresponding terms for both mechanical clocks.
+
+Contract the invariant volume with the vector field and evaluate on
+the ordered section basis. The resulting density is $\omega$.
+Invariance of the volume and cancellation of flow-direction terms
+give
+$\omega(Rz)\det DR(z)=\omega(z)$.
+At the origin the frame gives density one. Shrink the domain to make
+the density positive and the return injective with analytic inverse.
+The change $(x,y)\mapsto(x,\int_0^y\omega(x,s)\dd s)$ has Jacobian
+$\omega$ and derivative $I$ at zero. We can evaluate the integral as
+a difference of primitives of the flux in the angular coordinate.
+Conjugation therefore gives a local return preserving ordinary area.
+\end{proof}
+
+\statement{r:effective}{}{Theorem 7 - Approximate first integral (proved)}
+\begin{theorem}[An approximate first integral]\label{r:effective}
+Assume the return of Proposition~\ref{r:section} has trace in $(-2,2)$
+and no characteristic root of order through $k+2$. There are a real-linear
+isomorphism $W:\R^2\to\C$ and a function $H$ analytic at zero with
+\[
+ H(z)=|Wz|^2+o(\|z\|^2),\qquad H(Rz)-H(z)=o(\|z\|^{k+2}).
+\]
+There exists $L>0$ such that for every sufficiently small $r>0$,
+\begin{equation}\label{r:conf}
+       \|z\|\le r,\quad nr^k\le1
+            \quad\Longrightarrow\quad \|R^nz\|\le Lr .
+\end{equation}
+This holds for the elliptic return throughout each analytic strip of
+Theorem~\ref{r:strip}. At every accessible negative shift one can take
+$k=4$.
+\end{theorem}
+\begin{proof}
+The determinant is one. In the coordinate $\xi=Wz$ the linear map is
+multiplication by $\lambda$ with $|\lambda|=1$. Begin with
+$H_2=|\xi|^2$. Its one-step difference vanishes through degree two.
+Suppose degrees below $d\le k+2$ have been removed. Expand the degree
+$d$ part as a sum of $\xi^p\bar\xi^q$, $p+q=d$. Adding a homogeneous
+term of degree $d$ to $H$ changes that coefficient of the difference
+by its own coefficient times $\lambda^{p-q}-1$. This factor is nonzero
+for $p\ne q$. Solve by division, taking the real part of the resulting
+correction. The only possible remainder is a real multiple of
+$|\xi|^d$ in even degree.
+
+A nonzero radial remainder would make the difference strictly of one
+sign throughout a sufficiently small punctured neighborhood. Replacing
+$R$ by its local inverse if needed, take the decreasing direction.
+On a small ball, $H$ lies between two positive multiples of $\|z\|^2$.
+A small positive closed sublevel inside this ball is compact and its
+image stays in the chart. Strict decrease and compactness place the
+entire image below the chosen level. The missing open layer has
+positive weighted area, contradicting preservation. Induction now gives $H$.
+
+Choose $a,b>0$ with $a\|z\|^2\le H(z)\le b\|z\|^2$ and $L\ge1$
+with $aL^2>b+1$. For small enough $r$ the difference is bounded by
+$r^{k+2}$ on $\|z\|\le Lr$. By continuity its image stays in the
+chart where the quadratic bounds hold. Up to the first possible exit,
+$H(R^nz)\le br^2+nr^{k+2}\le(b+1)r^2$, which rules out that exit.
+On a negative analytic shell the trace is strictly between 1 and 2.
+The eigenangle is in $(0,\pi/3)$, so no order through six occurs.
+\end{proof}
+
+\lead{Returning in physical time}
+For each system we sum the successive return times along the iterates
+of $R$. Each return time is bounded above and away from zero. The
+elapsed time in the equal-mass square is half that in the interval.
+At the $n$th return the lift is
+$\sigma_p(R^nz)$ plus the accumulated angular deck vector. Folding
+recovers the reflecting state. Reconstruction in the square adds
+the center displacement $tP/2$ to each particle. The positive time
+bounds and smooth dependence over one bounded flight show that
+intermediate states on the reduced torus stay within $O(r)$ of the
+periodic orbit up to time $c/r^k$. The comparison phase along that
+orbit may vary.
+
+\statement{r:stays}{}{Corollary 8 - Volume remaining near the orbit (proved)}
+\begin{corollary}[Volume surviving for a finite time]\label{r:stays}
+For the elliptic return above and each positive mechanical speed
+coefficient, an open set of reduced initial states of flat volume at
+least $m r^2$ stays within $L' r$ of the periodic orbit for
+$0\le t\le c/r^k$. Here $m,L',c>0$ are fixed for the chosen data.
+If $k>0$, any neighborhood containing a tube of fixed positive radius
+has survivor volume at least $c' T^{-2/k}$ for all sufficiently large $T$.
+\end{corollary}
+\begin{proof}
+Thicken the section ball by flowing for a short fixed time in both
+directions. Transversality gives a local diffeomorphism with Jacobian
+bounded below. Restrict its lift to one injective projection chart.
+The product of time length and section area gives the asserted open
+set and lower bound. Short extra flights only change the constants.
+For a fixed tube take $r=(c/T)^{1/k}$ and increase $T$ until $L'r$
+fits inside it.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{Escape on the hyperbolic branch}\label{loc:IIb.6}
+Let $B_s$ denote the closed section ball about zero in the fixed
+coordinate norm. Put
+\[
+  A_n(s)=\{z:\ R^i z\in B_s\ \text{for }0\le i\le n\},\qquad
+  a_n(s)=|A_n(s)|,
+\]
+where $|\cdot|$ is coordinate area.
+
+\statement{r:escape}{}{Theorem 9 - Two-sided escape (proved)}
+\begin{theorem}[Two-sided local escape]\label{r:escape}
+For a return in Proposition~\ref{r:section} with $t=\tr DR(0)>2$ put
+$\lambda=(t+\sqrt{t^2-4})/2$. For any $1<M<\lambda<L$ there are
+$c,r>0$ such that for every $0<s\le r$ and every $n\ge0$,
+\[
+       cL^{-n}\le\frac{a_n(s)}{|B_s|}\le16M\,M^{-n}.
+\]
+Almost every state in a sufficiently small ball eventually exits it.
+\end{theorem}
+\begin{proof}
+Cayley--Hamilton and differentiability give the two-step relation
+$R^2z-tRz+z=o(\|z\|)$.
+Since $t>M+1/M$, on a small ball the relation implies
+$(M+1/M)\|Rz\|\le\|R^2z\|+\|z\|$.
+The error can be absorbed in $\|Rz\|$ since $DR(0)$ is invertible.
+For $z\in A_{2m}(s)$ compare the norms of its iterates with
+$s(M^{-i}+M^{i-2m})$. This comparison sequence satisfies the equality
+and bounds both endpoints. A positive interior maximum of the
+difference would contradict $M+1/M>2$. Thus
+$R^m A_{2m}(s)\subset B_{2s M^{-m}}$. With $1/2\le\omega\le2$,
+preservation of weighted area gives the upper bound $16 M^{-2m}$
+for the even-time fraction.
+
+For the converse use the function
+\[
+       G(z)=\|Rz-\lambda^{-1}z\|+(L-\lambda)\|z\| .
+\]
+It is comparable to $\|z\|$ locally. Substituting
+$t=\lambda+\lambda^{-1}$ in the same recurrence gives
+$G(Rz)\le L G(z)$ after shrinking the ball. The spare term
+$(L-\lambda)(L-\lambda^{-1})\|z\|$ absorbs the error.
+The inverse satisfies the same recurrence to first order. Consequently
+a ball of radius $c_0s L^{-m}$ consists of midpoints staying in $B_s$
+for $m$ steps in both directions. Its weighted area yields a lower
+fraction $c_0^2 L^{-2m}/4$. Monotonicity in $n$ gives both inequalities
+for odd times after adjusting $c$. Finally use continuity from above.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\section{Long visits and correlations}\label{loc:IIb.7}
+In this and the next section the reduced measure $\mu$ is the finite flat
+volume of the position and heading torus. It is invariant
+for the mechanical flow $\Psi_t$ at each positive speed coefficient.
+For a centered real test $u$ and sampling interval $s>0$ put
+\[
+ C_u(t)=\int u(x)u(\Psi_t x)\dd\mu(x),\qquad
+ S_n=\sum_{i=0}^{n-1}u\circ\Psi_{is},\qquad V_n=\int S_n^2\dd\mu .
+\]
+
+\statement{r:stats}{}{Theorem 10 - Lower bounds from long visits (proved)}
+\begin{theorem}[A finite-order statistical obstruction]\label{r:stats}
+Under Theorem~\ref{r:effective} with $k>2$ there is a continuous
+centered $u$, analytic on lifting, that works for all positive speed
+coefficients. The function $C_u$ fails to be absolutely integrable on
+$[0,\infty)$. For every $s>0$ there exist $b,B,c>0$ such that, for
+all large $n$,
+\begin{align*}
+ V_n&\ge c n^{2-2/k},\\
+ \#\{1\le i<n:C_u(is)\ge b i^{-2/k}\}&\ge Bn^{1-2/k}.
+\end{align*}
+The sampled correlation partial sums are unbounded above.
+\end{theorem}
+\begin{proof}
+The projected periodic orbit is compact and null, being a smooth curve
+in dimension three. Choose a nonnegative trigonometric function $q$
+with $q<1$ on this orbit and $q>1$ on some open set. For instance,
+choose a sum of translated cosine peaks with its unique maximum at a
+point outside the orbit, add a constant for positivity and rescale
+using the strict gap. The normalized mean $m_d$ of $q^d$ exceeds two
+for large $d$. Then $u=m_d-q^d$ is centered and at least one on a
+tube of the orbit. Parametrization does not affect this choice.
+
+By Corollary~\ref{r:stays}, $S_n\ge n$ on a set of volume bounded
+below by a positive multiple of $(ns)^{-2/k}$. This proves the
+variance bound. In continuous time the same argument gives a lower
+bound of order $T^{2-2/k}$ on the second moment of
+$\int_0^T u\circ\Psi_t\dd t$. If $C_u$ were absolutely integrable,
+Fubini and stationarity would give the upper bound
+$2T\int_0^\infty|C_u(t)|\dd t$, a contradiction.
+
+For sampling, write $S_{n+1}=u+S_n\circ\Psi_s$. Stationarity gives
+$V_{n+1}-V_n=2\sum_{i=0}^n C_u(is)-C_u(0)$. Summing yields
+\[
+       V_n=n C_u(0)+2\sum_{i=1}^{n-1}(n-i) C_u(is).
+\]
+The weighted sum is a sum of partial sums. An upper bound on all
+partial sums would give $V_n=O(n)$. More quantitatively put
+$\delta=2/k<1$. The terms below the threshold $b i^{-\delta}$
+contribute at most $2b n^{2-\delta}/[(1-\delta)(2-\delta)]$
+by integral comparison. Choose $2b<c(1-\delta)(2-\delta)$.
+Each remaining term contributes at most $2n C_u(0)$ by
+Cauchy--Schwarz. The linear diagonal term is negligible, so at least
+$B n^{1-\delta}$ positive lags remain for large $n$.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\section{The fourth harmonic at high energies}\label{loc:IIb.8}
+For a gas on the repeating straight channel the test can be made
+independent of the orbit selection and the order of the estimate.
+We use the equal-mass channel first, then transfer the test to the
+arbitrary-mass square.
+
+\statement{r:order}{}{Theorem 11 - Confinement to every finite order (proved)}
+\begin{theorem}[All orders for one return]\label{r:order}
+For each sufficiently late fixed analytic example there is a $B_0>0$
+such that $E>B_0(k+3)^2$ suffices for \eqref{r:conf} at order $k$
+on the circulating channel. There also exist $B>0$ and a countable
+set $D\subset\R$ such that at every $E>B$ outside $D$ a single
+elliptic return works for all finite orders. For these $E$ the reduced torus admits one common function
+\[
+                         u=-2\cos(4\theta)
+\]
+with zero mean and autocorrelation that is not absolutely integrable.
+For every positive mechanical speed coefficient, every $s>0$ and
+every $\alpha>0$,
+\begin{equation}\label{r:power}
+ \lim_{n\to\infty} n^{\alpha-2}V_n=+\infty,\qquad
+ \limsup_{n\to\infty} n^\alpha C_u(ns)=+\infty .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The channel of Part~II has lifted state
+$(\pi/2+x,\pi/2-x,-\pi/4)$. During a circuit it advances by
+$(2\pi,-2\pi)$ in position. Its longitudinal speed is positive.
+Subtract the displacement when taking the section. The argument
+of Proposition~\ref{r:section} then produces a local analytic return
+preserving weighted area. In the reference mechanical parametrization
+the period is at most $2\pi/\sqrt E$, the determinant equals one and
+the trace $t(E)$ satisfies, for high $E$,
+\[
+                 1<t(E)<2,\qquad 0<2-t(E)\le C_0/E .
+\]
+If a nontrivial root of unity has order at most $k+2$, its trace
+lies below 2 by at least a constant times $(k+3)^{-2}$. The strict
+trace bound therefore excludes these roots above the quadratic
+threshold. Apply Theorem~\ref{r:effective} in the translated section.
+
+For a fixed member, analytic dependence of the flow with the energy
+retained as an extra coordinate gives analytic dependence of the
+crossing equation. Its time derivative is nonzero and the positive
+longitudinal coordinate has a unique crossing of the prescribed
+displacement. The local analytic solutions for the period agree.
+The transverse derivative at this period gives an analytic function
+$t(E)$ on the positive half-line. It tends to 2 from below at infinity,
+so it is nonconstant. By the real analytic identity theorem every
+level set on the high-energy half-line is discrete and hence countable.
+Take the union for the countably many root-of-unity traces. Off this
+set the same return has the hypotheses of Theorem~\ref{r:effective}
+at every order.
+
+Translation in $\theta$ by $\pi/4$ negates $u$, proving centering.
+The value on the channel is 2. Thus $u$ works in the tube argument
+at every order, including for continuous time. For a prescribed
+$\alpha>0$ choose $k>2$ so that $2/k<\alpha$. The variance lower
+bound gives $n^{\alpha-2}V_n\ge c n^{\alpha-2/k}$. There are
+arbitrarily large positive lags $i$ with $C_u(is)\ge b i^{-2/k}$.
+These prove both limits as stated.
+\end{proof}
+
+\statement{r:physical}{}{Theorem 12 - Physical correlations (proved)}
+\begin{theorem}[The obstruction on physical probability spaces]\label{r:physical}
+With $B,D$ chosen before masses or momentum, at each $E>B$ outside
+$D$ the two physical models have centered measurable tests $f$ for
+which, for all $s>0$ and all $\alpha>0$,
+\[
+ \limsup_{n\to\infty}n^\alpha
+       \int f(z)f(\Phi^{\rm phys}_{ns}z)\dd\nu(z)=+\infty .
+\]
+Here $\nu$ is the normalized physical shell law. The interval has
+two unit masses and the analytic test
+\[
+              f=-2+\frac{16p_1^2p_2^2}{(p_1^2+p_2^2)^2}.
+\]
+The square permits all $m_1,m_2>0$ and all total momenta $P$,
+at energy $|P|^2/[2(m_1+m_2)]+E$. The test there is the fourth
+harmonic evaluated at the recovered relative heading.
+\end{theorem}
+\begin{proof}
+On the reflecting shell the displayed expression equals
+$-2\cos(4\theta)$ by the double-angle formula. Its denominator is
+positive by accessibility and it is invariant under reversal of
+either momentum. Thus it descends through the folding map. For the
+square, subtract the mass fraction of the total momentum from the
+first momentum, undo the relative scaling and recover the direction
+in the conformal coordinates. We then reduce this relative coordinate
+to the basic torus. Its pullback is independent of the center phase.
+The mass-weighted quotient construction of \inpart{I} gives the actual
+two-body trajectories also on the shifted shell.
+
+In each case normalize the flat measure on the common cover.
+The physical and reduced tests have the same pullback at time zero.
+For a fixed clock ratio $a>0$ the pullbacks also agree at physical time
+$t$ and reduced time $a\cdot t$. Changing variables, we obtain the
+physical correlation by dividing the reduced correlation at $a\cdot t$
+by the total flat mass. Apply \eqref{r:power} with sampling period
+$a\cdot s$. This argument uses only preservation of measure. In particular, the resulting obstruction to power-law decay
+is compatible with correlations tending to zero.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section{When does confinement persist for all time?}\label{loc:IIb.9}
+Consider a return from Proposition~\ref{r:section} or the circulating
+section of Theorem~\ref{r:order}. Use the survivor areas $a_n(s)$ of
+Section~\ref{loc:IIb.6}. The distinction between a fixed radius and a radius allowed
+to shrink with $n$ determines the conclusion.
+
+\statement{r:area}{}{Theorem 13 - Persistent area implies nonergodicity (proved)}
+\begin{theorem}[Persistent area and the high-energy alternative]\label{r:area}
+Suppose for every sufficiently small $s>0$ one has
+\begin{equation}\label{r:persist}
+               \inf_{n\ge0}a_n(s)>0 .
+\end{equation}
+Then the two original physical flows at this shift are nonergodic,
+including the unit-mass square at every total momentum.
+At each high energy with the all-orders conclusion of
+Theorem~\ref{r:order}, either this physical nonergodicity holds or
+there is an elliptic channel section on which, for every sufficiently
+small fixed $s>0$,
+\[
+     a_n(s)\longrightarrow0,\qquad
+     n^\alpha a_n(s)\longrightarrow+\infty\quad\text{for every }\alpha>0 .
+\]
+\end{theorem}
+\begin{proof}
+Monotonicity in $s$ extends the premise to all radii. For $s$ small
+enough to use the injective chart, put $K_n=R^n A_{2n}(s)$.
+Each $K_n$ is compact. Discarding the first and last steps of a
+segment shows $K_{n+1}\subset K_n$. Weighted area is preserved,
+and the density is bounded above and below on $B_s$, so
+\eqref{r:persist} implies positive area of $K=\bigcap_n K_n$.
+The same shifted segment argument gives $RK\subset K$.
+For any point of $K$, the predecessors in the arbitrarily long
+segments belong to every shorter midpoint set. Compactness and
+local invertibility give a predecessor in $K$, so $RK=K$.
+
+Sweep $K$ under the flow up to its return times. A short transverse
+tube has positive volume, and the complete sweep is invariant because
+the return maps $K$ onto itself. For the circulating case the lattice
+displacement disappears under projection. As $s$ shrinks, continuity
+of the return time and of the flow places the sweep in arbitrarily
+small neighborhoods of the closed reduced orbit. That orbit has zero
+volume. Thus there are invariant sets of arbitrarily small positive
+volume. The finite symmetrization and mechanical transfer of Part~II
+give the conclusion on both physical shells.
+
+If \eqref{r:persist} fails, then at some radius and all smaller radii
+the decreasing sequence $a_n(s)$ tends to zero. At an all-orders
+energy, choose $k>2/\alpha$. For large $n$, \eqref{r:conf} with
+$r=n^{-1/k}$ places the entire ball $B_r$ in $A_n(s)$, since $Lr<s$.
+Its area is a positive constant times $n^{-2/k}$. This proves the
+second limit.
+\end{proof}
+
+\Needspace{19\baselineskip}
+\lead{Another sufficient condition}
+Forward Lyapunov stability of the return in the canonical chart
+also suffices. Here is one way of establishing this stability.
+Suppose on a common neighborhood
+there are constants $a,b>0$ and functions $H_j$ such that at each
+point $z$, eventually in $j$,
+\[
+ a\|z\|^2\le H_j(z)\le b\|z\|^2,\qquad
+       H_j(Rz)-H_j(z)\longrightarrow0 .
+\]
+Along any fixed finite segment in that neighborhood the differences
+telescope. Passing to the limit bounds the square of the final norm
+by $b/a$ times the initial square. Choose a smaller ball whose image
+lies in the common neighborhood. A first exit from that ball for
+sufficiently small starting data would contradict this bound.
+Convergence of the functions $H_j$ themselves is unnecessary.
+
+\formalnote{For the negative analytic shifts, the positive strips and
+the high-energy channel, the formal proof gives neither a persistent
+area bound nor a common neighborhood for the approximate integrals.
+The radii in Theorem~\ref{r:effective} depend on the order. On the smooth
+positive strips one would also need a version of the return argument
+with finite differentiability. For the smooth negative shifts the
+invariant region is constructed directly in \inpart{II}.}

@@ -1,0 +1,83 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,enumitem,array,xcolor,fancyhdr,titlesec,needspace,graphicx,etoolbox}
+\usepackage[a4paper,twoside,left=26mm,right=26mm,top=26.6mm,bottom=25.8mm,headheight=15pt,headsep=18.6pt,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{183653}
+\definecolor{bodytext}{HTML}{172432}
+\definecolor{teal}{HTML}{006B61}
+\definecolor{ruleblue}{HTML}{8299A8}
+\DisableLigatures{encoding=T1,family=lmtt}
+\usepackage[pdfencoding=auto,psdextra,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=0,
+  pdftitle={Ergodic two-particle gases and equilibration without ergodicity},
+  pdfauthor={Adam Henriksson},pdfsubject={On Barry Simon’s Problems 2A and 2B},
+  pdfkeywords={Hamiltonian dynamics, ergodic theory}]{hyperref}
+\usepackage{xurl}
+\urlstyle{same}
+\linespread{1.038}
+\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{1.55em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[1]
+\setlist[enumerate]{leftmargin=1.5em,label=\arabic*.,topsep=.35em,itemsep=.43em,parsep=0pt}
+\titleformat{\section}{\normalfont\Large\sffamily\bfseries\color{ink}}{\thesection.}{.56em}{}
+\titleformat{\subsection}{\normalfont\bfseries\color{ink}}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{2.8ex plus .6ex minus .3ex}{1.45ex}
+\titlespacing*{\subsection}{0pt}{1.95ex plus .3ex minus .2ex}{.55ex}
+\newcommand{\lead}[1]{\par\addvspace{.49em}\Needspace{3.4\baselineskip}\noindent{\color{ink}\bfseries #1.}\enspace\ignorespaces}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\DeclareUrlCommand\decl{\urlstyle{tt}\small\def\UrlBreaks{\do\.\do\/\do\_}\Urlmuskip=0mu plus .65mu}
+\newcommand{\running}[1]{{\sffamily\small\color{ink}#1}}
+\newcommand{\pageno}{{\sffamily\small\ifnum\value{page}=2\color{teal}\thepage\else\hyperref[contents]{\thepage}\fi}}
+\def\partnamehere{Ergodic two-particle gases and equilibration without ergodicity}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\pageno}
+\fancyhead[LO,RE]{\running{\partnamehere}}
+\renewcommand{\headrule}{{\color{ruleblue}\hrule width\headwidth height .36pt\vskip-.36pt}}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\pageno}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\newcommand{\partid}{front}
+\newcommand{\paperpart}[2]{%
+ \clearpage\renewcommand{\partid}{#1}\renewcommand{\partnamehere}{#2}%
+ \setcounter{section}{0}\setcounter{theorem}{0}\setcounter{equation}{0}%
+ \pdfbookmark[0]{#1. #2}{paper.#1}\phantomsection\label{part:#1}%
+ {\noindent\color{ink}\sffamily\bfseries\fontsize{16}{19}\selectfont
+  #1.\enspace #2\par}\vspace{.67em}\noindent\ignorespaces}
+\newcommand{\inpart}[1]{\hyperref[part:#1]{Part~#1}}
+\newcommand{\plink}[2]{\hyperref[#1]{#2}}
+\newcommand{\itemstatus}{}
+\newcommand{\currentkey}{}
+\newcommand{\statement}[3]{\par\addvspace{.68em}\Needspace{6.5\baselineskip}%
+ \def\currentkey{#1}\def\itemstatus{#2}\belowpdfbookmark{#3}{mark.#1}}
+\newtheoremstyle{gas}{.65em}{.63em}{\normalfont}{}{\color{ink}\bfseries}{.}{.45em}%
+ {\hyperref[note:\currentkey]{\color{ink}\thmname{#1}\thmnumber{ #2}\itemstatus}\thmnote{\normalfont\color{bodytext}\hspace{.36em}(#3)}}
+\theoremstyle{gas}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{checked}{Proposition}
+\renewcommand{\thechecked}{S\arabic{checked}}
+\newtheorem{checkedthm}[checked]{Theorem}
+\renewcommand{\theHsection}{\partid.\arabic{section}}
+\renewcommand{\theHequation}{\partid.\arabic{equation}}
+\renewcommand{\theHtheorem}{\partid.\arabic{theorem}}
+\newcommand{\someproof}{\textsuperscript{\color{teal}\dag}}
+\newcommand{\noproof}{\textsuperscript{\color{teal}\ddag}}
+\newcommand{\scope}[1]{\par\smallskip\noindent\emph{#1}\par\smallskip}
+\newcommand{\formalnote}[1]{\par\smallskip\noindent #1\par}
+\newcommand{\proofindex}[5]{\par\addvspace{.73em}\Needspace{3.3\baselineskip}%
+ \phantomsection\label{note:#1}\noindent
+ {\bfseries\hyperref[#1]{#2}}\quad{\itshape #3}\hfill\mbox{p.~\pageref{#1}}\par\nobreak
+ \begingroup\raggedright\noindent\textbf{\color{ink}#4.}\enspace #5\par\endgroup}
+\newcommand{\entry}[3]{\par\addvspace{.85em}\noindent
+ \hyperref[part:#1]{\textbf{#1.\enspace #2}}\hfill\pageref{part:#1}\par\nobreak
+ \noindent #3\par}
+\newcommand{\source}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\sourceurl}[2]{\href{#1}{\emph{#2}}}
+\newcommand{\pagelink}[1]{\hyperref[#1]{p.~\pageref*{#1}}}
+\newcommand{\rheadname}[1]{\renewcommand{\partnamehere}{#1}}
+

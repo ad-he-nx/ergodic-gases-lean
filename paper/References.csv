@@ -1,0 +1,35 @@
+Number,Key,Title,URL,Cited on pages
+1,hmf,Clustering and relaxation in Hamiltonian long-range dynamics,https://doi.org/10.1103/PhysRevE.52.2361,92
+2,bcr,Comparison between the Cauchy problem and the scattering problem for the Landau damping in the Vlasov-HMF equation,https://doi.org/10.3233/ASY-211726,93
+3,cones,Continuous invariant cone families and ergodicity of flows in dimension three,https://doi.org/10.1017/S014338570000479X,"6, 11, 23, 26, 53"
+4,bg,Real analytic Bernoulli geodesic flows on S^2,https://doi.org/10.1017/S0143385700004806,"3, 6, 14, 53"
+5,cm,Time asymptotics for solutions of Vlasov--Poisson equation in a circle,https://doi.org/10.1023/A:1023055905124,93
+6,cht,Multiple mixing from weak hyperbolicity by the Hopf argument,https://doi.org/10.1142/S0219493716600030,29
+7,lean4,The Lean 4 theorem prover and programming language,https://doi.org/10.1007/978-3-030-79876-5_37,113
+8,dob,Vlasov equations,https://doi.org/10.1007/BF01077243,93
+9,d1,"Geodesic flow on the two-sphere, Part I: Positive measure entropy",https://doi.org/10.1017/S0143385700004685,3
+10,d2,"Geodesic flow on the two-sphere, Part II: Ergodicity",https://doi.org/10.1007/BFb0082827,3
+11,DS,Elliptic islands in generalized Sinai billiards,https://doi.org/10.1017/S0143385700010142,53
+12,D,Destroying ergodicity in geodesic flows on surfaces,https://doi.org/10.1088/0951-7715/19/1/008,53
+13,dl,Potentials on the two-torus for which the Hamiltonian flow is ergodic,https://doi.org/10.1007/BF02098044,3
+14,fr,Landau damping in Sobolev spaces for the Vlasov-HMF model,https://doi.org/10.1007/s00205-015-0911-9,93
+15,fg,On the rate of convergence in Wasserstein distance of the empirical measure,https://doi.org/10.1007/s00440-014-0583-7,109
+16,hoeffding,Probability inequalities for sums of bounded random variables,https://doi.org/10.1080/01621459.1963.10500830,94
+17,JZ,Birkhoff normal form and twist coefficients of periodic orbits of billiards,https://doi.org/10.1088/1361-6544/ac7701,65
+18,lls,Ergodic properties of equilibrium measures for smooth three dimensional flows,https://doi.org/10.4171/CMH/378,28
+19,mathlib,The Lean mathematical library,https://doi.org/10.1145/3372885.3373824,113
+20,Moser,On invariant curves of area-preserving mappings of an annulus,,"65, 77"
+21,MoserBook,Stable and Random Motions in Dynamical Systems,https://doi.org/10.1515/9781400882694,65
+22,oeb,Three unequal masses on a ring and soft triangular billiards,https://doi.org/10.1063/1.3683465,19
+23,orn,Factors of Bernoulli shifts are Bernoulli shifts,https://doi.org/10.1016/0001-8708(70)90009-5,"33, 43"
+24,pesin,Characteristic Lyapunov exponents and smooth ergodic theory,https://doi.org/10.1070/RM1977v032n04ABEH001639,"6, 28"
+25,RT,Big islands in dispersing billiard-like potentials,https://doi.org/10.1016/S0167-2789(99)00021-4,53
+26,rudolph,Classifying the isometric extensions of a Bernoulli shift,https://doi.org/10.1007/BF02790007,33
+27,ruelle,An inequality for the entropy of differentiable maps,https://doi.org/10.1007/BF02584795,28
+28,ss,Hard ball systems are completely hyperbolic,https://doi.org/10.2307/121019,32
+29,sw,Two-particle billiard system with arbitrary mass ratio,https://doi.org/10.1017/S0143385700004880,"1, 32, 33"
+30,simon,Fifteen problems in mathematical physics,https://math.caltech.edu/SimonPapers/R27.pdf#page=4,"1, 92"
+31,teles,Nonequilibrium phase transitions in systems with long-range interactions,https://doi.org/10.1103/PhysRevLett.109.230601,92
+32,turan,On a New Method of Analysis and Its Applications,,104
+33,villani,Topics in Optimal Transportation,https://doi.org/10.1090/gsm/058,97
+34,woj,Invariant families of cones and Lyapunov exponents,https://doi.org/10.1017/S0143385700002807,6

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ErgodicGases.two_particle_gases",
+    "ErgodicGases.polynomial_bounds",
+    "ErgodicGases.prescribed_momentum",
+    "ErgodicGases.local_obstruction",
+    "ErgodicGases.equal_mass_sharpness",
+    "ErgodicGases.global_obstruction",
+    "ErgodicGases.ring_equilibration"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

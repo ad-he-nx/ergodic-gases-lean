@@ -1,0 +1,226 @@
+\clearpage
+\rheadname{The formal proof and index of results}
+\pdfbookmark[0]{The formal proof and index of results}{index}
+\phantomsection\label{sec:formal}
+\section*{The formal proof and index of results}
+
+The \texttt{Lean/} folder in \mbox{\decl{Ergodic-Gases.zip}} contains the proofs and verification
+scripts. We use Lean~4.28.0 \cite{lean4} and mathlib v4.28.0 \cite{mathlib}.
+
+The file \mbox{\decl{Gases/PhysicalTheorem.lean}} gives the statement for both physical
+models in \mbox{\decl{Gases.theorem_one_physical}}.
+The only hypothesis on the parameter is $-3/5\le t\le27/64$.
+For any prescribed depth the conclusion holds for all sufficiently
+small positive radii and, at each such radius, for all sufficiently late
+members of the approximating sequence.
+
+\lead{Using the index}
+Each number links to its statement. Of the 56 numbered results, including
+lemmas, 35 are \emph{proved}, 16 \emph{partly proved}\someproof\ and 5
+\emph{not proved}\noproof\ in Lean. In the first case the formal proof
+covers the entire statement under the given hypotheses. For a conditional
+statement this proves the implication. In the second case we specify the
+restriction or missing step. Some results have alternative arguments
+in the text. The status refers to the result itself.
+
+\lead{The two-particle theorem}
+In the proof, \code{P} is a function used in the smooth replacement
+and \code{Q} is the total momentum. The argument \code{F} of
+\code{General.Realized} is $\tfrac12\log A$, called \code{metricLog}
+in the smooth case and \code{geoLog} in the analytic case. In
+\plink{loc:A.5.1}{Section~5.1 of Part~A} the letter $F$ denotes
+the smooth extension of $(A-A_*)/H$.
+
+The two flows are described by \code{General.Physical} in the same file.
+Here \code{square_invariant} applies to every momentum,
+\code{square_ergodic} gives the countable family of exceptional lines
+and \code{momentum_ae} gives the almost-everywhere assertion.
+For the interval, \code{regular} excludes grazing and simultaneous wall
+contacts almost surely for all real times.
+
+\lead{Source files}
+The \code{.lean} files are in \code{Gases/}.
+See also \decl{Original-Theorem-One.md}.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}p{.243\linewidth}>{\raggedright\arraybackslash}p{.718\linewidth}@{}}
+\toprule
+Part~A & Modules\\
+\midrule
+Lemma~\ref{lem:poly} & \code{Checks}, \code{Correctness}, \code{Bounds}, \code{Derivatives}\\
+Sections~\ref{loc:A.3.1}--\ref{loc:A.3.2} & \code{Annulus}, \code{Splice}, \code{Radial}, \code{Metric}, \code{Curvature}\\
+Section~\ref{loc:A.3.3} & \code{Traversal}, \code{Cone}, \code{Frame}, \code{Liouville}, \code{Saturation}\\
+Sections~\ref{loc:A.3.4}--\ref{loc:A.3.5} & \code{Recurrence}, \code{Gaps}, \code{AdaptSplit}, \code{AdaptPerron}, \code{AdaptFiberBall}\\
+Sections~\ref{loc:A.3.6}--\ref{loc:A.3.7} & \code{AdaptHolonomy}, \code{ACNull}, \code{AdaptNull}, \code{AdaptCrossHopf}, \code{Hopf}, \code{MarkedBurnsGerber}\\
+Section~\ref{loc:A.4} & \code{GeneralMeasure}, \code{RegularShell}, \code{GeneralVolume}, \code{FiberInterval}, \code{FiberSquare}, \code{Resonance}, \code{GeneralJoint}\\
+Sections~\ref{loc:A.5.1}--\ref{loc:A.5.2} & \code{AnalyticInterpolation}, \code{AnalyticMatching}, \code{AnalyticConvergence}, \code{AnalyticForces}\\
+Sections~\ref{loc:A.5.3}--\ref{loc:A.5.4} & \code{AnalyticDrift}, \code{AnalyticCompact}, \code{AnalyticShape}, \code{AnalyticCone}, \code{AnalyticResult}, \code{AnalyticDepth}\\
+Theorem~\ref{thm:main} & \code{SmoothTheorem}, \code{TheoremOne}, \code{DistinctModels}, \code{PhysicalTheorem}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Passage to the physical models}
+In \code{Gases} the smooth case uses \code{Surface.geodesic_ergodic}.
+For the analytic sequence \code{Approx.Grid.real_models} gives
+the geometric criterion and force laws, and \code{Adaptive.ergodic}
+gives ergodicity on the cover. The transfer is \code{General.transfer}.
+The result \code{theorem_one_family} adds simultaneous depth bounds to
+\code{theorem_one}. The flows are explicit in \code{theorem_one_physical}.
+
+\clearpage
+\pdfbookmark[1]{A. Ergodic two-particle gases}{idx.A}
+\section*{A. Ergodic two-particle gases}
+
+\begingroup\small
+\proofindex{thm:main}{Theorem 1}{Two repulsive interactions}{Proved}{\decl{Gases.theorem_one_physical} includes both models and the Burns--Gerber argument for these metrics.}
+\proofindex{lem:poly}{Lemma 2}{Polynomial inequalities}{Proved}{\decl{Gases.lemma_two} includes the factorization on the diagonal.}
+\proofindex{cor:scale}{Corollary 3}{Prescribed momentum}{Proved}{\decl{Gases.CenterTheory.exceptional_countable} and \decl{Good.necessary} give the countable bound and its converse obstruction. The stronger conclusion for every positive strength is \decl{Gases.Winding.EqualMass}. See also \decl{all_strengths} in \decl{Gases/New/CenterParity.lean}.}
+\endgroup
+
+\Needspace{6\baselineskip}\pdfbookmark[1]{I. Changes of time and the mass ratio}{idx.I}
+\section*{I. Changes of time and the mass ratio}
+The prefix is \decl{Gases}, except for \decl{PairSums}. The joint result \decl{Energy.Window.Ext.Section.Lyapunov.joint} fixes the potential before the masses and momentum on the square.
+\begingroup\small
+\proofindex{thm:interval}{Theorem 1}{An interval without a wall field}{Partly proved}{For $m_1=m_2=1$, \decl{Bare.family} and \decl{Bare.analytic_interval} give the stated repulsion and accessibility, reflected dynamics, mixing of all orders, and positive entropy at every positive time. The unequal-mass construction and Bernoulli isomorphism have not been formalized. See Section~\ref{sec:interval} for the two different constructions.}
+\proofindex{thm:periodic}{Theorem 2}{Periodic gases}{Partly proved}{For $N=2$ on the square of side $\pi$, Part~A gives the force and symmetry data of item 1. For this square the proof gives item 4 and mixing of all orders in the irrational case of item 3 and on the relative cover. See \decl{Winding.AllMasses}, \decl{Mixing.Result} and \decl{Sheets.Decomposition}. The general rectangle, the $N=3$ dynamics and the Bernoulli assertions remain outside the formal proof.}
+\proofindex{cor:old}{Corollary 3}{The interval and the square}{Partly proved}{The square classification, including all positive interaction strengths in the equal-mass ergodicity test, follows from \decl{Winding.EqualMass} and \decl{Winding.AllMasses}. For the interval, \decl{Mixing.Result} and \decl{Entropy.PhysicalEntropy} give mixing of all orders and a positive time-one entropy witness. The Bernoulli assertion is outside the formal proof.}
+\proofindex{thm:clock}{Theorem 4}{Positive changes of time}{Partly proved}{For the original metrics on finite position covers, \decl{Covers.FiniteCovers} and \decl{Entropy.PositiveClocks} give ergodicity and a positive time-one entropy witness for every positive continuous clock. Dini clocks as in \eqref{eq:Dini} mix to all orders. The full metric class and the Bernoulli conclusion are outside the formal proof.}
+\proofindex{lem:middle}{Lemma 5}{Comparison across a passage}{Partly proved}{For Part~A and the wall-free examples the proof uses the cap estimates specific to each construction. In particular \decl{Passage.Transfer} compares endpoints at $u\ge\delta w/4$ if $u\ge-\delta$ in between. The extension to arbitrary disks has not been formalized.}
+\proofindex{lem:contraction}{Lemma 6}{Contracting tangents}{Partly proved}{The cubic bound in \decl{Passage.DiniClocks} applies to returning Jacobi data in the metrics of Part A. The larger class of metrics and the assertion for every decaying tangent, including all nonreturning trajectories, are outside the formal proof. See Section~\ref{sec:sharp}.}
+\proofindex{prop:phase}{Proposition 7}{Continuous phases}{Not proved}{The assertion for arbitrary $g$ on the entire saturation $\U^*$ is outside the formal proof. The winding argument on our cover needs a continuous representative on a smaller region for the relevant time phases. See Section~\ref{sec:checkedclock}.}
+\proofindex{prop:twist}{Proposition 8}{Twisted eigenfunctions}{Partly proved}{For the original metrics on the common relative cover, \decl{Twist.AllTwists} proves exclusion for every positive Dini clock. The argument for a general lattice has not been formalized. The formal proof uses powers of the multiplier and the diagonal, as in Section~\ref{sec:checkedclock}.}
+\proofindex{lem:interpolation}{Lemma 9}{Analytic interpolation}{Partly proved}{The stated general isometry-equivariant interpolation on arbitrary lattices is outside the formal proof. The construction in Part~A and \decl{Bare.Patch.interpolate} supply the particular approximants used in the two constructions. The latter interpolates the logarithmic factor and preserves a collision divisor.}
+\proofindex{prop:pair}{Proposition 10}{Pair sums}{Proved}{\decl{PairSums.local_obstruction} rules out even third-derivative matching alone at an arbitrary center. \decl{PairSums.Tie.global_obstruction} allows $C^2$ even periodic profiles in the positive Jacobi factor which are strictly increasing on $(0,\pi)$.}
+\proofindex{thm:tail}{Theorem 11}{Excursion tails}{Partly proved}{Both limits and a measurable turn measure are checked by \decl{Residence.Turn.FullLaw} on the common cover with reference mechanical clock, for the smooth and sufficiently late analytic examples. The calculation by section flux for an arbitrary disk in \plink{sec:tails}{Section~8} has not been formalized. Section~\ref{sec:checkedtail} gives the argument on the cover.}
+\proofindex{thm:rates}{Theorem 12}{Physical rates and deviations}{Partly proved}{\decl{Residence.Physical.PhysicalConclusions} covers the relative cover and the two physical models of Part A, including every positive square mass pair and every momentum. Norms use derivatives of lifted tests. \decl{Departures.smooth_slow} gives the bounds upstairs for positive continuous clocks. Other physical geometries in the statement remain outside the formal proof.}
+\proofindex{thm:analyticrate}{Theorem 13}{Analytic tests and slow mixing}{Partly proved}{On the square of side $\pi$, \decl{Slow.result} and \decl{Slow.simultaneous} give the residual rate obstruction for entire position tests. Irrational fractions give all-orders mixing. Bernoulli isomorphism, other rectangles and the three-particle case are outside the formal proof.}
+\proofindex{prop:sharp}{Proposition 14}{Cubic contraction}{Partly proved}{The cubic estimate for returning fields, optimality in the smooth model, and the Dini conclusions for the original metrics are given in Section~\ref{sec:sharp}. The generalization to arbitrary disks and all decaying data is outside the formal proof.}
+\proofindex{cor:window}{Corollary 15}{Nonergodic energies}{Partly proved}{For the smooth unit-mass interval without wall field, item 1 follows from \decl{Bare.family}. It is also checked for the original smooth square of Part~A with equal masses and every momentum. For the original models, Part IIb proves results on reduced periodic returns. The nonergodicity in item 2 and its measure estimate, analytic nonergodicity in item 1 and the other geometries have not been formalized.}
+\par\addvspace{.9em}\Needspace{5\baselineskip}
+\noindent{\color{ink}\bfseries Auxiliary results for Part~I}\par\nobreak
+\begin{description}[style=multiline,leftmargin=6.9em,labelwidth=6.4em,itemsep=.27em,font=\normalfont\small]
+\small\raggedright
+\item[{\hyperref[loc:I.3.3]{Section~3.3}}] \decl{Passage.dini_families}, \decl{Covers.families}, \decl{Twist.families}, \decl{Entropy.clock_families}, \decl{Surface.Bundle}, \decl{Twist.Background.exclude}, \decl{Mixing.Patch}, \decl{Mixing.Mean.witness}, \decl{Mixing.rolling_minimum}, \decl{Mixing.decorrelation}.
+\item[{\hyperref[loc:I.3.4]{Section~3.4}}] \decl{Entropy.FiniteEntropyWitness}, \decl{Entropy.PositiveClocks}, \decl{Entropy.PhysicalEntropy}.
+\item[{\hyperref[loc:I.4.1]{Section~4.1}}] \decl{Winding.AllMasses}, \decl{Mixing.lift_orders}, \decl{Lifted.MassMotion}.
+\item[{\hyperref[loc:I.4.2]{Section~4.2}}] \decl{Sheets.decomposition}, \decl{Sheets.Decomposition.norm_limit}.
+\item[{\hyperref[loc:I.6.4]{Section~6.4}}] \decl{PairSums.sharp}.
+\item[{\hyperref[loc:I.7.1]{Section~7.1}}] \decl{Bare.family}, \decl{Bare.analytic_interval}, \decl{Bare.Conclusions}, \decl{Bare.Threshold}, \decl{Bare.ext_lap}, \decl{Bare.ext_margin}, \decl{Bare.Patch.interpolate}, \decl{Bare.corner_correction}, \decl{Bare.payment}.
+\item[{\hyperref[loc:I.8.1]{Section~8.1}}] \decl{Residence.Turn.excursions}, \decl{Residence.excursion_laws}, \decl{Residence.Constants}, \decl{Residence.stay}, \decl{Surface.pairK}, \decl{Bare.Conclusions}, \decl{Departures.ContinuousRates}, \decl{Departures.Tail}.
+\item[{\hyperref[loc:I.8.2]{Section~8.2}}] \decl{Residence.Physical.PhysicalConclusions}, \decl{Residence.Physical.SquareGeneric}, \decl{Departures.smooth_schedules}, \decl{Residence.deviations}, \decl{Departures.Rates}.
+\item[{\hyperref[loc:I.8.3]{Section~8.3}}] \decl{Slow.rapid_residual}, \decl{Slow.simultaneous}.
+\item[{\hyperref[loc:I.9.1]{Section~9.1}}] \decl{Passage.Scale.Patch.global_decay}, \decl{Boundary.sharp}, \decl{Optimal.optimal}, \decl{Passage.Scale.Returning}.
+\end{description}
+\endgroup
+
+\Needspace{6\baselineskip}\pdfbookmark[1]{II. Varying the energy}{idx.II}
+\section*{II. Varying the energy}
+Within \decl{Gases} we abbreviate \decl{Energy.Window} by \decl{Window} and \decl{Energy.Window.Ext.Section.Lyapunov} by \decl{Lyapunov}. Theorem~1 has four parts. The separate results S1--S8 specify which conclusions about the two physical models and their returns have been formalized.
+\begingroup\small
+\proofindex{main}{Theorem 1}{Nonergodicity at other energies}{Partly proved}{Part~1 follows from Theorem~\ref{smoothtrap}. For parts~2--4 see the separate statements on \pagelink{energycases}. The invariant-curve arguments have not been formalized.}
+\proofindex{other}{Corollary 2}{Other flat tori}{Not proved}{The argument for an arbitrary flat torus has not been formalized. The mechanical results of Part~II use the original interval and square. The geometric uniqueness theorem has its own hypotheses and gives no dynamical conclusion for this corollary.}
+\proofindex{budget}{Proposition 3}{Uniqueness of the energy}{Partly proved}{\decl{Energy.Budget.unique_energy} proves the assertion on the periodic plane with horizontal and vertical periods, explicit polar charts and a one-turn tangent condition. The passage to a general smooth disk and an arbitrary lattice needs an additional geometric argument.}
+\proofindex{chart}{Proposition S1}{Curvature on the periodic plane}{Proved}{\decl{Energy.Budget.no_higher_disk}, \decl{Energy.Budget.unique_energy}, \decl{Energy.Budget.smooth_unique} and \decl{Energy.Budget.analytic_unique}. No upper bound on the number of components is required.}
+\proofindex{shifts}{Proposition S2}{Shifted levels and measures}{Proved}{\decl{Energy.accessible_interval}, \decl{Energy.regular}, \decl{Energy.intervalLevel_eq}, \decl{Energy.squareLevel_eq}, \decl{Energy.intervalShell_shift}, \decl{Energy.squareShell_shift}, \decl{Energy.wall_motion} and \decl{Energy.two_body}.}
+\proofindex{small}{Proposition S3}{Small invariant sets}{Proved}{\decl{Energy.of_small_sets} via \decl{Energy.SmallSets.choose}, \decl{Energy.interval_of_small}, \decl{Energy.square_of_small} and \decl{Energy.obstruction}.}
+\proofindex{smoothtrap}{Theorem S4}{The smooth negative range}{Proved}{\decl{Energy.negative}, with the physical conclusions collected in \decl{Energy.Nonergodic}. This is Theorem~\ref{main}(1).}
+\proofindex{negativeEll}{Theorem S5}{Negative elliptic return}{Proved}{\decl{Window.elliptic}, \decl{Window.negative_orbits}, \decl{Window.analytic_negative} and \decl{Window.Ext.physical_negative}. The quantifier over negative shifts follows the choice of approximant.}
+\proofindex{scattering}{Proposition S6}{Scattering angles}{Proved}{\decl{Window.positive_passages}, \decl{Window.Positive.scattering} and \decl{Window.Positive.long_scattering}. The angles are real lifts of velocity directions.}
+\proofindex{channel}{Proposition S7}{The straight closed geodesic}{Proved}{\decl{Window.high_orbits}, \decl{Window.fast_elliptic} and \decl{Window.Ext.fast_both}. The constant may depend on the interaction.}
+\proofindex{bracket}{Proposition S8}{Initial conditions on a diagonal}{Proved}{\decl{Window.Ext.exterior_hit}, \decl{Window.Ext.bracket}, \decl{Window.Ext.persistent_row}, \decl{Window.Ext.Row.joint}, \decl{Window.Ext.Row.winds} and \decl{Window.Ext.peak_cont}.}
+\proofindex{osc}{Lemma 4}{Cubic twist criterion}{Not proved}{The local cubic normal form, the nonzero twist conclusion and the application of Moser's theorem are outside the formal proof. The finite-order approximate integrals of Part~IIb use a separate area argument.}
+\proofindex{excursion}{Lemma 5}{Exterior excursion}{Not proved}{The two prescribed momenta, the sign of the outgoing-to-incoming angular derivative and the graph for arbitrary flat tori are outside the formal statement. \decl{Window.Ext.exterior_hit} concerns a ray from the diagonal to a collar with a derivative in its launch label.}
+\proofindex{max}{Lemma 6}{Maximum of the phase}{Partly proved}{\decl{Window.Ext.Radial.shape_equation} and \decl{Window.Ext.Radial.crest_spec} give the limiting shape equation and unique nondegenerate maximum after rescaling. The smooth branch and the differentiated asymptotics for this exterior phase are outside the formal proof. The slope bounds in Part~IIb concern the diagonal shooting construction.}
+\proofindex{high}{Proposition 7}{High energy on flat tori}{Not proved}{The arbitrary flat-torus assertion about $N$ invariant sets of positive volume has not been formalized. Proposition~\ref{channel} gives one reduced elliptic channel for the two specified models. Part~IIb describes its statistical consequences in analytic members.}
+\par\addvspace{.9em}\Needspace{5\baselineskip}
+\noindent{\color{ink}\bfseries Auxiliary results for Part~II}\par\nobreak
+\begin{description}[style=multiline,leftmargin=6.9em,labelwidth=6.4em,itemsep=.27em,font=\normalfont\small]
+\small\raggedright
+\item[{\hyperref[loc:II.1.1]{Section~1.1}}] \decl{Lyapunov.joint}, \decl{Bare.family}.
+\item[{\hyperref[loc:II.1.2]{Section~1.2}}] \decl{Energy.negative}, \decl{Energy.smooth_family}, \decl{Lyapunov.windows}, \decl{Window.Ext.models}, \decl{Lyapunov.joint}, \decl{Lyapunov.Windows}, \decl{Window.Ext.fast_both}, \decl{Lyapunov.both_rates}.
+\item[{\hyperref[loc:II.2.1]{Section~2.1}}] \decl{Energy.Budget.GeodesicDisk.integral}.
+\item[{\hyperref[loc:II.2.3]{Section~2.3}}] \decl{Energy.trapped}, \decl{Energy.stays}, \decl{Energy.trapped_invariant}, \decl{Energy.interval_nonergodic}, \decl{Energy.square_nonergodic}, \decl{Energy.interval_result}, \decl{Energy.square_result}.
+\item[{\hyperref[loc:II.2.4]{Section~2.4}}] \decl{Window.narrow}, \decl{Window.CapData}, \decl{Window.smooth_data}, \decl{Window.analytic_data}, \decl{Window.Perturb.force_in}, \decl{Window.Perturb.force_out}, \decl{Window.flight}, \decl{Window.shoot}, \decl{Window.potential_band}, \decl{Window.WeakFocus.trace}, \decl{Window.normal_trace}, \decl{Window.Ext.transverse_change}, \decl{Lyapunov.six}, \decl{Window.Ext.Section.negative_shells}.
+\item[{\hyperref[loc:II.2.6]{Section~2.6}}] \decl{Window.ShortFocus.trace}.
+\item[{\hyperref[loc:II.2.7]{Section~2.7}}] \decl{Window.Ext.exterior_hit}, \decl{Window.Ext.close}.
+\item[{\hyperref[loc:II.3.1]{Section~3.1}}] \decl{Energy.of_return_disks}, \decl{Energy.ReturnDisks}.
+\item[{\hyperref[loc:II.7]{Section~7}}] \decl{Lyapunov.Windows}.
+\end{description}
+\endgroup
+
+\Needspace{6\baselineskip}\pdfbookmark[1]{IIb. Return maps and slow correlations}{idx.IIb}
+\section*{IIb. Return maps and slow correlations}
+In \decl{Gases.Energy.Window.Ext}, \decl{Radial} concerns the limiting angle and \decl{Tilt} its variation with the energy. The nonlinear estimates and correlation bounds are in the subnamespace \decl{Lyapunov} of \decl{Section}. File names are relative to the project root.
+\begingroup\small
+\proofindex{r:profile}{Theorem 1}{Angular profile}{Proved}{\decl{Drift/Limit.lean} and \decl{Drift/Result.lean} treat moving turns. See \decl{Radial.shape_equation}, \decl{Radial.crest_spec} and \decl{Radial.profile_laws} for the shape and the maximizing shots.}
+\proofindex{r:count}{Theorem 2}{Counting primitive periodic orbits}{Proved}{\decl{ProfileRange/Count.lean}, \decl{Profile/CountLaw.lean}, \decl{ProfileWide/Doubled.lean} and \decl{ProfileClear/Uniform.lean}. The exact count concerns the image of the specified interval. The cycle count is a lower bound for the full flow on the reduced space.}
+\proofindex{r:centers}{Theorem 3}{Location and spacing of the centers}{Proved}{\decl{Tilt.WindowAt}, \decl{Tilt.Matched} and \decl{Tilt.match_scales}. The comparison underlying the nonzero shear is in \decl{ProfileWide/Cone.lean} and \decl{ProfileRange/UniformShear.lean}.}
+\proofindex{r:strip}{Theorem 4}{Intervals with two periodic orbits}{Proved}{\decl{Tilt.Width.quantitative}, \decl{Tilt.Width.Fits} and \decl{Lyapunov.Windows}. The widths are guaranteed lower bounds on the available ranges. Maximal ranges have not been identified.}
+\proofindex{r:mass}{Corollary 5}{Length in the energy parameter}{Proved}{\decl{Lyapunov.MassLaw}, \decl{Tilt.Width.tail_mass} and \decl{cutoff_mass}. The measure here is one-dimensional Lebesgue measure on the energy axis.}
+\proofindex{r:section}{Proposition 6}{A section for the two flows}{Proved}{\decl{Section.Realized}, \decl{Section.Matched} and \decl{AreaReturn.canonical}. The separate circulating case uses \decl{ChannelSection} with a lattice translation.}
+\proofindex{r:effective}{Theorem 7}{Approximate first integral}{Proved}{\decl{Lyapunov.effective}, \decl{Lyapunov.dynamics} and \decl{Lyapunov.negative}. The small radius and $L$ may depend on the order and on the chosen return.}
+\proofindex{r:stays}{Corollary 8}{Volume remaining near the orbit}{Proved}{\decl{Lyapunov.stays}, \decl{Stays.long} and \decl{Lyapunov/Between.lean}. This is a reduced phase-volume estimate.}
+\proofindex{r:escape}{Theorem 9}{Two-sided escape}{Proved}{\decl{Lyapunov.escape_asymptotic}. The allowed radius depends on $M,L$. The estimate permits later re-entry.}
+\proofindex{r:stats}{Theorem 10}{Lower bounds from long visits}{Proved}{\decl{Lyapunov.statistics} and \decl{Lyapunov.spike_count}. The latter applies to the variance lower bound. The negative analytic case uses \decl{negative_statistics} with $k=4$.}
+\proofindex{r:order}{Theorem 11}{Confinement to every finite order}{Proved}{\decl{Lyapunov.Fast}, \decl{Lyapunov.EveryOrder}, \decl{Lyapunov.HighStatistics} and \decl{Lyapunov.NoPower}. The all-orders conclusions in \eqref{r:power} use $E>B$, $E\notin D$.}
+\proofindex{r:physical}{Theorem 12}{Physical correlations}{Proved}{\decl{Lyapunov.both_rates}, \decl{WallRates}, \decl{ParticleRates} and \decl{PhysicalSlow}. The physical conclusion is the sampled correlation statement. The variance and continuous-time bounds in Part~IIb are stated on the reduced torus.}
+\proofindex{r:area}{Theorem 13}{Persistent area implies nonergodicity}{Proved}{\decl{Lyapunov.returning_criterion}, \decl{Lyapunov.channel_criterion} and \decl{Lyapunov.alternative}. The first assertion is an implication. The two alternatives need not be exclusive.}
+\par\addvspace{.9em}\Needspace{5\baselineskip}
+\noindent{\color{ink}\bfseries Auxiliary results for Part~IIb}\par\nobreak
+\begin{description}[style=multiline,leftmargin=6.9em,labelwidth=6.4em,itemsep=.27em,font=\normalfont\small]
+\small\raggedright
+\item[{\hyperref[loc:IIb.1]{Section~1}}] \decl{Gases.Energy.Window.Ext.Section.Lyapunov.joint}.
+\item[{\hyperref[loc:IIb.2]{Section~2}}] \decl{Drift/Peak.lean}, \decl{Gases/New/WindowPrimitive.lean}.
+\item[{\hyperref[loc:IIb.3]{Section~3}}] \decl{Tilt.stationary_eq}, \decl{CurvScale/Compare.lean}, \decl{CurvScale/Feed.lean}, \decl{TiltJacobi/Relative.lean}, \decl{TiltJacobi/RelativeUpper.lean}.
+\item[{\hyperref[loc:IIb.4]{Section~4}}] \decl{CurvForce/Result.lean}, \decl{CurvForce/Analytic.lean}, \decl{Width/Correction.lean}, \decl{Lyapunov.Adjacent}, \decl{Tilt.Width.Shared}.
+\item[{\hyperref[loc:IIb.5]{Section~5}}] \decl{ReturnArea/CanonicalBase.lean}, \decl{Lyapunov.no_drift}, \decl{Lyapunov.Physical}.
+\item[{\hyperref[loc:IIb.7]{Section~7}}] \decl{flat 1}.
+\item[{\hyperref[loc:IIb.8]{Section~8}}] \decl{Lyapunov.squareTest}.
+\item[{\hyperref[loc:IIb.9]{Section~9}}] \decl{Realized.of_canonical}, \decl{ChannelSection.of_canonical}, \decl{Lyapunov.stable_of_limit}.
+\end{description}
+\endgroup
+
+\Needspace{6\baselineskip}\pdfbookmark[1]{III. Equilibration on a growing ring}{idx.III}
+\section*{III. Equilibration on a growing ring}
+The joint statement is \decl{Gases.RingGas.Maxwell.kinetic}. Names in this part are relative to \decl{Gases.RingGas}. We omit \decl{Maxwell} before \decl{Long}, \decl{Dyadic} and \decl{Turan}. The alternative constructions in \plink{sec:written}{Section~11} are separate from the proofs indexed here.
+\begingroup\small
+\proofindex{thm:equi}{Theorem 1}{Equilibrium and a fixed initial density}{Proved}{Part 1 is \decl{Maxwell.equilibrium_prediction}. Parts 2--4 use \decl{Scattering.fixed_preparation}, \decl{Scattering.Data.echo_particles} for the lower bound and \decl{Maxwell.logarithmic_predictions} for physical time. The density is independent of $N$.}
+\proofindex{thm:power}{Theorem 2}{Cube-root window}{Proved}{\decl{Maxwell.power_window} supplies the open sets with both probability bounds. \decl{Maxwell.power_predictions} selects a family for physical observations.}
+\proofindex{thm:long}{Theorem 3}{Sublinear powers}{Proved}{\decl{Dyadic.two_sided}, \decl{Dyadic.sharp_window}, \decl{Dyadic.near_predictions} and \decl{Dyadic.dominates}. The lower bound for the last family follows from \decl{Dyadic.necessary}, applicable to every \decl{Long.Relaxation}.}
+\proofindex{lem:extra}{Lemma 4}{Extrapolation of a power sum}{Proved}{\decl{Turan.extrapolate} permits repeated roots.}
+\proofindex{thm:ceiling}{Theorem 5}{Bounds on the time and the distance}{Proved}{\decl{Turan.inverse_lower} and \decl{Turan.linear_ceiling}. Both use the force of the interacting trajectory.}
+\proofindex{prop:quantization}{Proposition 6}{The cost of a finite sample}{Proved}{\decl{Dyadic.quantization} has no dynamical hypotheses.}
+\proofindex{cor:sup}{Corollary 7}{Supremum of exponents}{Proved}{\decl{Dyadic.attainable}, \decl{Dyadic.impossible} and \decl{Dyadic.critical_power} refer to the set \decl{Dyadic.exponents}.}
+\proofindex{cor:labels}{Corollary 8}{Physical observations}{Proved}{\decl{Maxwell.observations_maxwell}, \decl{Maxwell.equilibrium_labels} and \decl{Maxwell.PhysicalPredictions}, with the latter supplied by \decl{Maxwell.kinetic} for the families stated here.}
+\proofindex{prop:fluct}{Proposition 9}{Equilibrium fluctuations}{Proved}{\decl{equilibrium_second_moment}, \decl{acceleration_second_moment}, \decl{exponential_window} and \decl{conditional_exponential_window}.}
+\proofindex{prop:finite}{Proposition 10}{Two finite time intervals}{Proved}{\decl{simultaneous_long}, \decl{simultaneous_cube}, \decl{Simultaneous.evolution} and \decl{finite_ring}. In \decl{Evolution} the comparison is with a finite sample of free particles.}
+\endgroup
+\Needspace{9\baselineskip}
+\noindent{\small\color{ink}\bfseries Auxiliary results for Part~III}\par\nobreak
+\begin{description}[style=multiline,leftmargin=6.9em,labelwidth=6.4em,itemsep=.27em,font=\normalfont\small]
+\small\raggedright
+\item[{\hyperref[loc:III.2]{Section~2}}] \decl{shellLaw}, \decl{Maxwell.corrected_law}, \decl{shell_invariant}, \decl{ambient_preserves}, \decl{shell_limit}, \decl{invariant_of_limit}, \decl{equilibrium_tail}, \decl{angle_disintegration}, \decl{conditioned_invariant}, \decl{Maxwell.rotation_covariance}.
+\item[{\hyperref[loc:III.3]{Section~3}}] \decl{Scattering.Data.eq}, \decl{Scattering.Data.L_deriv}, \decl{Scattering.Data.V_deriv}, \decl{Scattering.Data.U_smooth}, \decl{Scattering.Data.U_lip}, \decl{Scattering.Data.density}, \decl{Maxwell.freeLaw_mix}, \decl{Scattering.Data.echo}.
+\item[{\hyperref[loc:III.4]{Section~4}}] \decl{Maxwell.Transport.lift}, \decl{Maxwell.control_law_iff}, \decl{Scattering.Data.price_grow}, \decl{Scattering.Data.price_back}, \decl{Maxwell.terminal_lower}, \decl{Maxwell.accepted_lower}, \decl{Scattering.Data.mean_zero}.
+\item[{\hyperref[loc:III.6]{Section~6}}] \decl{Maxwell.theta}, \decl{Long.profile_error}, \decl{Long.profile_small}, \decl{Long.profile_zero}, \decl{Long.weighted_energy}, \decl{Long.response_lattice}, \decl{Dyadic.realize}, \decl{Dyadic.kernel_exists}, \decl{Dyadic.Design.Noise.response_estimate}.
+\item[{\hyperref[loc:III.7]{Section~7}}] \decl{Maxwell.Rule.remainder}, \decl{Long.angular_block}, \decl{Long.terminalBlock}, \decl{Dyadic.terminalBlock}, \decl{Long.freeControl}, \decl{Dyadic.freeControl}, \decl{Maxwell.angular_block}, \decl{Maxwell.freeControl}.
+\item[{\hyperref[loc:III.8]{Section~8}}] \decl{free_mode_criterion}, \decl{orbitPatch}, \decl{empirical_stability}, \decl{patch_dynamics}, \decl{shell_lower}, \decl{orbit_bound}, \decl{perm_upper}, \decl{patch_size}, \decl{Long.powers_explicit}, \decl{Dyadic.powers_explicit}.
+\end{description}
+
+\Needspace{14\baselineskip}
+\pdfbookmark[1]{Verification and use of AI tools}{disclosure}
+\lead{Verification}
+The file \decl{Verification.md} in the archive lists the dependencies
+and gives the commands for reproducing the proofs. The replay checks the declarations in each
+of the 25 libraries, rejects local axioms and checks for unfinished
+proofs. The 372 recorded axiom reports list only
+\decl{propext}, \decl{Classical.choice} and \decl{Quot.sound}.
+The separate file \texttt{Lean-references.csv} in the source of this
+paper gives the full names and file locations of the cited declarations.
+
+\phantomsection\label{aitools}
+\lead{Use of AI tools}
+The research, the programs and a draft of this paper were developed
+with the assistance of AI models. The main AI contributions to the proof
+came from GPT-6.3 Astra. The author is responsible for the content.

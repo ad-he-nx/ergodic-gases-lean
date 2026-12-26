@@ -1,0 +1,79 @@
+ErgodicGases.two_particle_gases {t : ℝ} (ht : -3 / 5 ≤ t ∧ t ≤ 27 / 64) :
+  (∀ (x : ℝ), AnalyticAt ℝ Gases.W x) ∧
+    ∀ (M : ℝ),
+      ∀ᶠ (e : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+        ∃ P,
+          Gases.Surface.Data P t e ∧
+            Gases.General.Realized (Gases.Surface.metricLog P t e) ∧
+              Gases.Surface.V P t e Real.pi 0 < -M ∧
+                Gases.Surface.U P t e (Real.pi / 2) (Real.pi / 2) < -M ∧
+                  ∃ F,
+                    ∀ᶠ (n : ℕ) in Filter.atTop,
+                      Gases.Approx.Analytic₂ (Gases.General.V (F n)) ∧
+                        Gases.Approx.Analytic₂ (Gases.General.U (F n)) ∧
+                          Gases.General.Realized (F n) ∧
+                            Gases.General.V (F n) Real.pi 0 < -M ∧
+                              Gases.General.U (F n) (Real.pi / 2) (Real.pi / 2) < -M
+'ErgodicGases.two_particle_gases' depends on axioms: [propext, Classical.choice, Quot.sound]
+ErgodicGases.polynomial_bounds {u v t x y : ℝ} (ht : Gases.Param t) (hu : u ∈ Set.Icc (-1) 1) (hv : v ∈ Set.Icc (-1) 1)
+  (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  Gases.f u u t = Gases.d u ∧
+    deriv (fun z => Gases.f z u t) u = u / 3 ∧
+      (1 + u * v) ^ 2 / 100 ≤ Gases.K u v t ∧
+        deriv (fun z => Gases.f z v t) u * Gases.d u ^ 2 - u / 3 * Gases.f u v t ^ 2 =
+            (v - u) * ErgodicGases.diagonalFactor u v t ∧
+          (1 - u * v) / 20 ≤ ErgodicGases.diagonalFactor u v t ∧
+            1 / 4 ≤ deriv (fun z => Gases.p z y t) x ∧ 1 / 4 ≤ deriv (fun z => Gases.p x z t) y
+'ErgodicGases.polynomial_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ErgodicGases.prescribed_momentum {F : ℝ → ℝ → ℝ} (h : Gases.General.Realized F) :
+  Gases.CenterTheory.PrescribedStrength F
+'ErgodicGases.prescribed_momentum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ErgodicGases.local_obstruction {a m₁ m₂ m₃ : ℝ} {B : PairSums.Plane →ₗ[ℝ] PairSums.Triple} (ha : 0 < a) (h₁ : 0 < m₁)
+  (h₂ : 0 < m₂) (h₃ : 0 < m₃) (hB : PairSums.Frame m₁ m₂ m₃ B) (q : PairSums.Triple) (E C : ℝ) {V₁ V₂ V₃ : ℝ → ℝ}
+  (hV₁ : ContDiff ℝ (↑⊤) V₁) (hV₂ : ContDiff ℝ (↑⊤) V₂) (hV₃ : ContDiff ℝ (↑⊤) V₃) :
+  ¬PairSums.Same 3 (fun X => PairSums.pairJacobi E V₁ V₂ V₃ (q + B X)) C a ∧
+    (PairSums.Same 2 (fun X => PairSums.pairJacobi E V₁ V₂ V₃ (q + B X)) C a → m₁ = m₂ ∧ m₂ = m₃)
+'ErgodicGases.local_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ErgodicGases.equal_mass_sharpness {a m₁ m₂ m₃ : ℝ} {B : PairSums.Plane →ₗ[ℝ] PairSums.Triple} (h₁ : 0 < m₁)
+  (h₂ : 0 < m₂) (h₃ : 0 < m₃) (hB : PairSums.Frame m₁ m₂ m₃ B) (ha : 0 < a) (hs : a < m₁ / 2) (C : ℝ) :
+  (∃ V,
+      ContDiff ℝ (↑⊤) V ∧
+        Function.Periodic V (2 * Real.pi) ∧
+          (∀ (t : ℝ), V (-t) = V t) ∧
+            PairSums.Through 2 (fun X => PairSums.pairJacobi 0 V V V (B X)) C a ∧
+              ¬PairSums.Same 3 (fun X => PairSums.pairJacobi 0 V V V (B X)) C a) ↔
+    m₁ = m₂ ∧ m₂ = m₃
+'ErgodicGases.equal_mass_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ErgodicGases.global_obstruction {m₁ m₂ m₃ E : ℝ} {f g h : ℝ → ℝ} (hf : PairSums.Tie.Profile f)
+  (hg : PairSums.Tie.Profile g) (hh : PairSums.Tie.Profile h) (hp : PairSums.Tie.Positive E f g h) (h₁ : 0 < m₁)
+  (h₂ : 0 < m₂) (h₃ : 0 < m₃) :
+  (∀ (x y z : ℝ),
+      PairSums.Tie.particleLaplace m₁ m₂ m₃ (PairSums.Tie.liftShape (PairSums.Tie.logFactor E f g h)) x y z =
+        PairSums.Tie.massLaplacian m₁ m₂ m₃ (PairSums.Tie.logFactor E f g h) (x - y) (z - y)) ∧
+    deriv (deriv (PairSums.Tie.periodIntegral (PairSums.Tie.logFactor E f g h))) Real.pi < 0 ∧
+      ∫ (v : ℝ) in 0..2 * Real.pi, PairSums.Tie.massLaplacian m₁ m₂ m₃ (PairSums.Tie.logFactor E f g h) Real.pi v < 0 ∧
+        (∃ v ∈ Set.Ioo 0 Real.pi,
+            PairSums.Tie.massLaplacian m₁ m₂ m₃ (PairSums.Tie.logFactor E f g h) Real.pi v < 0 ∧
+              0 < PairSums.Tie.curvature m₁ m₂ m₃ E f g h Real.pi v) ∧
+          (∃ u ∈ Set.Ioo 0 Real.pi,
+              PairSums.Tie.massLaplacian m₁ m₂ m₃ (PairSums.Tie.logFactor E f g h) u Real.pi < 0 ∧
+                0 < PairSums.Tie.curvature m₁ m₂ m₃ E f g h u Real.pi) ∧
+            ∃ s ∈ Set.Ioo 0 Real.pi,
+              PairSums.Tie.massLaplacian m₁ m₂ m₃ (PairSums.Tie.logFactor E f g h) (-s) (Real.pi - s) < 0 ∧
+                0 < PairSums.Tie.curvature m₁ m₂ m₃ E f g h (-s) (Real.pi - s)
+'ErgodicGases.global_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ErgodicGases.ring_equilibration {κ ε : ℝ} (hk : Gases.RingGas.Small κ) (he : 0 < ε) (hh : ε ≤ 1 / 2) :
+  ∃ Φ,
+    ErgodicGases.RingDynamics κ Φ ∧
+      ErgodicGases.EquilibriumLaw κ Φ ∧
+        (∃ μ, ErgodicGases.FixedPreparation κ Φ ε μ) ∧
+          (∃ U,
+              (∀ᶠ (n : ℕ) in Filter.atTop, ∀ [inst : NeZero n], ErgodicGases.CubeRootPreparation κ Φ ε (U n)) ∧
+                ErgodicGases.Predictions κ Φ (fun n => U n ∩ Gases.RingGas.level κ n) Gases.RingGas.Maxwell.window) ∧
+            (∀ α ∈ Set.Ioo 0 1,
+                ErgodicGases.WindowPreparation κ Φ ε (Gases.RingGas.Maxwell.Long.extent α)
+                  (Gases.RingGas.Maxwell.Dyadic.bound α)) ∧
+              ErgodicGases.WindowPreparation κ Φ ε Gases.RingGas.Maxwell.Dyadic.endpoint
+                  Gases.RingGas.Maxwell.Dyadic.error ∧
+                IsLUB (ErgodicGases.WindowExponents κ Φ) 1
+'ErgodicGases.ring_equilibration' depends on axioms: [propext, Classical.choice, Quot.sound]

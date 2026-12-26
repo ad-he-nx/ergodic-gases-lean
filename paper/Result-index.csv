@@ -1,0 +1,57 @@
+Part,Number,Topic,Status,Statement page,Index page,LaTeX label
+A,Theorem 1,Two repulsive interactions,Proved in Lean,3,114,thm:main
+A,Lemma 2,Polynomial inequalities,Proved in Lean,4,114,lem:poly
+A,Corollary 3,Prescribed momentum,Proved in Lean,18,114,cor:scale
+I,Theorem 1,An interval without a wall field,Partly proved in Lean,19,114,thm:interval
+I,Theorem 2,Periodic gases,Partly proved in Lean,20,114,thm:periodic
+I,Corollary 3,The interval and the square,Partly proved in Lean,20,114,cor:old
+I,Theorem 4,Positive changes of time,Partly proved in Lean,21,114,thm:clock
+I,Lemma 5,Comparison across a passage,Partly proved in Lean,22,114,lem:middle
+I,Lemma 6,Contracting tangents,Partly proved in Lean,24,114,lem:contraction
+I,Proposition 7,Continuous phases,Not proved in Lean,25,114,prop:phase
+I,Proposition 8,Twisted eigenfunctions,Partly proved in Lean,27,115,prop:twist
+I,Lemma 9,Analytic interpolation,Partly proved in Lean,35,115,lem:interpolation
+I,Proposition 10,Pair sums,Proved in Lean,39,115,prop:pair
+I,Theorem 11,Excursion tails,Partly proved in Lean,44,115,thm:tail
+I,Theorem 12,Physical rates and deviations,Partly proved in Lean,46,115,thm:rates
+I,Theorem 13,Analytic tests and slow mixing,Partly proved in Lean,48,115,thm:analyticrate
+I,Proposition 14,Cubic contraction,Partly proved in Lean,49,115,prop:sharp
+I,Corollary 15,Nonergodic energies,Partly proved in Lean,51,115,cor:window
+II,Theorem 1,Nonergodicity at other energies,Partly proved in Lean,54,116,main
+II,Corollary 2,Other flat tori,Not proved in Lean,55,116,other
+II,Proposition 3,Uniqueness of the energy,Partly proved in Lean,55,116,budget
+II,Proposition S1,Curvature on the periodic plane,Proved in Lean,56,116,chart
+II,Proposition S2,Shifted levels and measures,Proved in Lean,56,116,shifts
+II,Proposition S3,Small invariant sets,Proved in Lean,57,116,small
+II,Theorem S4,The smooth negative range,Proved in Lean,58,116,smoothtrap
+II,Theorem S5,Negative elliptic return,Proved in Lean,60,116,negativeEll
+II,Proposition S6,Scattering angles,Proved in Lean,62,117,scattering
+II,Proposition S7,The straight closed geodesic,Proved in Lean,62,117,channel
+II,Proposition S8,Initial conditions on a diagonal,Proved in Lean,63,117,bracket
+II,Lemma 4,Cubic twist criterion,Not proved in Lean,65,117,osc
+II,Lemma 5,Exterior excursion,Not proved in Lean,68,117,excursion
+II,Lemma 6,Maximum of the phase,Partly proved in Lean,70,117,max
+II,Proposition 7,High energy on flat tori,Not proved in Lean,77,117,high
+IIb,Theorem 1,Angular profile,Proved in Lean,80,118,r:profile
+IIb,Theorem 2,Counting primitive periodic orbits,Proved in Lean,81,118,r:count
+IIb,Theorem 3,Location and spacing of the centers,Proved in Lean,82,118,r:centers
+IIb,Theorem 4,Intervals with two periodic orbits,Proved in Lean,84,118,r:strip
+IIb,Corollary 5,Length in the energy parameter,Proved in Lean,85,118,r:mass
+IIb,Proposition 6,A section for the two flows,Proved in Lean,85,118,r:section
+IIb,Theorem 7,Approximate first integral,Proved in Lean,86,118,r:effective
+IIb,Corollary 8,Volume remaining near the orbit,Proved in Lean,87,118,r:stays
+IIb,Theorem 9,Two-sided escape,Proved in Lean,87,118,r:escape
+IIb,Theorem 10,Lower bounds from long visits,Proved in Lean,88,118,r:stats
+IIb,Theorem 11,Confinement to every finite order,Proved in Lean,89,118,r:order
+IIb,Theorem 12,Physical correlations,Proved in Lean,89,118,r:physical
+IIb,Theorem 13,Persistent area implies nonergodicity,Proved in Lean,90,118,r:area
+III,Theorem 1,Equilibrium and a fixed initial density,Proved in Lean,93,119,thm:equi
+III,Theorem 2,Cube-root window,Proved in Lean,99,119,thm:power
+III,Theorem 3,Sublinear powers,Proved in Lean,99,119,thm:long
+III,Lemma 4,Extrapolation of a power sum,Proved in Lean,104,119,lem:extra
+III,Theorem 5,Bounds on the time and the distance,Proved in Lean,104,119,thm:ceiling
+III,Proposition 6,The cost of a finite sample,Proved in Lean,105,119,prop:quantization
+III,Corollary 7,Supremum of exponents,Proved in Lean,105,119,cor:sup
+III,Corollary 8,Physical observations,Proved in Lean,106,119,cor:labels
+III,Proposition 9,Equilibrium fluctuations,Proved in Lean,106,120,prop:fluct
+III,Proposition 10,Two finite time intervals,Proved in Lean,107,120,prop:finite
